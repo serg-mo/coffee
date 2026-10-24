@@ -85,3 +85,37 @@ export function convertQuadToPair(comparisons: Record<string, string>) {
 export function isQuad(dataset: DataShapeQuad | DataShapePair) {
   return typeof (dataset?.comparisons ? Object.values(dataset.comparisons) : [])[0] === 'string';
 }
+
+export function getTotals(dataset: DataShapeQuad | DataShapePair): [string, number | null][] {
+  const names = Object.keys(dataset.names);
+
+  if (!dataset.comparisons) {
+    return names.map((name): [string, null] => [dataset.names[name], null]);
+  }
+
+  const comparisons = isQuad(dataset)
+    ? convertQuadToPair(dataset.comparisons)
+    : dataset.comparisons;
+
+  const comparisonsFlat = Object.values(comparisons).flatMap(Object.values);
+
+  // NOTE: wins are based on keys, not values (sku)
+  const getTotalWins = (name: string) =>
+    comparisonsFlat.filter((winner: string) => winner === name).length;
+
+  // SKU => total wins, desc
+  const totals = names.map((name): [string, number] => [dataset.names[name], getTotalWins(name)]);
+  totals.sort((a, b) => b[1]! - a[1]!);
+  return totals;
+}
+
+console.assert(
+  JSON.stringify(getTotals({ names: { a: 'A', b: 'B', c: 'C', d: 'D', e: 'E' } })) ===
+    JSON.stringify([
+      ['A', null],
+      ['B', null],
+      ['C', null],
+      ['D', null],
+      ['E', null],
+    ]),
+);
