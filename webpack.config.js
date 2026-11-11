@@ -55,7 +55,7 @@ export default (env, argv) => ({
       devServer.app.get("/roasts/:roastId", async (req, res) => {
         try {
           if (!process.env.ROASTWORLD_TOKEN) {
-            throw new Error("ROASTWORLD_TOKEN is not set");
+            throw new Error("ROASTWORLD_TOKEN must be set");
           }
 
           const headers = {
@@ -68,7 +68,7 @@ export default (env, argv) => ({
 
           const roastResponse = await fetch(roastUrl, { headers });
           if (!roastResponse.ok) {
-            throw new Error(`Roast error: ${roastResponse.statusText}`);
+            throw new Error(`Error fetching roast: ${roastResponse.statusText}`);
           }
           const roast = await roastResponse.json();
 
@@ -78,7 +78,7 @@ export default (env, argv) => ({
 
           const beanResponse = await fetch(beanUrl, { headers });
           if (!beanResponse.ok) {
-            throw new Error(`Bean error: ${beanResponse.statusText}`);
+            throw new Error(`Error fetching bean: ${beanResponse.statusText}`);
           }
 
           const bean = await beanResponse.json();

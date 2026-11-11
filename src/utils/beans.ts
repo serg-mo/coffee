@@ -4,7 +4,9 @@ import BeanShape from '../types/BeanShape';
 const beanCache = new Map<string, BeanShape>();
 
 export function getBeanData(name: string) {
-  const url = `/data/beans/${name.toLowerCase()}.json`;
+  // NOTE: must be relative, because production is on domain/folder/
+  // NOTE: should work for github pages and locally for /label
+  const url = `${__webpack_public_path__}data/beans/${name.toLowerCase()}.json`;
 
   if (beanCache.has(url)) {
     return Promise.resolve(beanCache.get(url));
@@ -34,3 +36,11 @@ export function formatPercent(fraction: number) {
 console.assert(formatPercent(0) === '0%');
 console.assert(formatPercent(0.5) === '50%');
 console.assert(formatPercent(1) === '100%');
+
+export function formatRoastLevel(temp: number): string {
+  if (temp < 196) return 'Underdeveloped';
+  if (temp < 210) return 'Light'; // City
+  if (temp < 218) return 'Medium'; // City+ or Full City
+  if (temp < 224) return 'Medium-Dark'; // Full City+
+  return 'Dark';
+}
