@@ -17,6 +17,10 @@ export default (env, argv) => ({
   module: {
     rules: [
       {
+        test: /\.proto$/,
+        type: "asset/source",
+      },
+      {
         test: /\.(ts|tsx)$/,
         exclude: /node_modules/,
         use: {

@@ -38,9 +38,10 @@ console.assert(formatPercent(0.5) === '50%');
 console.assert(formatPercent(1) === '100%');
 
 export function formatRoastLevel(temp: number): string {
-  if (temp < 196) return 'Underdeveloped';
+  if (temp < 205) return 'Underdeveloped';
   if (temp < 210) return 'Light'; // City
-  if (temp < 218) return 'Medium'; // City+ or Full City
-  if (temp < 224) return 'Medium-Dark'; // Full City+
+  if (temp < 215) return 'Medium-Light'; // City+
+  if (temp < 220) return 'Medium'; // Full City
+  if (temp < 225) return 'Medium-Dark'; // Full City+
   return 'Dark';
 }

@@ -12,5 +12,6 @@ ROAST_ID="..."
 open http://localhost:8080/label/$ROAST_ID
 ```
 
-# NOTE
+# NOTES
 Label grid only shows up under "More Settings" > "Print using system dialog".
+It turns out that Chrome can read/write to my IKAWA sample roaster over Bluetooth.

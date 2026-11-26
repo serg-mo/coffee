@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import RoastLabel from './components/RoastLabel';
 import RoastShape from './types/RoastShape';
+import Roaster from './components/Roaster';
 
 import './index.css';
 
@@ -28,6 +29,10 @@ const RouteComponent = () => {
   if (route === 'label') {
     if (!roast) return null;
     return <RoastLabel roast={roast} />;
+  }
+
+  if (route === 'roaster') {
+    return <Roaster />;
   }
 
   return <App />;

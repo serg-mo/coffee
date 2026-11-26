@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package ikawa;
+
+message Point {
+    int32 x = 1;
+    int32 y = 2;
+}
+
+message Metadata {
+    string share_token = 1;
+    string short_id = 2;
+    string farm = 3;
+    string spare = 4;
+    int32 zero = 5;
+}
+
+message IkawaProfile {
+    int32 version = 1;
+    bytes device_token = 2;
+    string profile_name = 3;
+    repeated Point curve_points = 4;
+    repeated Point annotations = 5;
+    int32 flag = 6;
+    repeated Point meta_points = 7;
+    Metadata metadata = 8;
+    string extra_string_9 = 9;
+    bytes field_10 = 10;
+    string extra_string_12 = 12;
+}

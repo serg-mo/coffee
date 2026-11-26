@@ -40,6 +40,21 @@ export default function LineChart({
   const formatYIndex = (index: number) =>
     `${Math.round(roast[temperature][index])}C at ${Math.round(roast[derivative][index])}C/m`;
 
+  // NOTE: Temperature arrays are sampled at 2Hz(2 samples per second) in Celsius
+  // Map array indices directly to seconds(index * 0.5)
+  // const getIndexForSecond = (second: number) => Math.round((second / roast.totalRoastTime) * (roast[temperature].length - 1))
+
+  // const changes = Object.values(roast.actions
+  //   .reduce((acc, { type, second, setting }) => {
+  //     acc[second] ??= { second, settings: {} };
+  //     acc[second].settings[type] = setting;
+  //     return acc;
+  //   }, {}))
+  //   .map(({ second, settings }) =>
+  //     `${formatSeconds(second)} ${settings.Power != null ? `P${settings.Power}` : ""} ${settings.Blower != null ? `F${settings.Blower}` : ""}`.trim()
+  //   )
+  // console.log(changes)
+
   const events = [
     {
       index: 0,
@@ -53,6 +68,7 @@ export default function LineChart({
       ],
       textAlign: 'left',
     },
+    // checked automatically at temp or manually triggered earlier
     { index: roast.indexYellowingStart, label: 'Yellowing' },
     { index: roast.indexFirstCrackStart, label: 'First Crack' },
     {
@@ -93,7 +109,7 @@ export default function LineChart({
     ]),
   ]);
 
-  // NOTE: keep global defaults elsewher
+  // NOTE: keep global defaults elsewhere
   const borderColor = '#374151';
 
   const datasets = [

@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import BeanShape, { MAX_FLAVOR, MAX_ATTRIBUTE } from '../types/BeanShape';
-import BeanChart from './BeanChart';
 import LineChart from './LineChart';
 import RoastShape from '../types/RoastShape';
 import moment from 'moment';
