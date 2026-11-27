@@ -13,7 +13,7 @@ export default function BeanLink({ bean }: { bean: BeanShape }) {
       <a href={url} target="_blank" rel="noopener noreferrer" className="hover:underline truncate">
         {bean.sku?.toUpperCase()}
       </a>
-      <IoMdCloseCircle onClick={() => toggleBean(bean.sku)} />
+      <IoMdCloseCircle onClick={() => toggleBean(bean.sku)} className="shrink-0" />
     </div>
   );
 }

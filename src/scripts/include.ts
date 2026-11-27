@@ -64,6 +64,9 @@ async function fetchProductUrlInner(url: string) {
     specifications[label] = value;
   });
 
+  // TODO: replace literal '\n' with newlines, then collapse them
+  const description = product.description.replace(/’/g, "'");
+
   return {
     sku: product.sku,
     name: product.name,
@@ -72,7 +75,7 @@ async function fetchProductUrlInner(url: string) {
     attributes,
     flavors,
     specifications: normalizeSpecifications(specifications),
-    description: product.description.replace(/’/g, "'"),
+    description,
   };
 }
 

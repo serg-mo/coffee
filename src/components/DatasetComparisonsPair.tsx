@@ -1,8 +1,8 @@
 import React from 'react';
-import DataShapePair from 'types/DataShapePair';
 import DatasetCheck from './DatasetCheck';
 import { convertQuadToPair, isQuad } from '../utils/comparisons';
-import DataShapeQuad from 'types/DataShapeQuad';
+import DataShapePair from '../types/DataShapePair';
+import DataShapeQuad from '../types/DataShapeQuad';
 
 export default function DatasetComparisonsPair({
   dataset,
@@ -48,7 +48,7 @@ export default function DatasetComparisonsPair({
       <thead>
         <tr>
           <th key="transitively-complete" className={cellClassName}>
-            {/* <DatasetCheck {...dataset} /> */}
+            <DatasetCheck dataset={dataset} />
           </th>
           {names.map((col) => (
             <th key={col} className={cellClassName} title={dataset.names[col]}>

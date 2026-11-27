@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import BeanLink from './BeanLink';
 import BeanContext from '../BeanContext';
 import BeanShape from '../types/BeanShape';
+import { start } from 'repl';
 
 const COMPARISON_SPECS = [
   'category', // conventional or organic
@@ -16,26 +17,11 @@ function formatBeanSpec(bean: BeanShape, spec: string) {
   const value = bean.specifications?.[spec];
   if (!value) return '-';
 
-  if (spec === 'altitude') {
-    return formatAltitude(value);
-  } else if (spec === 'harvest') {
-    return formatHarvest(value);
-  }
-
-  return value;
-}
-
-function formatAltitude(value: string) {
-  const numbers = value.match(/[0-9,]+/g)?.map((n) => Number(n.replace(/,/g, ''))) ?? [];
-  if (!numbers.length) {
-    return '-';
-  }
-
-  const avg = Math.round(numbers.reduce((a, b) => a + b, 0) / numbers.length);
-  return avg < 600 ? 'Low' : avg < 1200 ? 'Mid' : 'High';
+  return (spec === 'harvest') ? formatHarvest(value) : value;
 }
 
 function formatHarvest(value: string) {
+  // lowecase everything
   const months = [
     'january',
     'february',
@@ -51,24 +37,42 @@ function formatHarvest(value: string) {
     'december',
   ];
 
+  // 'May - September' => ['may', 'september']
   const [start, end = start] = value.toLowerCase().match(/[a-z]+/g) ?? [];
-  if (!start || !end) return [];
+  if (!start || !end) return null;
+  // console.log({ start, end })
 
+  // indecies, not month numbers
+  const current = new Date().getMonth();
   const from = months.findIndex((m) => start.startsWith(m));
   const to = months.findIndex((m) => end.startsWith(m));
-  if (from < 0 || to < 0) return [];
+  if (from < 0 || to < 0) return null;
+  // console.log({ from, to })
 
-  // 'May - September' => [5, 6, 7, 8, 9]
-  const nums = Array.from(
-    { length: ((to - from + 12) % 12) + 1 }, // inclusive
-    (_, i) => ((from + i) % 12) + 1, // january is 1
+  // NOTE: peak freshness at 3-6 months after harvest
+  return (
+    <div className="flex justify-between w-fit max-w-content">
+      {months.map((month, index) => {
+        const isHighlighted =
+          from <= to
+            ? index >= from && index <= to // regular, 3-7
+            : index >= from || index <= to; // wrap around, 7-3
+
+        const isCurrent = index === current;
+
+        return (
+          <span
+            key={month}
+            className={`text-[9px] size-[11px] font-bold flex items-center justify-center rounded-full ${isHighlighted ? 'bg-gray-400' : 'bg-gray-200'} ${isCurrent ? 'border border-1 border-black' : ''}`}
+          >
+            {month[0].toUpperCase()}
+          </span>
+        );
+      })}
+    </div>
   );
-
-  // NOTE: peak freshness at 3-6 months
-  return nums.join(',');
 }
 
-// TODO: sometimes the "close" icon shrinks for really longs SKUs
 export default function BeanTable() {
   const { beanNames, beanData } = useContext(BeanContext);
   const beans = beanNames.map((name) => beanData[name]).filter(Boolean);

@@ -18,13 +18,6 @@ ChartJS.register(Filler, Legend, LineElement, PointElement, LinearScale, Tooltip
 ChartJS.defaults.font.family = 'Trebuchet MS';
 ChartJS.defaults.font.size = 7;
 
-// TODO: I want to color code the different sections of the line based on how quickly it changes
-// 15C/min  red
-// 10C/min  yellow
-// 7C/min   green
-// 4C/min   blue
-
-// TODO: have two line charts + power/fan values in between
 export default function LineChart({
   roast,
   temperature,
@@ -40,10 +33,10 @@ export default function LineChart({
   const formatYIndex = (index: number) =>
     `${Math.round(roast[temperature][index])}C at ${Math.round(roast[derivative][index])}C/m`;
 
-  // NOTE: Temperature arrays are sampled at 2Hz(2 samples per second) in Celsius
+  // NOTE: temperature is sampled at 2Hz/1C on Aillio R2 and 10x that on Ikawa Home
+
   // Map array indices directly to seconds(index * 0.5)
   // const getIndexForSecond = (second: number) => Math.round((second / roast.totalRoastTime) * (roast[temperature].length - 1))
-
   // const changes = Object.values(roast.actions
   //   .reduce((acc, { type, second, setting }) => {
   //     acc[second] ??= { second, settings: {} };
@@ -80,13 +73,12 @@ export default function LineChart({
     },
   ] as const;
 
-  // TODO: I also have roast.actions, keys by timestamp, that tells me when P/F/D changed
-  // TODO: label background looks too dark when printed
+  // TODO: I also have roast.actions, keyed by timestamp, that tells me when P/F/D changed
+  // TODO: https://www.chartjs.org/chartjs-plugin-annotation/latest/guide/types/box.html
   const annotations = Object.fromEntries([
     ...events.map(({ index, label, ...customProps }) => [
       label,
       {
-        // TODO: https://www.chartjs.org/chartjs-plugin-annotation/latest/guide/types/box.html
         type: 'line' as const,
         xMin: index,
         xMax: index,

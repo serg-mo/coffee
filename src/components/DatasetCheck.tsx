@@ -1,28 +1,28 @@
 import React from 'react';
 import { FiCheckCircle, FiXCircle } from 'react-icons/fi';
-import ComparisonsPair from 'types/ComparisonsPair';
+import ComparisonsPair from '../types/ComparisonsPair';
+import DataShapePair from '../types/DataShapePair';
+import DataShapeQuad from '../types/DataShapeQuad';
+import { convertQuadToPair, isQuad } from '../utils/comparisons';
 
-// NOTE: DatasetCheck expects pairwise comparisons, convert quad to pair
-function getTransitiveErrors(dataset: { comparisons: any; names: string[] }) {
-  const names = Object.keys(dataset.names); // a, b, c, d, e
-  const comparisons = dataset.comparisons;
-
+function getTransitiveErrors(keys: string[], comparisons: ComparisonsPair) {
   const errors = [];
 
-  for (let a of names) {
-    for (let b of names) {
-      for (let c of names) {
+  for (let a of keys) {
+    for (let b of keys) {
+      for (let c of keys) {
+        if (a === b || b === c || c === a) continue;
+
+        // NOTE: diagonal answers must agree or be ignored (a vs b == b vs a)
         if (
           comparisons[a][b] === a &&
           comparisons[b][a] === a && // a > b AND b < a
           comparisons[b][c] === b &&
           comparisons[c][b] === b && // b > c AND c < b
           comparisons[a][c] !== a &&
-          comparisons[c][a] !== a // BUT NOT a > c AND c < a
+          comparisons[c][a] !== a // a > c AND c < a
         ) {
-          // NOTE: two answers for each pair must agree or be ignored (ab vs ba)
-          // TODO: highlight the offending cells
-          errors.push(`${a} > ${b} and ${b} > ${c} BUT NOT ${a} > ${c}`);
+          errors.push(`${a} > ${b} AND ${b} > ${c} BUT NOT ${a} > ${c}`);
         }
       }
     }
@@ -31,20 +31,14 @@ function getTransitiveErrors(dataset: { comparisons: any; names: string[] }) {
   return errors;
 }
 
-// function isPair(comparisons: any) {
-//   // 5 * 4 pairs, opposite sides of the diagonal, a vs b and b vs a
-//   return comparisons.length == 20;
-// }
+export default function DatasetCheck({ dataset }: DataShapePair | DataShapeQuad) {
+  const keys = Object.keys(dataset.names); // a, b, c, d, e
 
-// function isQuad(comparisons: any) {
-//   // 5 quads, with 3 direct comparisons for each unique pair
-//   // abcd, abce, abde, acde, bcde (exclude one bean on every tasting)
+  const comparisons = isQuad(dataset)
+    ? convertQuadToPair(dataset.comparisons)
+    : dataset.comparisons;
 
-//   return comparisons.length == 5;
-// }
-
-export default function DatasetCheck(dataset: { comparisons: ComparisonsPair; names: string[] }) {
-  const errors = getTransitiveErrors(dataset);
+  const errors = getTransitiveErrors(keys, comparisons);
 
   return (
     <div className="flex items-center justify-center h-full">

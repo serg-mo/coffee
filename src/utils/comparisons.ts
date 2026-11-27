@@ -83,6 +83,7 @@ export function convertQuadToPair(comparisons: Record<string, string>) {
 }
 
 export function isQuad(dataset: DataShapeQuad | DataShapePair) {
+  // quad tastings are strings, pair tastings are objects
   return typeof (dataset?.comparisons ? Object.values(dataset.comparisons) : [])[0] === 'string';
 }
 

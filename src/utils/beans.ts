@@ -1,11 +1,14 @@
 import assert from 'assert';
 import BeanShape from '../types/BeanShape';
+import DataShapeQuad from '../types/DataShapeQuad';
+import DataShapePair from '../types/DataShapePair';
 
 const beanCache = new Map<string, BeanShape>();
+const datasetCache = new Map<string, DataShapeQuad | DataShapePair>();
 
 export function getBeanData(name: string) {
-  // NOTE: must be relative, because production is on domain/folder/
-  // NOTE: should work for github pages and locally for /label
+  // NOTE: must be relative, because production is on domain/folder/, see webpack.config.js::publicPath
+  // NOTE: should work for github pages and locally, e.g., /label
   const url = `${__webpack_public_path__}data/beans/${name.toLowerCase()}.json`;
 
   if (beanCache.has(url)) {
@@ -16,6 +19,23 @@ export function getBeanData(name: string) {
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
       if (data) beanCache.set(url, data);
+      return data;
+    })
+    .catch(() => null); // NOTE: silent fail for missing bean data
+}
+
+export function getDataset(year: number, region: string) {
+  // NOTE: must be relative, because production is on domain/folder/, see webpack.config.js::publicPath
+  const url = `${__webpack_public_path__}data/${year}/${region}.json`;
+
+  if (datasetCache.has(url)) {
+    return Promise.resolve(datasetCache.get(url));
+  }
+
+  return fetch(url)
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data) datasetCache.set(url, data);
       return data;
     })
     .catch(() => null); // NOTE: silent fail for missing bean data

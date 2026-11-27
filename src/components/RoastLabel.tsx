@@ -6,11 +6,6 @@ import moment from 'moment';
 import { formatRoastLevel, formatPercent, getBeanData } from '../utils/beans';
 import RadarChart from './RadarChart';
 
-// TODO: this is bad, not properly preheated
-// "preheatTemperature": 230,
-// "beanChargeTemperature": 110.97,
-// "drumChargeTemperature": 163.99,
-
 function RoastLabelHeader({ roast, bean }: { roast: RoastShape; bean: BeanShape }) {
   const yieldPercentage = roast.weightRoasted / roast.weightGreen;
 
@@ -117,7 +112,6 @@ export default function RoastLabel({ roast }: { roast: RoastShape }) {
     ],
   };
 
-  // TODO: maybe two two slots, top and bottom, where every click swaps between radar + 2 line charts
   return (
     <div className="h-[6in] w-[4in] overflow-hidden flex flex-col gap-2 mx-auto">
       <RoastLabelHeader roast={roast} bean={bean} />

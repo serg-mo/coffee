@@ -1,25 +1,25 @@
 import React from 'react';
-import DataShapeQuad from 'types/DataShapeQuad';
+import DataShapeQuad from '../types/DataShapeQuad';
+import DatasetCheck from './DatasetCheck';
 
 export default function DatasetComparisonsQuad({ dataset }: { dataset: DataShapeQuad | null }) {
   if (!dataset || !dataset.comparisons) {
     return (
-      <div className="h-40 w-40 m-auto flex items-center justify-center border border-dashed border-gray-300">
+      <div className="size-40 m-auto flex items-center justify-center border border-dashed border-gray-300">
         comparisons
       </div>
     );
   }
 
   const names = Object.keys(dataset.names); // a, b, c, d, e
-  const cellClassName = 'h-8 w-8 border border-gray-300 bg-gray-200';
+  const cellClassName = 'size-8 border border-gray-300 bg-gray-200';
 
   return (
-    <table className="h-40 w-40 m-auto border-collapse text-center text-l select-none">
+    <table className="size-40 m-auto border-collapse text-center text-l select-none">
       <thead>
         <tr>
           <th key="transitively-complete" className={cellClassName}>
-            {/*  DatasetCheck expects pairwise comparisons */}
-            {/* <DatasetCheck {...dataset} /> */}
+            <DatasetCheck dataset={dataset} />
           </th>
           {Array.from({ length: names.length - 1 }).map((_, index) => (
             <th key={index} className={cellClassName}>
@@ -32,10 +32,7 @@ export default function DatasetComparisonsQuad({ dataset }: { dataset: DataShape
       <tbody>
         {Object.entries(dataset.comparisons).map(([name, comparison]) => (
           <tr key={name}>
-            <th className={cellClassName}>
-              {/*TODO: make this square */}
-              {name.toUpperCase()}
-            </th>
+            <th className={cellClassName}>{name.toUpperCase()}</th>
             {Array.from({ length: names.length - 1 }).map((_, index) => (
               <td
                 key={index}

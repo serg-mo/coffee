@@ -13,6 +13,7 @@ import { Radar } from 'react-chartjs-2';
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
 ChartJS.defaults.font.family = 'Trebuchet MS';
+// ChartJS.defaults.font.size = 10; // see fontSize
 
 export default function RadarChart({
   data,
@@ -30,9 +31,9 @@ export default function RadarChart({
       r: {
         min: 0,
         max,
-        // TODO: whole number increment, I think step is 1 by default
         ticks: {
           display: false, // no labels on scale
+          stepSize: 1,
         },
         pointLabels: {
           font: {

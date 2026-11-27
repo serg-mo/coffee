@@ -10,29 +10,14 @@ export default function Datasets() {
   const [year, setYear] = useState(YEARS[0]);
   const [tab, setTab] = useState(0);
 
-  // TODO: if (beanNames.length) then add an X icon to clear them
-  // TODO: clicking a year should summarize all 4 regions
   // TODO: visualize the ranking value on the radar chart (0..8) range
-  // TODO: fetch which slide to show from DatasetContext
-  // TODO: maybe clicking the year only selected the beans with 8
-  // TODO: add > and < around the years instead of scroller
   return (
     <div className="m-2">
       <div className="">
-        <header className="text-xl font-bold text-center">
-          {YEARS.includes(year - 1) && (
-            <a onClick={() => setYear(year - 1)} className="cursor-pointer">
-              &lt;
-            </a>
-          )}
-          <a onClick={() => setBeanNames([])} className="cursor-pointer">
-            {year}
-          </a>
-          {YEARS.includes(year + 1) && (
-            <a onClick={() => setYear(year + 1)} className="cursor-pointer">
-              &gt;
-            </a>
-          )}
+        <header className="text-xl font-bold text-center cursor-pointer select-none">
+          {YEARS.includes(year - 1) && <a onClick={() => setYear(year - 1)}>&lt;</a>}
+          <a onClick={() => setBeanNames([])}>{year}</a>
+          {YEARS.includes(year + 1) && <a onClick={() => setYear(year + 1)}>&gt;</a>}
         </header>
         <div className="flex flex-wrap items-start justify-between gap-1">
           {REGIONS.map((region) => (

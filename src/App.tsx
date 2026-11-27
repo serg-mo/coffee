@@ -41,7 +41,6 @@ export default function App() {
   const beans = beanNames.map((name) => beanData[name]).filter(Boolean);
   // console.log({ beanNames, beanData, beans });
 
-  // TODO: some old descriptions have literal '\n', not newlines
   return (
     <BeanContext.Provider value={{ beanData, beanNames, setBeanNames, toggleBean }}>
       <div className="flex flex-col m-auto w-full lg:w-4xl max-w-4xl text-gray-600">

@@ -33,7 +33,6 @@ export default function RoasterProfileChart({ profiles }: { profiles: DeviceRoas
       xAxisKey: 'time',
       yAxisKey: 'temp',
     },
-
     borderColor,
     pointRadius: 1,
     borderWidth: 1,

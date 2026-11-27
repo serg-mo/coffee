@@ -4,6 +4,7 @@ import DataShapePair from '../types/DataShapePair';
 import DatasetComparisonsPair from './DatasetComparisonsPair';
 import DatasetRankings from './DatasetRankings';
 import BeanContext from '../BeanContext';
+import { getDataset } from '../utils/beans';
 
 export const TABS = ['rankings', 'comparisons']; // must match with below
 
@@ -19,16 +20,9 @@ export default function Dataset({
   const { setBeanNames } = useContext(BeanContext);
   const [dataset, setDataset] = useState<DataShapeQuad | DataShapePair | null>(null);
 
-  // TODO: move this to utils/beans.ts and cache it too
+  // TODO: two network calls in strict mode, cache does not help because they are both inflight
   useEffect(() => {
-    // TODO: this produces two calls for the same url
-    // must be relative, see webpack.config.js::publicPath
-    const url = `./data/${year}/${region}.json`;
-
-    fetch(url)
-      .then((response) => (response.ok ? response.text() : ''))
-      .then((text: string) => (text.length ? JSON.parse(text) : null))
-      .then(setDataset);
+    getDataset(year, region).then(setDataset);
   }, [year, region]);
 
   if (!dataset) {

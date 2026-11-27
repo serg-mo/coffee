@@ -3,12 +3,6 @@ import RadarChart from './RadarChart';
 import BeanShape, { MAX_FLAVOR, MAX_ATTRIBUTE } from '../types/BeanShape';
 
 export default function BeanChart({ beans }: { beans: BeanShape[] }) {
-  // this breaks if I try to make local variables
-  // TODO: refactor to just dump whole bunch of BeanShapes + dimension names
-  if (!beans.length) {
-    return;
-  }
-
   const attributeData = {
     labels: Object.keys(beans[0]['attributes'] || {}),
     datasets: beans.map((bean: BeanShape) => ({
