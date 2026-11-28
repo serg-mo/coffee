@@ -71,7 +71,7 @@ function RoastLabelHeader({ roast, bean }: { roast: RoastShape; bean: BeanShape 
 }
 
 // http://localhost:8080/label/lmMqWqKR7hYYnZtQRFEF5
-export default function RoastLabel({ roast }: { roast: RoastShape }) {
+function RoastLabel({ roast }: { roast: RoastShape }) {
   const [bean, setBean] = useState<BeanShape | null>(null);
   const [isBts, setIsBts] = useState(true);
   const requested = useRef(false);
@@ -134,4 +134,25 @@ export default function RoastLabel({ roast }: { roast: RoastShape }) {
       </div>
     </div>
   );
+}
+
+export default function RoastLabelWrapper({ id }: { id: string }) {
+  const [roast, setRoast] = useState<RoastShape | null>(null);
+
+  useEffect(() => {
+    if (!id) return;
+
+    // roastworld.com
+    fetch(`/roasts/${id}`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(setRoast)
+      .catch(console.error);
+  }, [id]);
+
+  if (!roast) return;
+
+  return <RoastLabel roast={roast} />;
 }

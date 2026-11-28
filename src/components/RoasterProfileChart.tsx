@@ -9,20 +9,13 @@ import {
 } from 'chart.js';
 import annotationPlugin from 'chartjs-plugin-annotation';
 import { Line } from 'react-chartjs-2';
-import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
 import { useRoaster } from './Roaster';
+import { formatTime } from '../utils/charts';
 
 ChartJS.register(Legend, LinearScale, LineElement, PointElement, Tooltip, annotationPlugin);
 
 ChartJS.defaults.font.family = 'Trebuchet MS';
 ChartJS.defaults.font.size = 6;
-
-function formatTime(seconds: number): string {
-  const minutes = Math.floor(seconds / 60);
-  const remainder = Math.floor(seconds % 60);
-
-  return `${minutes}:${String(remainder).padStart(2, '0')}`;
-}
 
 export default function RoasterProfileChart() {
   const { profiles, deviceProfileName, chosenProfileName, setChosenProfileName } = useRoaster();

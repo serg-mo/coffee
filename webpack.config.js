@@ -17,7 +17,7 @@ export default (env, argv) => ({
   module: {
     rules: [
       {
-        test: /\.proto$/,
+        test: /\.(proto|alog)$/, // bluetooth protocol shapes + roast logs
         type: "asset/source",
       },
       {

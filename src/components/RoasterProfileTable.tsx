@@ -1,5 +1,4 @@
 import React from 'react';
-import DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
 import { useRoaster } from './Roaster';
 
 function formatTime(seconds: number): string {
@@ -20,7 +19,7 @@ export default function RoasterProfileTable() {
           className={`max-w-24 ${name === deviceProfileName ? 'bg-gray-100' : ''} ${name === chosenProfileName ? 'border border-1 border-gray-500' : ''}`}
           onClick={() => setChosenProfileName(name)}
         >
-          <div className="text-[10px] font-medium truncate" title={name}>
+          <div className="text-[9px] font-medium truncate" title={name}>
             {name}
           </div>
 

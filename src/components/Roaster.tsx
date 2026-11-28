@@ -5,6 +5,7 @@ import RoasterLink from './RoasterLink';
 import RoasterProfileTable from './RoasterProfileTable';
 import RoasterProfileChart from './RoasterProfileChart';
 import RoasterProfiles from './RoasterProfiles';
+import RoasterLog from './RoasterLog';
 
 interface RoasterContextType {
   profiles: DeviceRoastProfileHome[];
@@ -75,13 +76,18 @@ export function useRoaster() {
 }
 
 // https://www.ikawacoffee.com/pro-sample-roaster-profiles/
-export default function Roaster() {
+export default function Roaster({ id }: { id?: string }) {
+  // console.log(`Bean id ${id}`)
+  // TODO: find all related roat logs for this bean id
+
   return (
     <RoasterProvider>
       <RoasterLink />
       <RoasterProfiles />
       <RoasterProfileChart />
       <RoasterProfileTable />
+
+      {/* <RoasterLog /> */}
     </RoasterProvider>
   );
 }

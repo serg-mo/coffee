@@ -37,21 +37,23 @@ export default function RoasterProfiles() {
     );
   };
 
-  return (
-    <div className="flex flex-col divide-y divide-gray-100 text-[7px]">
-      {urlProfiles.map((profile) => {
-        const isSelected = profiles.some((item) => item.name === profile.name);
+  return null;
 
-        return (
-          <label
-            key={profile.name}
-            className={`flex items-center py-0.5 cursor-pointer ${isSelected ? 'font-bold' : ''}`}
-            onClick={() => toggleProfile(profile)}
-          >
-            {profile.name}
-          </label>
-        );
-      })}
-    </div>
-  );
+  // return (
+  //   <div className="flex flex-col divide-y divide-gray-100 text-[7px]">
+  //     {urlProfiles.map((profile) => {
+  //       const isSelected = profiles.some((item) => item.name === profile.name);
+
+  //       return (
+  //         <label
+  //           key={profile.name}
+  //           className={`flex items-center py-0.5 cursor-pointer ${isSelected ? 'font-bold' : ''}`}
+  //           onClick={() => toggleProfile(profile)}
+  //         >
+  //           {profile.name}
+  //         </label>
+  //       );
+  //     })}
+  //   </div>
+  // );
 }

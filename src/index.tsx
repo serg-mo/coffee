@@ -8,34 +8,18 @@ import Roaster from './components/Roaster';
 import './index.css';
 
 const RouteComponent = () => {
-  const [, route, roastId] = window.location.pathname.split('/');
-  const [roast, setRoast] = useState<RoastShape | null>(null);
-  const requested = useRef(false);
+  const [, route, id] = window.location.pathname.split('/');
 
-  useEffect(() => {
-    if (route !== 'label' || !roastId || requested.current) return;
+  switch (route) {
+    case 'label':
+      return <RoastLabel id={id} />;
 
-    requested.current = true;
+    case 'roaster':
+      return <Roaster id={id} />;
 
-    fetch(`/roasts/${roastId}`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then(setRoast)
-      .catch(console.error);
-  }, [route, roastId]);
-
-  if (route === 'label') {
-    if (!roast) return null;
-    return <RoastLabel roast={roast} />;
+    default:
+      return <App />;
   }
-
-  if (route === 'roaster') {
-    return <Roaster />;
-  }
-
-  return <App />;
 };
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
