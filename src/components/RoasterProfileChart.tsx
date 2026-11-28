@@ -10,6 +10,7 @@ import {
 import annotationPlugin from 'chartjs-plugin-annotation';
 import { Line } from 'react-chartjs-2';
 import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
+import { useRoaster } from './Roaster';
 
 ChartJS.register(Legend, LinearScale, LineElement, PointElement, Tooltip, annotationPlugin);
 
@@ -23,47 +24,48 @@ function formatTime(seconds: number): string {
   return `${minutes}:${String(remainder).padStart(2, '0')}`;
 }
 
-export default function RoasterProfileChart({ profiles }: { profiles: DeviceRoastProfileHome[] }) {
-  const borderColor = '#374151';
+export default function RoasterProfileChart() {
+  const { profiles, deviceProfileName, chosenProfileName, setChosenProfileName } = useRoaster();
+  if (!profiles.length) return;
 
-  const datasets = profiles.map(({ name, tempPoints }, index) => ({
+  const datasets = profiles.map(({ name, tempPoints }) => ({
     label: name,
     data: tempPoints,
     parsing: {
       xAxisKey: 'time',
       yAxisKey: 'temp',
     },
-    borderColor,
+    borderColor: name === chosenProfileName ? '#FF0000' : '#374151',
     pointRadius: 1,
     borderWidth: 1,
-    borderDash: index === 0 ? undefined : [1, 3],
+    borderDash: name === deviceProfileName ? undefined : [1, 3],
   }));
 
-  const allTemps = profiles.flatMap(({ tempPoints }) => tempPoints.map((v) => v.temp));
-  const allTimes = profiles.flatMap(({ tempPoints }) => tempPoints.map((v) => v.time));
+  // const allTemps = profiles.flatMap(({ tempPoints }) => tempPoints.map((v) => v.temp));
+  // const allTimes = profiles.flatMap(({ tempPoints }) => tempPoints.map((v) => v.time));
 
   // biggest timestamp from every dataset
   const maxX = Math.max(...profiles.map(({ tempPoints }) => tempPoints.at(-1).time));
 
-  const annotations = Object.fromEntries(
-    profiles[0].fanPoints.map(({ time, power }, index) => [
-      `fan-${index}`,
-      {
-        type: 'line' as const,
-        xMin: time,
-        xMax: time,
-        borderWidth: 1,
-        label: {
-          display: true,
-          content: `Fan ${power}`,
-          color: '#666666',
-          backgroundColor: '#FFFFFF',
-          position: 'start' as const,
-          padding: 4,
-        },
-      },
-    ]),
-  );
+  // const annotations = Object.fromEntries(
+  //   profiles[0].fanPoints.map(({ time, power }, index) => [
+  //     `fan-${index}`,
+  //     {
+  //       type: 'line' as const,
+  //       xMin: time,
+  //       xMax: time,
+  //       borderWidth: 1,
+  //       label: {
+  //         display: true,
+  //         content: `Fan ${power}`,
+  //         color: '#666666',
+  //         backgroundColor: '#FFFFFF',
+  //         position: 'start' as const,
+  //         padding: 4,
+  //       },
+  //     },
+  //   ]),
+  // );
 
   const options = {
     responsive: true,
@@ -98,7 +100,7 @@ export default function RoasterProfileChart({ profiles }: { profiles: DeviceRoas
         //   axis.ticks = allTimes.map(value => ({ value }));
         // },
         ticks: {
-          callback: (value) => formatTime(value),
+          callback: (value: number) => formatTime(value),
           stepSize: 20,
           autoSkip: false,
         },
@@ -110,7 +112,7 @@ export default function RoasterProfileChart({ profiles }: { profiles: DeviceRoas
         //   axis.ticks = allTemps.map(value => ({ value }));
         // },
         ticks: {
-          callback: (value) => `${value}C`,
+          callback: (value: number) => `${value}C`,
           stepSize: 10,
           autoSkip: false,
         },

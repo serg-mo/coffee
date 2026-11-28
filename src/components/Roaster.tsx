@@ -1,25 +1,37 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { IkawaClient, DeviceRoastProfile } from '@freekawa/ikawa-home-protocol';
-import { IkawaBleTransport } from '@freekawa/ikawa-home-web-bluetooth';
-import RoasterProfile from './RoasterProfile';
+import React, { useEffect, useState, createContext, useContext } from 'react';
 import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
 import ikawaUrlToDeviceProfile from '../utils/ikawaUrl';
-import RoasterLink, { useIkawa } from './RoasterLink';
+import RoasterLink from './RoasterLink';
 import RoasterProfileTable from './RoasterProfileTable';
 import RoasterProfileChart from './RoasterProfileChart';
+import RoasterProfiles from './RoasterProfiles';
 
-// https://www.ikawacoffee.com/pro-sample-roaster-profiles/
-export default function Roaster() {
-  const { status, profile, setProfile, connect, disconnect, isConnected, isConnecting } =
-    useIkawa();
-  const [profiles, setProfiles] = useState<DeviceRoastProfileHome[]>([profile]);
+interface RoasterContextType {
+  profiles: DeviceRoastProfileHome[];
+  setProfiles: React.Dispatch<React.SetStateAction<DeviceRoastProfileHome[]>>;
+  deviceProfileName: string | null;
+  setDeviceProfileName: React.Dispatch<React.SetStateAction<string | null>>;
+  chosenProfileName: string | null;
+  setChosenProfileName: React.Dispatch<React.SetStateAction<string | null>>;
+}
+
+const RoasterContext = createContext<RoasterContextType | null>(null);
+
+export function RoasterProvider({ children }: { children: React.ReactNode }) {
+  const [profiles, setProfiles] = useState<DeviceRoastProfileHome[]>([]);
+  const [deviceProfileName, setDeviceProfileName] = useState<string | null>(null);
+  const [chosenProfileName, setChosenProfileName] = useState<string | null>(null);
 
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
+
     const url = event.dataTransfer.getData('text/plain');
     const urlProfile = ikawaUrlToDeviceProfile(url);
 
-    setProfiles((prev) => [...prev, urlProfile]);
+    // append, but only if not already there
+    setProfiles((prev) =>
+      prev.some((item) => item.name === urlProfile.name) ? prev : [...prev, urlProfile],
+    );
   };
 
   const normalized = profiles.map((profile) => ({
@@ -33,7 +45,6 @@ export default function Roaster() {
       power: point.power, // TODO: not sure what the units are
     })),
   }));
-  // console.log(normalized);
 
   return (
     <div
@@ -41,20 +52,36 @@ export default function Roaster() {
       onDragOver={(event) => event.preventDefault()}
       onDrop={handleDrop}
     >
-      <RoasterLink
-        status={status}
-        isConnected={isConnected}
-        isConnecting={isConnecting}
-        onConnect={connect}
-        onDisconnect={disconnect}
-      />
-
-      {normalized.length > 0 && (
-        <div className="w-full space-y-3">
-          <RoasterProfileChart profiles={normalized} />
-          <RoasterProfileTable profiles={normalized} />
-        </div>
-      )}
+      <RoasterContext.Provider
+        value={{
+          profiles: normalized,
+          setProfiles,
+          deviceProfileName,
+          setDeviceProfileName,
+          chosenProfileName,
+          setChosenProfileName,
+        }}
+      >
+        {children}
+      </RoasterContext.Provider>
     </div>
+  );
+}
+
+export function useRoaster() {
+  const context = useContext(RoasterContext);
+  if (!context) throw new Error('useRoaster must be used within RoasterProvider');
+  return context;
+}
+
+// https://www.ikawacoffee.com/pro-sample-roaster-profiles/
+export default function Roaster() {
+  return (
+    <RoasterProvider>
+      <RoasterLink />
+      <RoasterProfiles />
+      <RoasterProfileChart />
+      <RoasterProfileTable />
+    </RoasterProvider>
   );
 }

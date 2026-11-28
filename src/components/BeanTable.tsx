@@ -17,7 +17,7 @@ function formatBeanSpec(bean: BeanShape, spec: string) {
   const value = bean.specifications?.[spec];
   if (!value) return '-';
 
-  return (spec === 'harvest') ? formatHarvest(value) : value;
+  return spec === 'harvest' ? formatHarvest(value) : value;
 }
 
 function formatHarvest(value: string) {
