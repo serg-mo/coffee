@@ -1,8 +1,8 @@
 import React, { useContext } from 'react';
-import BeanLink from './BeanLink';
+import { IoMdCloseCircle } from 'react-icons/io';
+import { FaChartArea } from "react-icons/fa";
 import BeanContext from '../BeanContext';
 import BeanShape from '../types/BeanShape';
-import { start } from 'repl';
 
 const COMPARISON_SPECS = [
   'category', // conventional or organic
@@ -53,17 +53,18 @@ function formatHarvest(value: string) {
   return (
     <div className="flex justify-between w-fit max-w-content">
       {months.map((month, index) => {
+        const isCurrent = index === current;
         const isHighlighted =
           from <= to
             ? index >= from && index <= to // regular, 3-7
             : index >= from || index <= to; // wrap around, 7-3
 
-        const isCurrent = index === current;
+        const className = `${isHighlighted ? 'bg-gray-400' : 'bg-gray-200'} ${isCurrent ? 'border-gray-800' : 'border-gray-200'}`
 
         return (
           <span
             key={month}
-            className={`text-[9px] size-[11px] font-bold flex items-center justify-center rounded-full ${isHighlighted ? 'bg-gray-400' : 'bg-gray-200'} ${isCurrent ? 'border border-1 border-black' : ''}`}
+            className={`text-[9px] size-[11px] leading-none font-bold flex items-center justify-center rounded-full border ${className}`}
           >
             {month[0].toUpperCase()}
           </span>
@@ -74,7 +75,7 @@ function formatHarvest(value: string) {
 }
 
 export default function BeanTable() {
-  const { beanNames, beanData } = useContext(BeanContext);
+  const { beanNames, beanData, toggleBean } = useContext(BeanContext);
   const beans = beanNames.map((name) => beanData[name]).filter(Boolean);
 
   const specs = beans.length === 1 ? Object.keys(beans[0].specifications) : COMPARISON_SPECS;
@@ -86,12 +87,27 @@ export default function BeanTable() {
       <thead>
         <tr className="bg-gray-200">
           <th className={`${colStyle} p-2 text-left font-bold`}>SKU</th>
-          {/* one column per bean */}
-          {beans.map((bean) => (
-            <td key={bean.sku} className="p-2 truncate">
-              <BeanLink bean={bean} />
-            </td>
-          ))}
+          {beans.map((bean) => {
+            const cartUrl = `https://www.coffeebeancorral.com/search?q=${bean.sku}`;
+            const roastUrl = `./roaster/${bean.sku}`;
+
+            return (
+              <td key={bean.sku} className="p-2 truncate">
+                <div className="flex flex-row items-center gap-1">
+                  <a href={cartUrl} target="_blank" rel="noopener noreferrer" className="hover:underline truncate cursor-pointer">
+                    {bean.sku?.toUpperCase()}
+                  </a>
+                  {beanNames.length > 1 && (<IoMdCloseCircle onClick={() => toggleBean(bean.sku)} className="shrink-0 cursor-pointer" />)}
+                  {/* {beanNames.length == 1
+                    && (
+                      <a href={roastUrl} target="_blank" rel="noopener noreferrer" className="hover:underline truncate cursor-pointer">
+                        <FaChartArea />
+                      </a>
+                    )} */}
+                </div>
+              </td>
+            )
+          })}
         </tr>
       </thead>
 
@@ -99,7 +115,6 @@ export default function BeanTable() {
         {specs.map((spec) => (
           <tr key={spec} className="border-b border-gray-300">
             <td className="p-2 text-left font-bold text-nowrap capitalize">{spec}</td>
-            {/* one column per bean */}
             {beans.map((bean) => (
               <td
                 key={bean.sku}

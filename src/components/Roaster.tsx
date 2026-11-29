@@ -48,11 +48,7 @@ export function RoasterProvider({ children }: { children: React.ReactNode }) {
   }));
 
   return (
-    <div
-      className="h-[6in] w-[4in] overflow-hidden flex flex-col gap-2 mx-auto"
-      onDragOver={(event) => event.preventDefault()}
-      onDrop={handleDrop}
-    >
+    <div onDragOver={(event) => event.preventDefault()} onDrop={handleDrop}>
       <RoasterContext.Provider
         value={{
           profiles: normalized,
@@ -87,7 +83,7 @@ export default function Roaster({ id }: { id?: string }) {
       <RoasterProfileChart />
       <RoasterProfileTable />
 
-      {/* <RoasterLog /> */}
+      <RoasterLog />
     </RoasterProvider>
   );
 }

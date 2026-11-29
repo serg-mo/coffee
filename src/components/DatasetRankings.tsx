@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
-import DataShapePair from 'types/DataShapePair';
-import DataShapeQuad from 'types/DataShapeQuad';
+import DataShapePair from '../types/DataShapePair';
+import DataShapeQuad from '../types/DataShapeQuad';
 import { getTotals } from '../utils/comparisons';
 import BeanContext from '../BeanContext';
 
@@ -14,7 +14,7 @@ export default function DatasetRankings({
   const { beanData, beanNames, toggleBean } = useContext(BeanContext);
   if (!dataset) {
     return (
-      <div className="w-48 h-48 flex items-center justify-center border border-dashed border-gray-300">
+      <div className="size-48 flex items-center justify-center border border-dashed border-gray-300">
         rankings
       </div>
     );
@@ -23,18 +23,18 @@ export default function DatasetRankings({
   const totals = getTotals(dataset);
 
   return (
-    <table className="w-48 border-collapse text-nowrap">
+    <table className="size-48 m-auto border-collapse select-none">
       <tbody>
         {totals.map(([name, wins]) => (
           <tr
             key={name}
-            className={`cursor-pointer border border border-gray-300 ${beanNames.includes(name) ? 'font-bold' : ''} ${wins === MAX_WINS ? 'bg-gray-200' : 'bg-white'}`}
+            className={`cursor-pointer border border-gray-300 ${beanNames.includes(name) ? 'font-bold' : ''} ${wins === MAX_WINS ? 'bg-gray-200' : 'bg-white'}`}
             onClick={() => toggleBean(name)}
           >
-            <td title={name.toUpperCase()} className="w-full p-2 truncate">
+            <td title={name.toUpperCase()} className="w-3/4 px-2 truncate">
               {beanData[name]?.specifications?.['country'] || name.toUpperCase()}
             </td>
-            <td className="p-2 text-right">{wins}</td>
+            <td className="px-2 text-right">{wins}</td>
           </tr>
         ))}
       </tbody>

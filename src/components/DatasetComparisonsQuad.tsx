@@ -5,20 +5,20 @@ import DatasetCheck from './DatasetCheck';
 export default function DatasetComparisonsQuad({ dataset }: { dataset: DataShapeQuad | null }) {
   if (!dataset || !dataset.comparisons) {
     return (
-      <div className="size-40 m-auto flex items-center justify-center border border-dashed border-gray-300">
+      <div className="size-48 m-auto flex items-center justify-center border border-dashed border-gray-300">
         comparisons
       </div>
     );
   }
 
   const names = Object.keys(dataset.names); // a, b, c, d, e
-  const cellClassName = 'size-8 border border-gray-300 bg-gray-200';
+  const cellClassName = 'size-8 border border-gray-300 bg-gray-200 text-center';
 
   return (
-    <table className="size-40 m-auto border-collapse text-center text-l select-none">
+    <table className="size-48 m-auto border-collapse select-none">
       <thead>
         <tr>
-          <th key="transitively-complete" className={cellClassName}>
+          <th className={cellClassName}>
             <DatasetCheck dataset={dataset} />
           </th>
           {Array.from({ length: names.length - 1 }).map((_, index) => (

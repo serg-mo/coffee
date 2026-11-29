@@ -22,7 +22,7 @@ function RoastLabelHeader({ roast, bean }: { roast: RoastShape; bean: BeanShape 
   const dropTemp = roast.ibtsTemperature[roast.ibtsTemperature.length - 1];
 
   return (
-    <div className="text-center flex flex-col gap-1 text-[10px] font-bold m-2">
+    <div className="text-center text-[10px] font-bold">
       <div className="text-[22px] text-center leading-tight">
         {bean.specifications?.['country']}: {bean.specifications?.['local region']}
       </div>

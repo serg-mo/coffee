@@ -23,14 +23,12 @@ export default function BeanChart({ beans }: { beans: BeanShape[] }) {
     })),
   };
 
+  // TODO: visualize the ranking value on the radar chart (0..8) range
+  // TODO: sizes should be relative, so it looks good on iPad + 4x6 label
   return (
-    <div className="w-full flex flex-row justify-between items-center m-auto">
-      <div className="w-1/2">
-        <RadarChart data={attributeData} max={MAX_ATTRIBUTE} fontSize={14} />
-      </div>
-      <div className="w-1/2">
-        <RadarChart data={flavorData} max={MAX_FLAVOR} fontSize={14} />
-      </div>
+    <div className="w-full h-1/3 my-3 flex flex-row justify-between items-center">
+      <RadarChart data={attributeData} max={MAX_ATTRIBUTE} fontSize={13} />
+      <RadarChart data={flavorData} max={MAX_FLAVOR} fontSize={13} />
     </div>
   );
 }

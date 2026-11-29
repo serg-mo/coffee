@@ -11,7 +11,7 @@ export default function DatasetComparisonsPair({
 }) {
   if (!dataset || !dataset.comparisons) {
     return (
-      <div className="h-48 w-48 flex items-center justify-center border border-dashed border-gray-300">
+      <div className="size-48 flex items-center justify-center border border-dashed border-gray-300">
         comparisons
       </div>
     );
@@ -28,8 +28,6 @@ export default function DatasetComparisonsPair({
   const getTotalWins = (name: string) =>
     comparisonsFlat.filter((winner: string) => winner === name).length;
 
-  const cellClassName = 'border border-gray-300 w-8 h-8 bg-gray-200';
-
   const getBg = (row, col) => {
     if (comparisons[row][col] != comparisons[col][row]) {
       return 'text-red-600 bg-white';
@@ -43,11 +41,13 @@ export default function DatasetComparisonsPair({
       : [row.toUpperCase(), row == comparisons[row][col] ? '>' : '<', col.toUpperCase()].join(' ');
   };
 
+  const cellClassName = 'size-8 border border-gray-300 bg-gray-200 text-center';
+
   return (
-    <table className="border-collapse text-center select-none">
+    <table className="size-48 m-auto border-collapse select-none">
       <thead>
         <tr>
-          <th key="transitively-complete" className={cellClassName}>
+          <th className={cellClassName}>
             <DatasetCheck dataset={dataset} />
           </th>
           {names.map((col) => (

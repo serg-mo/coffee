@@ -43,7 +43,7 @@ export default function App() {
 
   return (
     <BeanContext.Provider value={{ beanData, beanNames, setBeanNames, toggleBean }}>
-      <div className="flex flex-col m-auto w-full lg:w-4xl max-w-4xl text-gray-600">
+      <div className="w-full lg:w-4xl max-w-4xl h-screen">
         <Datasets />
 
         {beans.length > 0 ? <BeanChart beans={beans} /> : <About />}

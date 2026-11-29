@@ -1,8 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import RoastLabel from './components/RoastLabel';
-import RoastShape from './types/RoastShape';
 import Roaster from './components/Roaster';
 
 import './index.css';
@@ -24,6 +23,8 @@ const RouteComponent = () => {
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
-    <RouteComponent />
+    <div className="flex flex-col p-2 gap-2 mx-auto w-full lg:w-4xl max-w-4xl h-screen text-gray-600">
+      <RouteComponent />
+    </div>
   </React.StrictMode>,
 );

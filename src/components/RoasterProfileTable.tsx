@@ -16,7 +16,7 @@ export default function RoasterProfileTable() {
       {profiles.map(({ name, tempPoints, fanPoints }) => (
         <div
           key={name}
-          className={`max-w-24 ${name === deviceProfileName ? 'bg-gray-100' : ''} ${name === chosenProfileName ? 'border border-1 border-gray-500' : ''}`}
+          className={`max-w-24 ${name === deviceProfileName ? 'bg-gray-100' : ''} ${name === chosenProfileName ? 'border border-gray-500' : ''}`}
           onClick={() => setChosenProfileName(name)}
         >
           <div className="text-[9px] font-medium truncate" title={name}>
