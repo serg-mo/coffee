@@ -15,6 +15,7 @@ export async function fetchProductUrl(url: string) {
 
   if (data.sku) {
     console.log(`${data.sku}: ${data.name}`);
+    // TODO: preserve my own density prop, if available
     fs.writeFileSync(getSkuPath(data.sku), JSON.stringify(data, null, 2));
   } else {
     console.error(`fetchProductUrl ${url}`);
@@ -65,6 +66,7 @@ async function fetchProductUrlInner(url: string) {
   });
 
   // TODO: replace literal '\n' with newlines, then collapse them
+  // TODO: cut out "Cupping notes: " and render them separately
   const description = product.description.replace(/’/g, "'");
 
   return {
@@ -83,12 +85,7 @@ function normalizeSpecifications(
   specifications: Record<string, string> = {},
 ): Record<string, string> {
   // if the key contains this word, it becomes that word, e.g., "bean category" => "category"
-  const shortKeys = [
-    'organic',
-    'decaf',
-    'category',
-    'rainforest alliance'
-  ]; // must be lowercase
+  const shortKeys = ['organic', 'decaf', 'category', 'rainforest alliance']; // must be lowercase
 
   return Object.fromEntries(
     Object.entries(specifications).map(([key, value]) => {

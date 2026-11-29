@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "t21k0+80TbWJIC7fT8ppiw==",
+  "name": "Washed Typica Mexico Ensambles",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1394
+    },
+    {
+      "time": 620,
+      "temp": 1541
+    },
+    {
+      "time": 1180,
+      "temp": 1667
+    },
+    {
+      "time": 1800,
+      "temp": 1781
+    },
+    {
+      "time": 2410,
+      "temp": 1865
+    },
+    {
+      "time": 3000,
+      "temp": 1947
+    },
+    {
+      "time": 3590,
+      "temp": 2008
+    },
+    {
+      "time": 4400,
+      "temp": 2050
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 204
+    },
+    {
+      "time": 4400,
+      "power": 170
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "Ev8/uNpDR0aeUBu6jcej4w==",
+  "name": "WOC | Long Miles Burundi",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1554
+    },
+    {
+      "time": 324,
+      "temp": 1673
+    },
+    {
+      "time": 625,
+      "temp": 1766
+    },
+    {
+      "time": 1173,
+      "temp": 1881
+    },
+    {
+      "time": 1605,
+      "temp": 1943
+    },
+    {
+      "time": 2054,
+      "temp": 1992
+    },
+    {
+      "time": 2533,
+      "temp": 2032
+    },
+    {
+      "time": 2988,
+      "temp": 2054
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 204
+    },
+    {
+      "time": 1057,
+      "power": 194
+    },
+    {
+      "time": 1606,
+      "power": 188
+    },
+    {
+      "time": 2245,
+      "power": 180
+    },
+    {
+      "time": 2988,
+      "power": 170
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

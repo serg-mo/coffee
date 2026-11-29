@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "id": "J7GjpHz6RAuPamTs46r4wA==",
+  "name": "Alexandru Niculae-Eval",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1751
+    },
+    {
+      "time": 209,
+      "temp": 1005
+    },
+    {
+      "time": 808,
+      "temp": 976
+    },
+    {
+      "time": 1086,
+      "temp": 1152
+    },
+    {
+      "time": 1465,
+      "temp": 1348
+    },
+    {
+      "time": 2047,
+      "temp": 1623
+    },
+    {
+      "time": 2649,
+      "temp": 1870
+    },
+    {
+      "time": 3116,
+      "temp": 1991
+    },
+    {
+      "time": 3577,
+      "temp": 2029
+    },
+    {
+      "time": 3955,
+      "temp": 2032
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 203
+    },
+    {
+      "time": 570,
+      "power": 202
+    },
+    {
+      "time": 1190,
+      "power": 209
+    },
+    {
+      "time": 1790,
+      "power": 211
+    },
+    {
+      "time": 2400,
+      "power": 189
+    },
+    {
+      "time": 3000,
+      "power": 190
+    },
+    {
+      "time": 3466,
+      "power": 189
+    },
+    {
+      "time": 3955,
+      "power": 181
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

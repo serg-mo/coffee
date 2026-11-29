@@ -1,8 +1,9 @@
 import React, { useContext } from 'react';
 import { IoMdCloseCircle } from 'react-icons/io';
-import { FaChartArea } from "react-icons/fa";
-import BeanContext from '../BeanContext';
+import { FaChartArea } from 'react-icons/fa';
+import { useBeans } from '../contexts/BeanContext';
 import BeanShape from '../types/BeanShape';
+import { Link } from 'react-router-dom';
 
 const COMPARISON_SPECS = [
   'category', // conventional or organic
@@ -59,7 +60,7 @@ function formatHarvest(value: string) {
             ? index >= from && index <= to // regular, 3-7
             : index >= from || index <= to; // wrap around, 7-3
 
-        const className = `${isHighlighted ? 'bg-gray-400' : 'bg-gray-200'} ${isCurrent ? 'border-gray-800' : 'border-gray-200'}`
+        const className = `${isHighlighted ? 'bg-gray-400' : 'bg-gray-200'} ${isCurrent ? 'border-gray-800' : 'border-gray-200'}`;
 
         return (
           <span
@@ -75,7 +76,7 @@ function formatHarvest(value: string) {
 }
 
 export default function BeanTable() {
-  const { beanNames, beanData, toggleBean } = useContext(BeanContext);
+  const { beanNames, beanData, toggleBean } = useBeans();
   const beans = beanNames.map((name) => beanData[name]).filter(Boolean);
 
   const specs = beans.length === 1 ? Object.keys(beans[0].specifications) : COMPARISON_SPECS;
@@ -89,24 +90,32 @@ export default function BeanTable() {
           <th className={`${colStyle} p-2 text-left font-bold`}>SKU</th>
           {beans.map((bean) => {
             const cartUrl = `https://www.coffeebeancorral.com/search?q=${bean.sku}`;
-            const roastUrl = `./roaster/${bean.sku}`;
+            const roastUrl = `/roaster/${bean.sku}`;
 
             return (
               <td key={bean.sku} className="p-2 truncate">
                 <div className="flex flex-row items-center gap-1">
-                  <a href={cartUrl} target="_blank" rel="noopener noreferrer" className="hover:underline truncate cursor-pointer">
+                  <a
+                    href={cartUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline truncate cursor-pointer"
+                  >
                     {bean.sku?.toUpperCase()}
                   </a>
-                  {beanNames.length > 1 && (<IoMdCloseCircle onClick={() => toggleBean(bean.sku)} className="shrink-0 cursor-pointer" />)}
-                  {/* {beanNames.length == 1
-                    && (
-                      <a href={roastUrl} target="_blank" rel="noopener noreferrer" className="hover:underline truncate cursor-pointer">
-                        <FaChartArea />
-                      </a>
-                    )} */}
+                  {beans.length == 1 ? (
+                    <Link to={roastUrl} target="_blank">
+                      <FaChartArea />
+                    </Link>
+                  ) : (
+                    <IoMdCloseCircle
+                      onClick={() => toggleBean(bean.sku)}
+                      className="shrink-0 cursor-pointer"
+                    />
+                  )}
                 </div>
               </td>
-            )
+            );
           })}
         </tr>
       </thead>

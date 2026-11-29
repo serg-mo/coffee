@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { DeviceRoastProfile, IkawaClient } from '@freekawa/ikawa-home-protocol';
 import { IkawaBleTransport } from '@freekawa/ikawa-home-web-bluetooth';
 import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
-import { useRoaster } from './Roaster';
+import { useRoaster } from '../contexts/RoasterContext';
 
 export function useIkawa() {
   const client = useRef<IkawaClient | null>(null);
@@ -31,20 +31,23 @@ export function useIkawa() {
     setIsConnected(false);
     setProfile(null);
 
-    // NOTE: both calls are necessary the following getProfile
-    const device = await client.current.requestDevice();
-    const result = await client.current.connect(device);
-    const response = await client.current.getProfile();
-    const deviceProfile = response.respProfileGet?.profile;
+    try {
+      // NOTE: both calls are necessary the following getProfile
+      const device = await client.current.requestDevice();
+      const result = await client.current.connect(device);
+      const response = await client.current.getProfile();
 
-    if (!deviceProfile) {
-      throw new Error('Roaster returned no profile');
+      const deviceProfile = response?.respProfileGet?.profile;
+      if (!deviceProfile) {
+        throw new Error('Roaster returned no profile');
+      }
+
+      setIsConnected(true);
+      setProfile(deviceProfile);
+      console.log(`Connected to ${result.deviceName}: ${deviceProfile.name}`);
+    } catch (e) {
+      console.error(e);
     }
-
-    setIsConnected(true);
-    setProfile(deviceProfile);
-
-    console.log(`Connected to ${result.deviceName}: ${deviceProfile.name}`);
   }, []);
 
   const disconnect = useCallback(async () => {
@@ -87,30 +90,29 @@ export default function RoasterLink() {
   }, [profile]);
 
   const indicator = isConnected ? 'bg-green-400' : 'bg-gray-500';
+  const buttonStyle = 'rounded-md px-1 py-0.5 text-sm font-medium bg-blue-500 text-white';
 
   return (
-    <div className="inline-flex justify-center items-center gap-2 p-2 print:hidden">
+    <div className="m-auto flex justify-center items-center gap-2 print:hidden">
       <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${indicator}`} />
 
-      <button
-        onClick={isConnected ? disconnect : connect}
-        className="rounded-md px-1 py-0.5 text-sm font-medium bg-blue-600 text-white"
-      >
+      <button onClick={isConnected ? disconnect : connect} className={buttonStyle}>
         {isConnected ? 'Disconnect' : 'Connect'}
       </button>
 
-      <button
-        onClick={() => {
-          if (deviceProfileName !== chosenProfileName) {
-            const profile = profiles.find((item) => item.name === chosenProfileName);
-            if (profile) setDeviceProfile(profile);
-          }
-        }}
-        disabled={!isConnected}
-        className={`rounded-md px-1 py-0.5 text-sm font-medium transition-colors disabled:cursor-wait disabled:opacity-50 bg-blue-600 text-white`}
-      >
-        Set Profile
-      </button>
+      {isConnected && (
+        <button
+          onClick={() => {
+            if (deviceProfileName !== chosenProfileName) {
+              const profile = profiles.find((item) => item.name === chosenProfileName);
+              if (profile) setDeviceProfile(profile);
+            }
+          }}
+          className={buttonStyle}
+        >
+          Set Profile
+        </button>
+      )}
     </div>
   );
 }

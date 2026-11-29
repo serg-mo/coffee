@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "ImgAIaD3Q0GVJiOO1pGCaw==",
+  "name": "Mercanta Profile",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1598
+    },
+    {
+      "time": 900,
+      "temp": 1901
+    },
+    {
+      "time": 1206,
+      "temp": 1999
+    },
+    {
+      "time": 2408,
+      "temp": 2028
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 176
+    },
+    {
+      "time": 2408,
+      "power": 179
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

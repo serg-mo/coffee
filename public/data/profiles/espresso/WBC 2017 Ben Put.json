@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "W2WEQcFBSlyNFmj4Ug+AAQ==",
+  "name": "WBC 2017 Ben Put",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1360
+    },
+    {
+      "time": 970,
+      "temp": 1550
+    },
+    {
+      "time": 2380,
+      "temp": 1870
+    },
+    {
+      "time": 3340,
+      "temp": 1930
+    },
+    {
+      "time": 3860,
+      "temp": 1960
+    },
+    {
+      "time": 4320,
+      "temp": 1970
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 208
+    },
+    {
+      "time": 4320,
+      "power": 190
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

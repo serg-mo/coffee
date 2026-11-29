@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "VNMizcLhTm+mTg9b2FQmZA==",
+  "name": "WBC2017 A. Eiermann El Puente",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 999
+    },
+    {
+      "time": 174,
+      "temp": 1400
+    },
+    {
+      "time": 839,
+      "temp": 1594
+    },
+    {
+      "time": 1464,
+      "temp": 1754
+    },
+    {
+      "time": 2103,
+      "temp": 1861
+    },
+    {
+      "time": 2643,
+      "temp": 1907
+    },
+    {
+      "time": 3153,
+      "temp": 1929
+    },
+    {
+      "time": 3503,
+      "temp": 1940
+    },
+    {
+      "time": 3812,
+      "temp": 1943
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 228
+    },
+    {
+      "time": 1204,
+      "power": 188
+    },
+    {
+      "time": 2923,
+      "power": 175
+    },
+    {
+      "time": 3812,
+      "power": 176
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

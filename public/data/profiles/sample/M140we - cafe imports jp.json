@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "gI0nMXjvRG6t+MJY5QVoBg==",
+  "name": "M140we - cafe imports jp",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1400
+    },
+    {
+      "time": 190,
+      "temp": 1000
+    },
+    {
+      "time": 690,
+      "temp": 1480
+    },
+    {
+      "time": 1213,
+      "temp": 1734
+    },
+    {
+      "time": 1820,
+      "temp": 1930
+    },
+    {
+      "time": 2580,
+      "temp": 2063
+    },
+    {
+      "time": 3471,
+      "temp": 2151
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 211
+    },
+    {
+      "time": 3471,
+      "power": 175
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

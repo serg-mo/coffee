@@ -1,68 +1,15 @@
-import React, { useEffect, useState } from 'react';
-
-import Datasets from './components/Datasets';
-import About from './components/About';
-import BeanChart from './components/BeanChart';
-import BeanTable from './components/BeanTable';
-import BeanContext from './BeanContext';
-import BeanShape from './types/BeanShape';
-import { getBeanData } from './utils/beans';
-
-const MAX_COMPARISON_BEANS = 6;
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Home from './components/Home';
+import Roaster from './components/Roaster';
 
 export default function App() {
-  // TODO: wins are only visible from the dataset, i.e., charts can't look it up
-  // TODO: rename/refactor beanNames to beanRanks, [name => wins]
-  const [beanNames, setBeanNames] = useState<string[]>([]);
-  const [beanData, setBeanData] = useState<Record<string, BeanShape>>({}); // NOTE: names change, data stays
-
-  useEffect(() => {
-    // NOTE: we re-try missing ones every time the list changes
-    const missingNames = beanNames.filter((sku) => !beanData[sku]);
-    if (!missingNames.length) return;
-
-    Promise.all(missingNames.map(getBeanData)).then((results) => {
-      setBeanData((prev) => ({
-        ...prev,
-        ...Object.fromEntries(
-          missingNames.map((sku, i) => [sku, results[i]]).filter(([, value]) => value), // SKU => BeanShape
-        ),
-      }));
-    });
-  }, [beanNames]);
-
-  const toggleBean = (name: string) =>
-    setBeanNames((prev: string[]) =>
-      prev.includes(name)
-        ? prev.filter((v: string) => v !== name)
-        : [...prev, name].slice(0, MAX_COMPARISON_BEANS),
-    );
-
-  const beans = beanNames.map((name) => beanData[name]).filter(Boolean);
-  // console.log({ beanNames, beanData, beans });
-
   return (
-    <BeanContext.Provider value={{ beanData, beanNames, setBeanNames, toggleBean }}>
-      <div className="w-full lg:w-4xl max-w-4xl h-screen">
-        <Datasets />
-
-        {beans.length > 0 ? <BeanChart beans={beans} /> : <About />}
-
-        {beans.length > 0 &&
-          (beans.length === 1 ? (
-            <div className="flex flex-row w-full gap-4">
-              <div className="w-1/2">
-                <BeanTable />
-              </div>
-
-              <div className="w-1/2 leading-relaxed whitespace-pre-line text-justify">
-                {beans[0].description}
-              </div>
-            </div>
-          ) : (
-            <BeanTable />
-          ))}
-      </div>
-    </BeanContext.Provider>
+    <div className="flex flex-col p-2 gap-2 mx-auto w-full lg:w-4xl max-w-4xl h-full text-gray-600">
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/roaster/:name" element={<Roaster />} />
+      </Routes>
+    </div>
   );
 }

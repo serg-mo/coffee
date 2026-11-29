@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "2bOz74CERDqKbSbfAUqUnQ==",
+  "name": "IKAWA SCA Lecture: Ben Put",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1460
+    },
+    {
+      "time": 720,
+      "temp": 1400
+    },
+    {
+      "time": 2280,
+      "temp": 1734
+    },
+    {
+      "time": 3210,
+      "temp": 1850
+    },
+    {
+      "time": 3560,
+      "temp": 1909
+    },
+    {
+      "time": 4100,
+      "temp": 1940
+    },
+    {
+      "time": 4749,
+      "temp": 1957
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 202
+    },
+    {
+      "time": 3668,
+      "power": 177
+    },
+    {
+      "time": 4749,
+      "power": 156
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

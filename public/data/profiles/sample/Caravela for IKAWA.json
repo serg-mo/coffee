@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "id": "8f+Akra5TyyHzHQvZkheNg==",
+  "name": "Caravela for IKAWA",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1390
+    },
+    {
+      "time": 400,
+      "temp": 1337
+    },
+    {
+      "time": 500,
+      "temp": 1530
+    },
+    {
+      "time": 700,
+      "temp": 1580
+    },
+    {
+      "time": 800,
+      "temp": 1610
+    },
+    {
+      "time": 900,
+      "temp": 1630
+    },
+    {
+      "time": 1200,
+      "temp": 1700
+    },
+    {
+      "time": 1500,
+      "temp": 1760
+    },
+    {
+      "time": 1800,
+      "temp": 1810
+    },
+    {
+      "time": 2100,
+      "temp": 1860
+    },
+    {
+      "time": 2400,
+      "temp": 1900
+    },
+    {
+      "time": 2700,
+      "temp": 1940
+    },
+    {
+      "time": 3000,
+      "temp": 1970
+    },
+    {
+      "time": 3300,
+      "temp": 2000
+    },
+    {
+      "time": 3600,
+      "temp": 2020
+    },
+    {
+      "time": 3700,
+      "temp": 2030
+    },
+    {
+      "time": 4220,
+      "temp": 2040
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 204
+    },
+    {
+      "time": 4220,
+      "power": 153
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

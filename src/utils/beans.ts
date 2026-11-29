@@ -12,7 +12,7 @@ export function getBeanData(name: string) {
   const url = `${__webpack_public_path__}data/beans/${name.toLowerCase()}.json`;
 
   if (beanCache.has(url)) {
-    return Promise.resolve(beanCache.get(url));
+    return Promise.resolve(beanCache.get(url)); // must be a promise to match below
   }
 
   return fetch(url)
@@ -21,7 +21,7 @@ export function getBeanData(name: string) {
       if (data) beanCache.set(url, data);
       return data;
     })
-    .catch(() => null); // NOTE: silent fail for missing bean data
+    .catch(() => null); // NOTE: silent fail
 }
 
 export function getDataset(year: number, region: string) {
@@ -29,7 +29,7 @@ export function getDataset(year: number, region: string) {
   const url = `${__webpack_public_path__}data/${year}/${region}.json`;
 
   if (datasetCache.has(url)) {
-    return Promise.resolve(datasetCache.get(url));
+    return Promise.resolve(datasetCache.get(url)); // must be a promise to match below
   }
 
   return fetch(url)
@@ -38,7 +38,7 @@ export function getDataset(year: number, region: string) {
       if (data) datasetCache.set(url, data);
       return data;
     })
-    .catch(() => null); // NOTE: silent fail for missing bean data
+    .catch(() => null); // NOTE: silent fail
 }
 
 export function formatSeconds(seconds: number) {

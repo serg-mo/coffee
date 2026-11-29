@@ -3,7 +3,7 @@ import DataShapeQuad from '../types/DataShapeQuad';
 import DataShapePair from '../types/DataShapePair';
 import DatasetComparisonsPair from './DatasetComparisonsPair';
 import DatasetRankings from './DatasetRankings';
-import BeanContext from '../BeanContext';
+import { useBeans } from '../contexts/BeanContext';
 import { getDataset } from '../utils/beans';
 
 export const TABS = ['rankings', 'comparisons']; // must match with below
@@ -17,7 +17,7 @@ export default function Dataset({
   region: string;
   tab: number;
 }) {
-  const { setBeanNames } = useContext(BeanContext);
+  const { setBeanNames } = useBeans();
   const [dataset, setDataset] = useState<DataShapeQuad | DataShapePair | null>(null);
 
   // TODO: two network calls in strict mode, cache does not help because they are both inflight

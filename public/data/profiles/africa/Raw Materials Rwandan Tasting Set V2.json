@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "1gaMHgvdQ66lT5mVe1j/7w==",
+  "name": "Raw Materials Rwandan Tasting Set V2",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1196
+    },
+    {
+      "time": 20,
+      "temp": 285
+    },
+    {
+      "time": 810,
+      "temp": 732
+    },
+    {
+      "time": 1720,
+      "temp": 1173
+    },
+    {
+      "time": 2500,
+      "temp": 1522
+    },
+    {
+      "time": 3380,
+      "temp": 1859
+    },
+    {
+      "time": 3850,
+      "temp": 1976
+    },
+    {
+      "time": 4290,
+      "temp": 2047
+    },
+    {
+      "time": 4690,
+      "temp": 2078
+    },
+    {
+      "time": 5330,
+      "temp": 2107
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 198
+    },
+    {
+      "time": 1380,
+      "power": 216
+    },
+    {
+      "time": 4410,
+      "power": 163
+    },
+    {
+      "time": 5330,
+      "power": 153
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

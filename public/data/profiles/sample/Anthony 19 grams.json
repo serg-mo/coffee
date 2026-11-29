@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "HsUiLA9QSdCC20yEXs45PQ==",
+  "name": "Anthony 19 grams",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1590
+    },
+    {
+      "time": 170,
+      "temp": 1510
+    },
+    {
+      "time": 830,
+      "temp": 1720
+    },
+    {
+      "time": 1285,
+      "temp": 1822
+    },
+    {
+      "time": 1705,
+      "temp": 1905
+    },
+    {
+      "time": 2228,
+      "temp": 1975
+    },
+    {
+      "time": 2598,
+      "temp": 2005
+    },
+    {
+      "time": 2900,
+      "temp": 2012
+    },
+    {
+      "time": 3189,
+      "temp": 2002
+    },
+    {
+      "time": 3500,
+      "temp": 1979
+    },
+    {
+      "time": 4030,
+      "temp": 1922
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 233
+    },
+    {
+      "time": 4030,
+      "power": 184
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

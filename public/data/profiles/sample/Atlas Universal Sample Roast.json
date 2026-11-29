@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "/MgnWcoDTeG+aL6XmQJgAQ==",
+  "name": "Atlas Universal Sample Roast",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 934
+    },
+    {
+      "time": 3410,
+      "temp": 2100
+    },
+    {
+      "time": 4200,
+      "temp": 2155
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 178
+    },
+    {
+      "time": 1200,
+      "power": 178
+    },
+    {
+      "time": 1210,
+      "power": 216
+    },
+    {
+      "time": 3410,
+      "power": 216
+    },
+    {
+      "time": 3420,
+      "power": 204
+    },
+    {
+      "time": 4200,
+      "power": 204
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

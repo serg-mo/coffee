@@ -6,6 +6,7 @@ import moment from 'moment';
 import { formatRoastLevel, formatPercent, getBeanData } from '../utils/beans';
 import RadarChart from './RadarChart';
 
+// NOTE: grid only shows up under "More Settings" > "Print using system dialog".
 function RoastLabelHeader({ roast, bean }: { roast: RoastShape; bean: BeanShape }) {
   const yieldPercentage = roast.weightRoasted / roast.weightGreen;
 
