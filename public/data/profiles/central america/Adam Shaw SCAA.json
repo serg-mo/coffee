@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "vdnhpI5qR3+2eDsy7EBQeA==",
+  "name": "Adam Shaw -SCAA Guidelines",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 790
+    },
+    {
+      "time": 2400,
+      "temp": 1590
+    },
+    {
+      "time": 3390,
+      "temp": 1870
+    },
+    {
+      "time": 4200,
+      "temp": 2010
+    },
+    {
+      "time": 5400,
+      "temp": 2089
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 195
+    },
+    {
+      "time": 5400,
+      "power": 165
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

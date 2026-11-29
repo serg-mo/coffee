@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "As94lfc2TMCwl8u3it1+iw==",
+  "name": "Patrik Rolf WBrC 2019",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1551
+    },
+    {
+      "time": 533,
+      "temp": 1710
+    },
+    {
+      "time": 1605,
+      "temp": 1797
+    },
+    {
+      "time": 2421,
+      "temp": 1827
+    },
+    {
+      "time": 3423,
+      "temp": 1870
+    },
+    {
+      "time": 4771,
+      "temp": 1931
+    },
+    {
+      "time": 6628,
+      "temp": 2015
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 202
+    },
+    {
+      "time": 6628,
+      "power": 170
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

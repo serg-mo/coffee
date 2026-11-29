@@ -1,18 +1,18 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import Dataset, { TABS } from './Dataset';
-import BeanContext from '../BeanContext';
+import { useBeans } from '../contexts/BeanContext';
 
 const YEARS = [2026, 2025, 2024];
 const REGIONS = ['africa', 'indonesia', 'central-america', 'south-america'];
 
 export default function Datasets() {
-  const { beanNames, setBeanNames } = useContext(BeanContext);
+  const { beanNames, setBeanNames } = useBeans();
   const [year, setYear] = useState(YEARS[0]);
   const [tab, setTab] = useState(0);
 
   // TODO: rankings and comparions have 5 and 6 rows respectively, so 1px difference in total height
   return (
-    <div className={`${beanNames.length > 0 ? "print:hidden" : ""}`}>
+    <div className={`${beanNames.length > 0 ? 'print:hidden' : ''}`}>
       <header className="text-xl font-bold text-center cursor-pointer select-none">
         {YEARS.includes(year - 1) && <a onClick={() => setYear(year - 1)}>&lt;</a>}
         <a onClick={() => setBeanNames([])}>{year}</a>

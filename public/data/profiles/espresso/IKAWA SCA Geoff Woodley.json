@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "bSCKJKBFRxaOXOrs+Pwc+g==",
+  "name": "IKAWA SCA Lect: Geoff Woodley",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1370
+    },
+    {
+      "time": 637,
+      "temp": 1601
+    },
+    {
+      "time": 1125,
+      "temp": 1750
+    },
+    {
+      "time": 1562,
+      "temp": 1866
+    },
+    {
+      "time": 2102,
+      "temp": 1945
+    },
+    {
+      "time": 2943,
+      "temp": 2014
+    },
+    {
+      "time": 3693,
+      "temp": 2036
+    },
+    {
+      "time": 4428,
+      "temp": 2087
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 199
+    },
+    {
+      "time": 790,
+      "power": 199
+    },
+    {
+      "time": 1290,
+      "power": 199
+    },
+    {
+      "time": 2019,
+      "power": 188
+    },
+    {
+      "time": 2715,
+      "power": 176
+    },
+    {
+      "time": 4428,
+      "power": 162
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

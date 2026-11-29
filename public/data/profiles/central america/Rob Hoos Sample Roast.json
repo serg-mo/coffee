@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "pzdmO1ZURJ6zIseiCYMJNQ==",
+  "name": "Rob Hoos Sample Roast",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 997
+    },
+    {
+      "time": 1865,
+      "temp": 1475
+    },
+    {
+      "time": 4553,
+      "temp": 1991
+    },
+    {
+      "time": 5705,
+      "temp": 2003
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 216
+    },
+    {
+      "time": 5705,
+      "power": 153
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

@@ -9,16 +9,16 @@ import {
 } from 'chart.js';
 import annotationPlugin from 'chartjs-plugin-annotation';
 import { Line } from 'react-chartjs-2';
-import { useRoaster } from './Roaster';
+import { useRoaster } from '../contexts/RoasterContext';
 import { formatTime } from '../utils/charts';
 
 ChartJS.register(Legend, LinearScale, LineElement, PointElement, Tooltip, annotationPlugin);
 
 ChartJS.defaults.font.family = 'Trebuchet MS';
-ChartJS.defaults.font.size = 6;
+ChartJS.defaults.font.size = 14; // 6 for labels
 
-export default function RoasterProfileChart() {
-  const { profiles, deviceProfileName, chosenProfileName, setChosenProfileName } = useRoaster();
+export default function RoasterProfilesChart() {
+  const { profiles, chosenProfileName } = useRoaster();
   if (!profiles.length) return;
 
   const datasets = profiles.map(({ name, tempPoints }) => ({
@@ -28,17 +28,16 @@ export default function RoasterProfileChart() {
       xAxisKey: 'time',
       yAxisKey: 'temp',
     },
-    borderColor: name === chosenProfileName ? '#FF0000' : '#374151',
-    pointRadius: 1,
+    borderColor: '#000000',
+    pointRadius: 2,
     borderWidth: 1,
-    borderDash: name === deviceProfileName ? undefined : [1, 3],
+    borderDash: name === chosenProfileName ? undefined : [1, 3],
   }));
 
   // const allTemps = profiles.flatMap(({ tempPoints }) => tempPoints.map((v) => v.temp));
   // const allTimes = profiles.flatMap(({ tempPoints }) => tempPoints.map((v) => v.time));
 
-  // biggest timestamp from every dataset
-  const maxX = Math.max(...profiles.map(({ tempPoints }) => tempPoints.at(-1).time));
+  // biggest timestamp from every dataset, Math.max(...profiles.map(({ tempPoints }) => tempPoints.at(-1).time));
 
   // const annotations = Object.fromEntries(
   //   profiles[0].fanPoints.map(({ time, power }, index) => [
@@ -63,13 +62,7 @@ export default function RoasterProfileChart() {
   const options = {
     responsive: true,
     maintainAspectRatio: true,
-    layout: {
-      // squeeze in, so it looks more curvy
-      padding: {
-        left: 40,
-        right: 40,
-      },
-    },
+    animation: false,
     plugins: {
       legend: {
         display: false,
@@ -85,10 +78,11 @@ export default function RoasterProfileChart() {
       },
     },
     scales: {
+      // NOTE: fixed scales for easy comparison, match stepSize to square the grid
       x: {
         type: 'linear',
         min: 0,
-        max: maxX,
+        max: 680,
         // afterBuildTicks(axis) {
         //   axis.ticks = allTimes.map(value => ({ value }));
         // },
@@ -96,11 +90,15 @@ export default function RoasterProfileChart() {
           callback: (value: number) => formatTime(value),
           stepSize: 20,
           autoSkip: false,
+          font: {
+            size: 10,
+          },
         },
       },
       y: {
         type: 'linear',
-        min: 100,
+        min: 100, // NOTE: Maillard starts at 140-150C
+        max: 270, // NOTE: medium roast is around 215C
         // afterBuildTicks(axis) {
         //   axis.ticks = allTemps.map(value => ({ value }));
         // },
@@ -108,14 +106,13 @@ export default function RoasterProfileChart() {
           callback: (value: number) => `${value}C`,
           stepSize: 10,
           autoSkip: false,
+          font: {
+            size: 10,
+          },
         },
       },
     },
   };
 
-  return (
-    <div className="w-full">
-      <Line data={{ datasets }} options={options} />
-    </div>
-  );
+  return <Line data={{ datasets }} options={options} />;
 }

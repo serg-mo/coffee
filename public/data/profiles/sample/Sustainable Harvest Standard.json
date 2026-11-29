@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "YRenUgo6SNiFvbMPC0C5xQ==",
+  "name": "Sustainable Harvest Standard",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1913
+    },
+    {
+      "time": 100,
+      "temp": 1249
+    },
+    {
+      "time": 759,
+      "temp": 1478
+    },
+    {
+      "time": 1366,
+      "temp": 1633
+    },
+    {
+      "time": 2058,
+      "temp": 1772
+    },
+    {
+      "time": 2779,
+      "temp": 1863
+    },
+    {
+      "time": 3470,
+      "temp": 1935
+    },
+    {
+      "time": 4169,
+      "temp": 1978
+    },
+    {
+      "time": 4721,
+      "temp": 1997
+    },
+    {
+      "time": 5293,
+      "temp": 2000
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 229
+    },
+    {
+      "time": 2087,
+      "power": 204
+    },
+    {
+      "time": 3783,
+      "power": 179
+    },
+    {
+      "time": 5293,
+      "power": 162
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

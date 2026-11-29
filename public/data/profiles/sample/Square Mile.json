@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "mhT81KxEQMOSpy6XADVcfw==",
+  "name": "Square Mile",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1370
+    },
+    {
+      "time": 1000,
+      "temp": 1650
+    },
+    {
+      "time": 1920,
+      "temp": 1850
+    },
+    {
+      "time": 3010,
+      "temp": 2010
+    },
+    {
+      "time": 3650,
+      "temp": 2110
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 197
+    },
+    {
+      "time": 790,
+      "power": 197
+    },
+    {
+      "time": 1290,
+      "power": 197
+    },
+    {
+      "time": 1800,
+      "power": 185
+    },
+    {
+      "time": 2610,
+      "power": 172
+    },
+    {
+      "time": 3650,
+      "power": 153
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

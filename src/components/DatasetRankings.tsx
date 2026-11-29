@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import DataShapePair from '../types/DataShapePair';
 import DataShapeQuad from '../types/DataShapeQuad';
 import { getTotals } from '../utils/comparisons';
-import BeanContext from '../BeanContext';
+import { useBeans } from '../contexts/BeanContext';
 
 const MAX_WINS = 8;
 
@@ -11,7 +11,7 @@ export default function DatasetRankings({
 }: {
   dataset: DataShapeQuad | DataShapePair | null;
 }) {
-  const { beanData, beanNames, toggleBean } = useContext(BeanContext);
+  const { beanData, beanNames, toggleBean } = useBeans();
   if (!dataset) {
     return (
       <div className="size-48 flex items-center justify-center border border-dashed border-gray-300">

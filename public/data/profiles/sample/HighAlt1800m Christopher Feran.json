@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "ok7RDsiyQO+r2DCLwZWrhw==",
+  "name": "HighAlt1800m Christopher Feran",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1378
+    },
+    {
+      "time": 900,
+      "temp": 1655
+    },
+    {
+      "time": 1989,
+      "temp": 1883
+    },
+    {
+      "time": 2878,
+      "temp": 1996
+    },
+    {
+      "time": 3773,
+      "temp": 2022
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 206
+    },
+    {
+      "time": 796,
+      "power": 206
+    },
+    {
+      "time": 1293,
+      "power": 204
+    },
+    {
+      "time": 1807,
+      "power": 196
+    },
+    {
+      "time": 2717,
+      "power": 188
+    },
+    {
+      "time": 3773,
+      "power": 177
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

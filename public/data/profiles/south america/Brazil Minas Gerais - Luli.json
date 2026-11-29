@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "kK1g7fUzRfGWpdAI2jKkKw==",
+  "name": "Brazil.Minas Gerais - Luli",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1847
+    },
+    {
+      "time": 150,
+      "temp": 700
+    },
+    {
+      "time": 992,
+      "temp": 1252
+    },
+    {
+      "time": 1668,
+      "temp": 1525
+    },
+    {
+      "time": 2120,
+      "temp": 1664
+    },
+    {
+      "time": 2665,
+      "temp": 1788
+    },
+    {
+      "time": 3183,
+      "temp": 1875
+    },
+    {
+      "time": 3848,
+      "temp": 1971
+    },
+    {
+      "time": 4504,
+      "temp": 2026
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 211
+    },
+    {
+      "time": 1060,
+      "power": 204
+    },
+    {
+      "time": 1710,
+      "power": 187
+    },
+    {
+      "time": 4455,
+      "power": 164
+    },
+    {
+      "time": 4504,
+      "power": 153
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

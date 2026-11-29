@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "qF7H2810S/eiuovEB6XbPg==",
+  "name": "CoffeeMind REF",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1199
+    },
+    {
+      "time": 1801,
+      "temp": 1848
+    },
+    {
+      "time": 2403,
+      "temp": 1999
+    },
+    {
+      "time": 3001,
+      "temp": 2062
+    },
+    {
+      "time": 3902,
+      "temp": 2143
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 230
+    },
+    {
+      "time": 3902,
+      "power": 153
+    }
+  ],
+  "tempSensor": 0,
+  "cooldownFan": 0
+}

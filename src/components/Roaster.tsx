@@ -2,88 +2,66 @@ import React, { useEffect, useState, createContext, useContext } from 'react';
 import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
 import ikawaUrlToDeviceProfile from '../utils/ikawaUrl';
 import RoasterLink from './RoasterLink';
-import RoasterProfileTable from './RoasterProfileTable';
-import RoasterProfileChart from './RoasterProfileChart';
+import RoasterProfilesTable from './RoasterProfilesTable';
+import RoasterProfilesChart from './RoasterProfilesChart';
 import RoasterProfiles from './RoasterProfiles';
 import RoasterLog from './RoasterLog';
+import { useParams } from 'react-router-dom';
+import { getBeanData } from '../utils/beans';
+import BeanShape from '../types/BeanShape';
+import { RoasterProvider } from '../contexts/RoasterContext';
 
-interface RoasterContextType {
-  profiles: DeviceRoastProfileHome[];
-  setProfiles: React.Dispatch<React.SetStateAction<DeviceRoastProfileHome[]>>;
-  deviceProfileName: string | null;
-  setDeviceProfileName: React.Dispatch<React.SetStateAction<string | null>>;
-  chosenProfileName: string | null;
-  setChosenProfileName: React.Dispatch<React.SetStateAction<string | null>>;
-}
-
-const RoasterContext = createContext<RoasterContextType | null>(null);
-
-export function RoasterProvider({ children }: { children: React.ReactNode }) {
-  const [profiles, setProfiles] = useState<DeviceRoastProfileHome[]>([]);
-  const [deviceProfileName, setDeviceProfileName] = useState<string | null>(null);
-  const [chosenProfileName, setChosenProfileName] = useState<string | null>(null);
-
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-
-    const url = event.dataTransfer.getData('text/plain');
-    const urlProfile = ikawaUrlToDeviceProfile(url);
-
-    // append, but only if not already there
-    setProfiles((prev) =>
-      prev.some((item) => item.name === urlProfile.name) ? prev : [...prev, urlProfile],
-    );
-  };
-
-  const normalized = profiles.map((profile) => ({
-    ...profile,
-    tempPoints: profile.tempPoints.map((point) => ({
-      time: Math.round(point.time / 10), // 1/10th of a second
-      temp: Math.round(point.temp / 10), // 1/10th of C
-    })),
-    fanPoints: profile.fanPoints.map((point) => ({
-      time: Math.round(point.time / 10), // 1/10th of a second
-      power: point.power, // TODO: not sure what the units are
-    })),
-  }));
+function BeanHeader({ beanData }: { beanData: BeanShape }) {
+  const specs = [
+    'density', // TODO: start measuring this
+    'altitude',
+    'category',
+    'process',
+  ].map(name => beanData.specifications[name])
+    .filter(Boolean);
 
   return (
-    <div onDragOver={(event) => event.preventDefault()} onDrop={handleDrop}>
-      <RoasterContext.Provider
-        value={{
-          profiles: normalized,
-          setProfiles,
-          deviceProfileName,
-          setDeviceProfileName,
-          chosenProfileName,
-          setChosenProfileName,
-        }}
-      >
-        {children}
-      </RoasterContext.Provider>
-    </div>
+    <header className="text-center space-y-1 my-2 text-gray-800">
+      <div className="text-xl font-semibold">{beanData.name}</div>
+
+      <div className="flex items-center justify-center divide-x divide-gray-300 text-sm">
+        {specs.map((spec, i) => (
+          <div key={i} className="px-3">
+            {spec}
+          </div>
+        ))}
+      </div>
+    </header>
   );
 }
 
-export function useRoaster() {
-  const context = useContext(RoasterContext);
-  if (!context) throw new Error('useRoaster must be used within RoasterProvider');
-  return context;
-}
-
 // https://www.ikawacoffee.com/pro-sample-roaster-profiles/
-export default function Roaster({ id }: { id?: string }) {
-  // console.log(`Bean id ${id}`)
-  // TODO: find all related roat logs for this bean id
+export default function Roaster() {
+  const [beanData, setBeanData] = useState(null);
+  const { name } = useParams<{ name: string }>();
 
+  useEffect(() => {
+    if (!name) return;
+    getBeanData(name).then(setBeanData);
+  }, [name]);
+
+  if (!beanData) return;
+
+  // TODO: find related roast logs for the same bean beanData.specifications[sku, density, altitude, country, local region, global region] in that order
   return (
     <RoasterProvider>
-      <RoasterLink />
-      <RoasterProfiles />
-      <RoasterProfileChart />
-      <RoasterProfileTable />
+      <div className="flex flex-col gap-2">
+        <RoasterLink />
 
-      <RoasterLog />
+        <BeanHeader beanData={beanData} />
+
+        <RoasterProfiles />
+
+        <RoasterProfilesChart />
+        <RoasterProfilesTable />
+
+        {/* <RoasterLog /> */}
+      </div>
     </RoasterProvider>
   );
 }
