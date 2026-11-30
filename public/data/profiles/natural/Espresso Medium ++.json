@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "ptDok67MR3K5qmylHomBJg==",
+  "name": "Espresso Medium ++",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 500
+    },
+    {
+      "time": 305,
+      "temp": 1490
+    },
+    {
+      "time": 804,
+      "temp": 1961
+    },
+    {
+      "time": 1629,
+      "temp": 2346
+    },
+    {
+      "time": 2411,
+      "temp": 2601
+    },
+    {
+      "time": 3906,
+      "temp": 2518
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 202
+    },
+    {
+      "time": 3906,
+      "power": 173
+    }
+  ],
+  "tempSensor": 1,
+  "cooldownFan": {
+    "time": 4618,
+    "power": 197
+  }
+}

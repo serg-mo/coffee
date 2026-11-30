@@ -41,7 +41,7 @@ export default function DatasetCheck({ dataset }: DataShapePair | DataShapeQuad)
   const errors = getTransitiveErrors(keys, comparisons);
 
   return (
-    <div className="flex items-center justify-center h-full">
+    <div className="flex items-center justify-center">
       <div className="cursor-pointer" onClick={() => console.log(errors)}>
         {errors.length === 0 ? (
           <FiCheckCircle title="Transitively Complete" />

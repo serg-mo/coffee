@@ -78,11 +78,11 @@ export default function RoasterProfilesChart() {
       },
     },
     scales: {
-      // NOTE: fixed scales for easy comparison
+      // NOTE: fixed scales for easy comparison, match stepSize to square the grid
       x: {
         type: 'linear',
         min: 0,
-        max: 600,
+        max: 680,
         // afterBuildTicks(axis) {
         //   axis.ticks = allTimes.map(value => ({ value }));
         // },
@@ -90,12 +90,15 @@ export default function RoasterProfilesChart() {
           callback: (value: number) => formatTime(value),
           stepSize: 20,
           autoSkip: false,
+          font: {
+            size: 10,
+          },
         },
       },
       y: {
         type: 'linear',
         min: 100, // NOTE: Maillard starts at 140-150C
-        max: 260, // NOTE: medium roast is around 215C
+        max: 270, // NOTE: medium roast is around 215C
         // afterBuildTicks(axis) {
         //   axis.ticks = allTemps.map(value => ({ value }));
         // },
@@ -103,6 +106,9 @@ export default function RoasterProfilesChart() {
           callback: (value: number) => `${value}C`,
           stepSize: 10,
           autoSkip: false,
+          font: {
+            size: 10,
+          },
         },
       },
     },

@@ -5,18 +5,18 @@ import { formatTime } from '../utils/charts';
 
 function RoasterProfile({ profile }: { profile: DeviceRoastProfileHome }) {
   const { name, tempPoints, fanPoints } = profile;
-  const { deviceProfileName, chosenProfileName, setChosenProfileName } = useRoaster();
+  const { chosenProfileName, setChosenProfileName } = useRoaster();
 
   return (
     <div
       onClick={() => setChosenProfileName(name)}
-      className={`w-40 cursor-pointer p-2 border rounded ${name === deviceProfileName ? 'bg-gray-100' : ''} ${name === chosenProfileName ? 'border-gray-500' : 'border-gray-200'}`}
+      className={`w-40 mb-2 break-inside-avoid cursor-pointer border rounded ${name === chosenProfileName ? 'border-gray-500' : 'border-gray-200'}`}
     >
-      <div className="text-s font-medium truncate" title={name}>
+      <div className="text-s font-medium truncate bg-gray-200 rounded-t p-1" title={name}>
         {name}
       </div>
 
-      <div className="w-full flex items-start justify-between gap-2 text-xs">
+      <div className="flex items-start justify-between gap-2 text-[8px] p-2">
         <table className="border-collapse">
           <thead>
             <tr className="font-medium uppercase">
@@ -60,7 +60,7 @@ export default function RoasterProfilesTable() {
   if (!profiles.length) return;
 
   return (
-    <div className="flex flex-wrap items-start justify-center gap-4">
+    <div className="columns-5 gap-2">
       {profiles.map((profile) => (
         <RoasterProfile profile={profile} key={profile.name} />
       ))}

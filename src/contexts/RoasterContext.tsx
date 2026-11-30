@@ -5,8 +5,6 @@ import ikawaUrlToDeviceProfile from '../utils/ikawaUrl';
 interface RoasterContextType {
   profiles: DeviceRoastProfileHome[];
   setProfiles: React.Dispatch<React.SetStateAction<DeviceRoastProfileHome[]>>;
-  deviceProfileName: string | null;
-  setDeviceProfileName: React.Dispatch<React.SetStateAction<string | null>>;
   chosenProfileName: string | null;
   setChosenProfileName: React.Dispatch<React.SetStateAction<string | null>>;
 }
@@ -15,7 +13,6 @@ const RoasterContext = createContext<RoasterContextType | null>(null);
 
 export function RoasterProvider({ children }: { children: React.ReactNode }) {
   const [profiles, setProfiles] = useState<DeviceRoastProfileHome[]>([]);
-  const [deviceProfileName, setDeviceProfileName] = useState<string | null>(null);
   const [chosenProfileName, setChosenProfileName] = useState<string | null>(null);
 
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
@@ -45,8 +42,6 @@ export function RoasterProvider({ children }: { children: React.ReactNode }) {
   const value = {
     profiles: normalized,
     setProfiles,
-    deviceProfileName,
-    setDeviceProfileName,
     chosenProfileName,
     setChosenProfileName,
   };

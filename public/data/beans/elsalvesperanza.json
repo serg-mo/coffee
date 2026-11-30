@@ -1,5 +1,8 @@
 {
   "sku": "ELSALVESPERANZA",
+  "name": "El Salvador: Finca La Esperanza, Santa Ana",
+  "url": "https://coffeebeancorral.com/products/el-salvador-finca-la-esperanza-rfa-shg",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_0405_6d43a2bd-c9cf-4ab3-ba20-b6a4f335f1b3.jpg?v=1782686501&width=1920",
   "attributes": {
     "brightness": 4,
     "body": 5,
@@ -22,6 +25,7 @@
     "category": "Conventional",
     "country": "El Salvador",
     "local region": "Santa Ana",
+    "global region": "Central America",
     "process": "Washed",
     "variety": "Bourbon",
     "altitude": "1,180 - 1,385 masl",
@@ -31,5 +35,5 @@
     "rainforest alliance": "Yes",
     "decaf": "No"
   },
-  "description": "Grown in the western part of El Salvador within the Apaneca Ilamatepec mountain range where the fertile land is perfect for coffee beans, this new variety is grown on the Magana-Menendez family farm – 1,000 meters above sea level. With over 100 years of experience, the struggle for sustainability and social function has been the Magana-Menendez family’s main focus, and this attention to detail helps produce their high-quality coffees and preserve the coffee’s ecosystem with the Rainforest Alliance.\n \n\nCupping Notes: Milk chocolate, brown sugar, cherry, with medium acidity, a bold body, and above-average sweetness."
+  "description": "Grown in the western part of El Salvador within the Apaneca Ilamatepec mountain range where the fertile land is perfect for coffee beans, this new variety is grown on the Magana-Menendez family farm – 1,000 meters above sea level. With over 100 years of experience, the struggle for sustainability and social function has been the Magana-Menendez family's main focus, and this attention to detail helps produce their high-quality coffees and preserve the coffee's ecosystem with the Rainforest Alliance.\nCupping Notes: Milk chocolate, brown sugar, cherry, with medium acidity, a bold body, and above-average sweetness."
 }

@@ -41,9 +41,12 @@ export function useIkawa() {
       if (!deviceProfile) {
         throw new Error('Roaster returned no profile');
       }
+      // console.log(deviceProfile);
 
       setIsConnected(true);
       setProfile(deviceProfile);
+
+      // NOTE: profile names are not globally unique, e.g., Espresso Medium for Natural and Washed beans
       console.log(`Connected to ${result.deviceName}: ${deviceProfile.name}`);
     } catch (e) {
       console.error(e);
@@ -75,18 +78,12 @@ export function useIkawa() {
 
 export default function RoasterLink() {
   const { isConnected, profile, setDeviceProfile, connect, disconnect } = useIkawa();
-  const { profiles, setProfiles, deviceProfileName, chosenProfileName, setDeviceProfileName } =
-    useRoaster();
+  const { profiles, setProfiles, chosenProfileName } = useRoaster();
 
   useEffect(() => {
     if (!profile) return;
 
-    // append, but only if not already there
-    setProfiles((prev) =>
-      prev.some((item) => item.name === profile.name) ? prev : [...prev, profile],
-    );
-
-    setDeviceProfileName(profile.name);
+    setProfiles((prev) => [...prev, { ...profile, name: 'Device Profile' }]);
   }, [profile]);
 
   const indicator = isConnected ? 'bg-green-400' : 'bg-gray-500';
@@ -103,10 +100,9 @@ export default function RoasterLink() {
       {isConnected && (
         <button
           onClick={() => {
-            if (deviceProfileName !== chosenProfileName) {
-              const profile = profiles.find((item) => item.name === chosenProfileName);
-              if (profile) setDeviceProfile(profile);
-            }
+            // NOTE: profiles within a folder are unique, e.g., natural or washed
+            const profile = profiles.find(({ name }) => name === chosenProfileName);
+            if (profile) setDeviceProfile(profile);
           }}
           className={buttonStyle}
         >
