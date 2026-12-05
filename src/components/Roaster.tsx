@@ -5,9 +5,8 @@ import RoasterLink from './RoasterLink';
 import RoasterProfilesTable from './RoasterProfilesTable';
 import RoasterProfilesChart from './RoasterProfilesChart';
 import RoasterProfiles from './RoasterProfiles';
-import RoasterLog from './RoasterLog';
 import { useParams } from 'react-router-dom';
-import { getBeanData } from '../utils/beans';
+import { getBeanData } from '../utils/cache';
 import BeanShape from '../types/BeanShape';
 import { RoasterProvider } from '../contexts/RoasterContext';
 
@@ -17,7 +16,8 @@ function BeanHeader({ beanData }: { beanData: BeanShape }) {
     'altitude',
     'category',
     'process',
-  ].map(name => beanData.specifications[name])
+  ]
+    .map((name) => beanData.specifications[name])
     .filter(Boolean);
 
   return (
@@ -59,8 +59,6 @@ export default function Roaster() {
 
         <RoasterProfilesChart />
         <RoasterProfilesTable />
-
-        {/* <RoasterLog /> */}
       </div>
     </RoasterProvider>
   );

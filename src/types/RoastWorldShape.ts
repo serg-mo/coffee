@@ -13,7 +13,7 @@ export interface ActionShape {
     setting: number;
 }
 
-export default interface RoastShape {
+export default interface RoastWorldShape {
     uid: string;
     beanName: string; // NOTE: SKU on RoastWorld
     roastName: string;

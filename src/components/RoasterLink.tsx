@@ -41,7 +41,7 @@ export function useIkawa() {
       if (!deviceProfile) {
         throw new Error('Roaster returned no profile');
       }
-      // console.log(deviceProfile);
+      console.log('deviceProfile', deviceProfile);
 
       setIsConnected(true);
       setProfile(deviceProfile);
@@ -78,31 +78,34 @@ export function useIkawa() {
 
 export default function RoasterLink() {
   const { isConnected, profile, setDeviceProfile, connect, disconnect } = useIkawa();
-  const { profiles, setProfiles, chosenProfileName } = useRoaster();
+  const { profiles, setProfiles, chosenProfileId } = useRoaster();
 
   useEffect(() => {
     if (!profile) return;
 
-    setProfiles((prev) => [...prev, { ...profile, name: 'Device Profile' }]);
+    // append, but only if not already there
+    setProfiles((prev) =>
+      prev.some((item) => item.id === profile.id)
+        ? prev
+        : [...prev, { ...profile, name: 'Device Profile' }],
+    );
   }, [profile]);
 
-  const indicator = isConnected ? 'bg-green-400' : 'bg-gray-500';
   const buttonStyle = 'rounded-md px-1 py-0.5 text-sm font-medium bg-blue-500 text-white';
 
   return (
     <div className="m-auto flex justify-center items-center gap-2 print:hidden">
-      <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${indicator}`} />
-
       <button onClick={isConnected ? disconnect : connect} className={buttonStyle}>
         {isConnected ? 'Disconnect' : 'Connect'}
       </button>
 
-      {isConnected && (
+      {isConnected && chosenProfileId != profile?.id && (
         <button
           onClick={() => {
             // NOTE: profiles within a folder are unique, e.g., natural or washed
-            const profile = profiles.find(({ name }) => name === chosenProfileName);
+            const profile = profiles.find(({ id }) => id === chosenProfileId);
             if (profile) setDeviceProfile(profile);
+            // TODO: show success
           }}
           className={buttonStyle}
         >

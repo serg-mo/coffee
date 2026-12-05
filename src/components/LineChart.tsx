@@ -1,147 +1,115 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Chart as ChartJS, LinearScale, PointElement, LineElement, Tooltip } from 'chart.js';
 import { Line } from 'react-chartjs-2';
-import RoastShape from '../types/RoastShape';
+import { formatSeconds, normalizeProfile } from '../utils/roaster';
 import annotationPlugin from 'chartjs-plugin-annotation';
-import {
-  Chart as ChartJS,
-  Filler,
-  Legend,
-  LineElement,
-  PointElement,
-  LinearScale,
-  Tooltip,
-} from 'chart.js';
-import { formatSeconds } from '../utils/beans';
 
-ChartJS.register(Filler, Legend, LineElement, PointElement, LinearScale, Tooltip, annotationPlugin);
+ChartJS.register(LineElement, PointElement, LinearScale, Tooltip, annotationPlugin);
 
 ChartJS.defaults.font.family = 'Trebuchet MS';
 ChartJS.defaults.font.size = 7;
 
+// Artisan logs work with IKAWA and Aillio
+// TODO: drag and drop would be nice here
 export default function LineChart({
-  roast,
-  temperature,
-  derivative,
+  labels,
+  temps,
+  profile,
 }: {
-  roast: RoastShape;
-  temperature: 'ibtsTemperature' | 'beanTemperature';
-  derivative: 'ibtsDerivative' | 'beanDerivative';
+  labels: number[];
+  temps: number[];
+  profile: any;
 }) {
-  const formatTimeIndex = (index: number) =>
-    formatSeconds(Math.round(roast.totalRoastTime * (index / (roast[temperature].length - 1))));
-
-  const formatYIndex = (index: number) =>
-    `${Math.round(roast[temperature][index])}C at ${Math.round(roast[derivative][index])}C/m`;
-
-  // NOTE: temperature is sampled at 2Hz/1C on Aillio R2 and 10x that on Ikawa Home
-
-  // Map array indices directly to seconds(index * 0.5)
-  // const getIndexForSecond = (second: number) => Math.round((second / roast.totalRoastTime) * (roast[temperature].length - 1))
-  // const changes = Object.values(roast.actions
-  //   .reduce((acc, { type, second, setting }) => {
-  //     acc[second] ??= { second, settings: {} };
-  //     acc[second].settings[type] = setting;
-  //     return acc;
-  //   }, {}))
-  //   .map(({ second, settings }) =>
-  //     `${formatSeconds(second)} ${settings.Power != null ? `P${settings.Power}` : ""} ${settings.Blower != null ? `F${settings.Blower}` : ""}`.trim()
-  //   )
-  // console.log(changes)
-
-  const events = [
-    {
-      index: 0,
-      label: 'Charge',
-      position: 'end',
-      yAdjust: -4,
-      xAdjust: -3,
-      content: [
-        `Preheat: ${roast.preheatTemperature}C`,
-        `Charge: ${Math.round(roast.drumChargeTemperature)}C`,
-      ],
-      textAlign: 'left',
-    },
-    // checked automatically at temp or manually triggered earlier
-    { index: roast.indexYellowingStart, label: 'Yellowing' },
-    { index: roast.indexFirstCrackStart, label: 'First Crack' },
-    {
-      index: roast[temperature].length - 1,
-      label: 'Drop',
-      position: 'end',
-      yAdjust: 10,
-      xAdjust: -3,
-    },
-  ] as const;
-
-  // TODO: I also have roast.actions, keyed by timestamp, that tells me when P/F/D changed
-  // TODO: https://www.chartjs.org/chartjs-plugin-annotation/latest/guide/types/box.html
-  const annotations = Object.fromEntries([
-    ...events.map(({ index, label, ...customProps }) => [
-      label,
-      {
-        type: 'line' as const,
-        xMin: index,
-        xMax: index,
-        borderWidth: 1,
-        label: {
-          display: true,
-          // NOTE: array makes this a multi-line label, string is one line
-          content: [label, formatYIndex(index)],
-          font: {
-            size: 8, // highter than default
-          },
-          color: '#666666',
-          backgroundColor: '#FFFFFF',
-          position: 'start' as const,
-          padding: 4,
-          yAdjust: 3,
-          ...customProps, // must go last
-        },
-      },
-    ]),
-  ]);
+  const ror = temps.map((temp: number, i: number) => {
+    const deltaSpan = 30; // seconds
+    if (i < deltaSpan) return null;
+    const j = i - deltaSpan;
+    return ((temp - temps[j]) / deltaSpan) * 60;
+  });
+  // console.log({ labels, temps, ror })
+  const { name, tempPoints } = normalizeProfile(profile);
 
   // NOTE: keep global defaults elsewhere
   const borderColor = '#374151';
 
-  const datasets = [
-    {
-      yAxisID: 'temperature',
-      // NOTE: required shape for line charts
-      data: roast[temperature].map((value, index) => ({
-        x: index,
-        y: value,
-      })),
-      borderColor,
-      pointRadius: 0,
-      borderWidth: 1,
-    },
-    {
-      yAxisID: 'ror',
-      // NOTE: required shape for line charts
-      data: roast[derivative].map((value, index) => ({
-        x: index,
-        y: value,
-      })),
-      borderColor,
-      pointRadius: 0,
-      borderWidth: 1,
-      borderDash: [1, 3],
-      tension: 0.5,
-    },
-  ];
+  const data = {
+    labels,
+    datasets: [
+      {
+        yAxisID: 'temperature',
+        label: 'ET',
+        // NOTE: required shape for line charts
+        data: temps.map((value, index) => ({
+          x: index,
+          y: value,
+        })),
+        borderColor,
+        pointRadius: 0,
+        borderWidth: 1,
+      },
+      {
+        yAxisID: 'ror',
+        label: 'Ror',
+        // NOTE: required shape for line charts
+        data: ror.map((value, index) => ({
+          x: index,
+          y: value,
+        })),
+        borderColor,
+        pointRadius: 0,
+        borderWidth: 1,
+        borderDash: [1, 3],
+
+        tension: 0.4,
+        cubicInterpolationMode: 'monotone',
+        spanGaps: false,
+      },
+      {
+        label: name,
+        data: tempPoints,
+        parsing: {
+          xAxisKey: 'time',
+          yAxisKey: 'temp',
+        },
+        borderColor: '#000000',
+        pointRadius: 2,
+        borderWidth: 1,
+      },
+    ],
+  };
 
   const options = {
     responsive: true,
     maintainAspectRatio: true,
+    plugins: {
+      legend: {
+        display: false,
+      },
+      tooltip: {
+        callbacks: {
+          title: (items) => (items.length ? (items[0].dataset.label ?? '') : ''),
+          // label: (context) => {
+          //     console.log(context)
+          //     return `${Math.round(context.parsed.y)}C at ${formatSeconds(Number(context.parsed.x))}`
+          // },
+        },
+      },
+      annotation: {
+        // annotations,
+      },
+    },
     scales: {
       x: {
-        type: 'linear' as const,
+        type: 'linear',
         min: 0,
+        // max: maxX,
+        // afterBuildTicks(axis) {
+        //   axis.ticks = allTimes.map(value => ({ value }));
+        // },
         ticks: {
-          // NOTE: multiple measurements per second, so given an index, we compute/format seconds
-          callback: formatTimeIndex,
+          callback: (value: number) => formatSeconds(value),
           stepSize: 30,
+          autoSkip: false,
         },
       },
       // two y axes
@@ -150,7 +118,7 @@ export default function LineChart({
         position: 'left' as const,
         title: {
           display: true,
-          text: `${temperature} (C)`,
+          text: `Temp (C)`,
         },
         ticks: {
           stepSize: 5,
@@ -163,7 +131,7 @@ export default function LineChart({
         max: 20, // most aggressive RoR that we care about
         title: {
           display: true,
-          text: `${derivative} (C/m)`,
+          text: `RoR (C/m)`,
         },
         ticks: {
           stepSize: 2,
@@ -173,20 +141,7 @@ export default function LineChart({
         },
       },
     },
-    animation: false,
-    plugins: {
-      annotation: {
-        annotations,
-      },
-      legend: {
-        display: false,
-      },
-    },
   };
 
-  return (
-    <div className="w-full">
-      <Line data={{ datasets }} options={options} />
-    </div>
-  );
+  return <Line data={data} options={options} />;
 }

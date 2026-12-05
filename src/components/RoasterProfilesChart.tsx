@@ -10,7 +10,7 @@ import {
 import annotationPlugin from 'chartjs-plugin-annotation';
 import { Line } from 'react-chartjs-2';
 import { useRoaster } from '../contexts/RoasterContext';
-import { formatTime } from '../utils/charts';
+import { formatSeconds, normalizeProfile } from '../utils/roaster';
 
 ChartJS.register(Legend, LinearScale, LineElement, PointElement, Tooltip, annotationPlugin);
 
@@ -18,21 +18,24 @@ ChartJS.defaults.font.family = 'Trebuchet MS';
 ChartJS.defaults.font.size = 14; // 6 for labels
 
 export default function RoasterProfilesChart() {
-  const { profiles, chosenProfileName } = useRoaster();
+  const { profiles, chosenProfileId } = useRoaster();
   if (!profiles.length) return;
 
-  const datasets = profiles.map(({ name, tempPoints }) => ({
-    label: name,
-    data: tempPoints,
-    parsing: {
-      xAxisKey: 'time',
-      yAxisKey: 'temp',
-    },
-    borderColor: '#000000',
-    pointRadius: 2,
-    borderWidth: 1,
-    borderDash: name === chosenProfileName ? undefined : [1, 3],
-  }));
+  const datasets = profiles.map((profile) => {
+    const { id, name, tempPoints } = normalizeProfile(profile);
+    return {
+      label: name,
+      data: tempPoints,
+      parsing: {
+        xAxisKey: 'time',
+        yAxisKey: 'temp',
+      },
+      borderColor: '#000000',
+      pointRadius: 2,
+      borderWidth: 1,
+      borderDash: id === chosenProfileId ? undefined : [1, 3],
+    };
+  });
 
   // const allTemps = profiles.flatMap(({ tempPoints }) => tempPoints.map((v) => v.temp));
   // const allTimes = profiles.flatMap(({ tempPoints }) => tempPoints.map((v) => v.time));
@@ -70,7 +73,7 @@ export default function RoasterProfilesChart() {
       tooltip: {
         callbacks: {
           title: (items) => (items.length ? (items[0].dataset.label ?? '') : ''),
-          label: (context) => `${context.parsed.y}C at ${formatTime(Number(context.parsed.x))}`,
+          label: (context) => `${context.parsed.y}C at ${formatSeconds(Number(context.parsed.x))}`,
         },
       },
       annotation: {
@@ -87,7 +90,7 @@ export default function RoasterProfilesChart() {
         //   axis.ticks = allTimes.map(value => ({ value }));
         // },
         ticks: {
-          callback: (value: number) => formatTime(value),
+          callback: (value: number) => formatSeconds(value),
           stepSize: 20,
           autoSkip: false,
           font: {

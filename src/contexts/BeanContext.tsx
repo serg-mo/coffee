@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import BeanShape from '../types/BeanShape';
-import { getBeanData } from '../utils/beans';
+import { getBeanData } from '../utils/cache';
 
 const MAX_COMPARISON_BEANS = 6;
 

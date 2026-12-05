@@ -4,7 +4,7 @@ import DataShapePair from '../types/DataShapePair';
 import DatasetComparisonsPair from './DatasetComparisonsPair';
 import DatasetRankings from './DatasetRankings';
 import { useBeans } from '../contexts/BeanContext';
-import { getDataset } from '../utils/beans';
+import { getDataset } from '../utils/cache';
 
 export const TABS = ['rankings', 'comparisons']; // must match with below
 

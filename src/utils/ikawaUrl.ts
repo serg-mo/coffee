@@ -37,8 +37,8 @@ export default function ikawaUrlToDeviceProfile(url: string): DeviceRoastProfile
     schema: 1,
     id: profile.deviceToken,
     name: profile.profileName.trim(),
-    tempPoints: profile.curvePoints.map(({ x, y }) => ({ time: x ?? 0, temp: y })), // temp is primary
-    fanPoints: profile.annotations.map(({ x, y }) => ({ time: x ?? 0, power: y })), // fan is secondary
+    tempPoints: profile.curvePoints.map(({ x, y }) => ({ time: x ?? 0, temp: y })), // primary
+    fanPoints: profile.annotations.map(({ x, y }) => ({ time: x ?? 0, power: y })), // secondary
     tempSensor: 0,
     cooldownFan: 0,
   };

@@ -2,6 +2,7 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Home from './components/Home';
 import Roaster from './components/Roaster';
+import Label from './components/Label';
 
 export default function App() {
   return (
@@ -9,6 +10,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/roaster/:name" element={<Roaster />} />
+        <Route path="/label/:name" element={<Label />} />
       </Routes>
     </div>
   );

@@ -5,15 +5,15 @@ import ikawaUrlToDeviceProfile from '../utils/ikawaUrl';
 interface RoasterContextType {
   profiles: DeviceRoastProfileHome[];
   setProfiles: React.Dispatch<React.SetStateAction<DeviceRoastProfileHome[]>>;
-  chosenProfileName: string | null;
-  setChosenProfileName: React.Dispatch<React.SetStateAction<string | null>>;
+  chosenProfileId: string | null;
+  setChosenProfileId: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
 const RoasterContext = createContext<RoasterContextType | null>(null);
 
 export function RoasterProvider({ children }: { children: React.ReactNode }) {
   const [profiles, setProfiles] = useState<DeviceRoastProfileHome[]>([]);
-  const [chosenProfileName, setChosenProfileName] = useState<string | null>(null);
+  const [chosenProfileId, setChosenProfileId] = useState<string | null>(null);
 
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -27,23 +27,11 @@ export function RoasterProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
-  const normalized = profiles.map((profile) => ({
-    ...profile,
-    tempPoints: profile.tempPoints.map((point) => ({
-      time: Math.round(point.time / 10), // 1/10th of a second
-      temp: Math.round(point.temp / 10), // 1/10th of C
-    })),
-    fanPoints: profile.fanPoints.map((point) => ({
-      time: Math.round(point.time / 10), // 1/10th of a second
-      power: point.power, // TODO: not sure what the units are
-    })),
-  }));
-
   const value = {
-    profiles: normalized,
+    profiles,
     setProfiles,
-    chosenProfileName,
-    setChosenProfileName,
+    chosenProfileId,
+    setChosenProfileId,
   };
 
   return (
