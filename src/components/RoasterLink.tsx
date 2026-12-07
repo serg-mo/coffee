@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { DeviceRoastProfile, IkawaClient } from '@freekawa/ikawa-home-protocol';
 import { IkawaBleTransport } from '@freekawa/ikawa-home-web-bluetooth';
 import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
-import { useRoaster } from '../contexts/RoasterContext';
+import { useRoasterProfiles } from '../contexts/RoasterProfilesContext';
 
 export function useIkawa() {
   const client = useRef<IkawaClient | null>(null);
@@ -78,7 +78,7 @@ export function useIkawa() {
 
 export default function RoasterLink() {
   const { isConnected, profile, setDeviceProfile, connect, disconnect } = useIkawa();
-  const { profiles, setProfiles, chosenProfileId } = useRoaster();
+  const { profiles, setProfiles, chosenProfileId } = useRoasterProfiles();
 
   useEffect(() => {
     if (!profile) return;

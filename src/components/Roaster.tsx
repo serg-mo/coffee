@@ -1,23 +1,25 @@
 import React from 'react';
 import RoasterLink from './RoasterLink';
-import RoasterProfiles from './RoasterProfiles';
 import { useParams } from 'react-router-dom';
-import { RoasterProvider } from '../contexts/RoasterContext';
+import { RoasterProfilesProvider } from '../contexts/RoasterProfilesContext';
 import BeanHeader from './BeanHeader';
+import RoasterProfilesTable from './RoasterProfilesTable';
+import RoasterProfilesChart from './RoasterProfilesChart';
 
-// https://www.ikawacoffee.com/pro-sample-roaster-profiles/
+// TODO: keep the current device profile no matter what, maybe graph it separately
 export default function Roaster() {
   const { sku } = useParams<{ sku: string }>();
   if (!sku) return;
 
   // TODO: find related roasts for the same bean beanData.specifications[sku, density, altitude, country, local region, global region] in that order
   return (
-    <RoasterProvider>
+    <RoasterProfilesProvider>
       <div className="flex flex-col gap-2">
         <BeanHeader sku={sku} />
         <RoasterLink />
-        <RoasterProfiles />
+        <RoasterProfilesChart />
+        <RoasterProfilesTable />
       </div>
-    </RoasterProvider>
+    </RoasterProfilesProvider>
   );
 }

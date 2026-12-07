@@ -11,7 +11,7 @@ ChartJS.defaults.font.size = 7;
 
 // Artisan logs work with IKAWA and Aillio
 // TODO: drag and drop would be nice here
-export default function LineChart({ data }: { data: any }) {
+export default function LineChart({ data, maxX }: { data: any; maxX?: number }) {
   const options = {
     responsive: true,
     maintainAspectRatio: true,
@@ -37,9 +37,6 @@ export default function LineChart({ data }: { data: any }) {
         type: 'linear',
         min: 0,
         // max: maxX,
-        // afterBuildTicks(axis) {
-        //   axis.ticks = allTimes.map(value => ({ value }));
-        // },
         ticks: {
           callback: (value: number) => formatSeconds(value),
           stepSize: 30,
@@ -50,6 +47,7 @@ export default function LineChart({ data }: { data: any }) {
       temperature: {
         type: 'linear' as const,
         position: 'left' as const,
+        min: 100,
         title: {
           display: true,
           text: `Temp (C)`,
@@ -68,7 +66,7 @@ export default function LineChart({ data }: { data: any }) {
           text: `RoR (C/m)`,
         },
         ticks: {
-          stepSize: 2,
+          stepSize: 1,
         },
         grid: {
           drawOnChartArea: false, // one grid for both scales

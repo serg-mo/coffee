@@ -1,12 +1,12 @@
 import React from 'react';
-import { useRoaster } from '../contexts/RoasterContext';
+import { useRoasterProfiles } from '../contexts/RoasterProfilesContext';
 import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
 import { formatSeconds, normalizeProfile } from '../utils/roaster';
 import { useIkawa } from './RoasterLink';
 
 export default function RoasterProfileCard({ profile }: { profile: DeviceRoastProfileHome }) {
   const { id, name, tempPoints, fanPoints } = normalizeProfile(profile);
-  const { chosenProfileId, setChosenProfileId } = useRoaster();
+  const { chosenProfileId, setChosenProfileId } = useRoasterProfiles();
   const { profile: deviceProfile } = useIkawa();
 
   const className = `w-40 mb-2 break-inside-avoid cursor-pointer border rounded ${id === chosenProfileId ? 'border-gray-500' : 'border-gray-200'} ${deviceProfile?.id === id ? 'bg-gray-100' : ''}`;

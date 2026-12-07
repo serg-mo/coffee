@@ -1,10 +1,9 @@
 import React from 'react';
-import { useRoaster } from '../contexts/RoasterContext';
+import { useRoasterProfiles } from '../contexts/RoasterProfilesContext';
 import RoasterProfileCard from './RoasterProfileCard';
 
 export default function RoasterProfilesTable() {
-  const { profiles } = useRoaster();
-  if (!profiles.length) return;
+  const { profiles } = useRoasterProfiles();
 
   return (
     <div className="columns-5 gap-2">

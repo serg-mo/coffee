@@ -9,7 +9,7 @@ import {
 } from 'chart.js';
 import annotationPlugin from 'chartjs-plugin-annotation';
 import { Line } from 'react-chartjs-2';
-import { useRoaster } from '../contexts/RoasterContext';
+import { useRoasterProfiles } from '../contexts/RoasterProfilesContext';
 import { formatSeconds, normalizeProfile } from '../utils/roaster';
 
 ChartJS.register(Legend, LinearScale, LineElement, PointElement, Tooltip, annotationPlugin);
@@ -18,7 +18,7 @@ ChartJS.defaults.font.family = 'Trebuchet MS';
 ChartJS.defaults.font.size = 14; // 6 for labels
 
 export default function RoasterProfilesChart() {
-  const { profiles, chosenProfileId } = useRoaster();
+  const { profiles, chosenProfileId } = useRoasterProfiles();
   if (!profiles.length) return;
 
   const datasets = profiles.map((profile) => {
