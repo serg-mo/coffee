@@ -213,7 +213,7 @@ export function formatRoastLevel(temp: number): string {
 }
 
 // NOTE: grid only shows up under "More Settings" > "Print using system dialog".
-function RoastLabelHeader({ roast, bean }: { roast: RoastWorldShape; bean: BeanShape }) {
+function Header({ roast, bean }: { roast: RoastWorldShape; bean: BeanShape }) {
   const yieldPercentage = roast.weightRoasted / roast.weightGreen;
 
   const dryingPercentage = roast.indexYellowingStart / (roast.ibtsTemperature.length - 1);
@@ -321,7 +321,7 @@ function RoastWorldLabel({ roast }: { roast: RoastWorldShape }) {
 
   return (
     <div className="h-[6in] w-[4in] overflow-hidden flex flex-col gap-2 mx-auto">
-      <RoastLabelHeader roast={roast} bean={bean} />
+      <Header roast={roast} bean={bean} />
 
       <div className="w-full flex flex-row justify-between items-center m-auto">
         <div className="w-1/2">

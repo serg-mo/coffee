@@ -1,6 +1,6 @@
-import React, { useContext } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IoMdCloseCircle } from 'react-icons/io';
-import { FaChartArea } from 'react-icons/fa';
+import { FaFire, FaShoppingCart } from 'react-icons/fa';
 import { useBeans } from '../contexts/BeanContext';
 import BeanShape from '../types/BeanShape';
 import { Link } from 'react-router-dom';
@@ -52,7 +52,7 @@ function formatHarvest(value: string) {
 
   // NOTE: peak freshness at 3-6 months after harvest
   return (
-    <div className="flex justify-between w-fit max-w-content">
+    <div className="text-xs flex tracking-wider font-bold flex items-center justify-center w-fit max-w-content">
       {months.map((month, index) => {
         const isCurrent = index === current;
         const isHighlighted =
@@ -60,12 +60,10 @@ function formatHarvest(value: string) {
             ? index >= from && index <= to // regular, 3-7
             : index >= from || index <= to; // wrap around, 7-3
 
-        const className = `${isHighlighted ? 'bg-gray-400' : 'bg-gray-200'} ${isCurrent ? 'border-gray-800' : 'border-gray-200'}`;
-
         return (
           <span
             key={month}
-            className={`text-[9px] size-[11px] leading-none font-bold flex items-center justify-center rounded-full border ${className}`}
+            className={`${isHighlighted ? 'text-gray-500' : 'text-gray-300'} ${isCurrent ? 'underline' : ''}`}
           >
             {month[0].toUpperCase()}
           </span>
@@ -76,41 +74,47 @@ function formatHarvest(value: string) {
 }
 
 export default function BeanTable() {
-  const { beanNames, beanData, toggleBean } = useBeans();
+  const { beanNames, beanData, toggleBean, setBeanNames } = useBeans();
   const beans = beanNames.map((name) => beanData[name]).filter(Boolean);
 
   const specs = beans.length === 1 ? Object.keys(beans[0].specifications) : COMPARISON_SPECS;
-  const colStyle = beans.length === 1 ? 'w-min' : 'w-24 max-w-min';
+  const colStyle = beans.length === 1 ? 'w-min' : 'w-24';
 
-  // I want a complete redraw every time the beans change, hence the key
+  // redraw every time the beans change, hence the key
   return (
-    <table className="w-full table-fixed" key={`bean-table-${beans.length}`}>
+    <table className="w-full table-fixed" key={`bean-table-${beanNames.join('-')}`}>
       <thead>
         <tr className="bg-gray-200">
-          <th className={`${colStyle} p-2 text-left font-bold`}>SKU</th>
+          <th className={`${colStyle} max-w-min p-2 text-left font-bold`}>SKU</th>
           {beans.map((bean) => {
+            // TODO: instead of search use fetched url from public/data/beans.json
             const cartUrl = `https://www.coffeebeancorral.com/search?q=${bean.sku}`;
             const roastUrl = `/roaster/${bean.sku}`;
 
             return (
               <td key={bean.sku} className="p-2 truncate">
-                <div className="flex flex-row items-center gap-1">
-                  <a
-                    href={cartUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline truncate cursor-pointer"
+                <div className="flex flex-row items-center gap-2">
+                  <div
+                    title={bean.sku?.toUpperCase()}
+                    className="truncate cursor-pointer hover:underline"
+                    onClick={() => setBeanNames([bean.sku])}
                   >
                     {bean.sku?.toUpperCase()}
-                  </a>
+                  </div>
+                  <Link to={cartUrl} target="_blank" className="print:hidden">
+                    <FaShoppingCart className="shrink-0 cursor-pointer" />
+                  </Link>
+
                   {beans.length == 1 ? (
-                    <Link to={roastUrl} target="_blank">
-                      <FaChartArea />
-                    </Link>
+                    <>
+                      <Link to={roastUrl} target="_blank" className="print:hidden">
+                        <FaFire className="shrink-0 cursor-pointer" />
+                      </Link>
+                    </>
                   ) : (
                     <IoMdCloseCircle
                       onClick={() => toggleBean(bean.sku)}
-                      className="shrink-0 cursor-pointer"
+                      className="shrink-0 cursor-pointer print:hidden"
                     />
                   )}
                 </div>

@@ -1,5 +1,8 @@
 {
   "sku": "PERULAFLOR",
+  "name": "Peru: Organic La Florida, Selva Central",
+  "url": "https://coffeebeancorral.com/products/peru-organic-la-florida-fto",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_8299_20copy_4aa6aba0-488e-44a9-871d-f1a778f41c89.jpg?v=1782686440&width=1920",
   "attributes": {
     "brightness": 3,
     "body": 6,
@@ -15,22 +18,24 @@
     "buttery": 2,
     "fruity": 1,
     "flowery": 1,
-    "winey": 1,
-    "earthy": 2
+    "winey": 2,
+    "earthy": 1
   },
   "specifications": {
     "category": "Organic",
     "country": "Peru",
     "local region": "Selva Central",
+    "global region": "South America",
     "process": "Washed",
-    "certifications": "Organic Fair Trade",
     "variety": "Caturra, Typica, Bourbon, Catimor",
     "altitude": "915 masl",
     "harvest": "June - July",
+    "certifications": "OrganicFair Trade",
     "organic": "Yes",
     "fair trade": "Yes",
     "rainforest alliance": "No",
     "decaf": "No"
   },
-  "description": "The La Florida Cooperative was established in 1965 by a group of small-scale farmers from the Chanchamayo region–since then, the organization has been committed to improving its coffee beans. For the past 13 years, La Florida has not only been dedicated to producing the highest quality beans but also strives to improve their quality of life – both for their people and the environment. The organization’s Fair Trade revenue brings education, healthcare, and infrastructure to an otherwise rural area – in fact, the Occupational Learning Center for Sustainable Agriculture was created due to their efforts.\n \n\nCupping Notes: Milk Chocolate, Pear, Toffee, with a full, creamy body, and mild acidity."
+  "description": "The La Florida Cooperative was established in 1965 by a group of small-scale farmers from the Chanchamayo region-since then, the organization has been committed to improving its coffee beans. For the past 13 years, La Florida has not only been dedicated to producing the highest quality beans but also strives to improve their quality of life - both for their people and the environment. The organization's Fair Trade revenue brings education, healthcare, and infrastructure to an otherwise rural area - in fact, the Occupational Learning Center for Sustainable Agriculture was created due to their efforts.",
+  "notes": "Milk Chocolate, Pear, Toffee, with a full, creamy body, and mild acidity."
 }

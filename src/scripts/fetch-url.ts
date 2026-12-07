@@ -1,10 +1,9 @@
-import { exit } from 'process';
-import { fetchProductUrl } from './include.ts';
+import { fetchProductUrl } from './include';
 
 const url = process.argv[2];
 if (!url) {
   console.error('Usage: npm run fetch-url <url>');
-  exit(1);
+  process.exit(1);
 }
 
 await fetchProductUrl(url);

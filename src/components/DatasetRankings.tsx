@@ -11,7 +11,7 @@ export default function DatasetRankings({
 }: {
   dataset: DataShapeQuad | DataShapePair | null;
 }) {
-  const { beanData, beanNames, toggleBean } = useBeans();
+  const { beanNames, toggleBean } = useBeans();
   if (!dataset) {
     return (
       <div className="size-48 flex items-center justify-center border border-dashed border-gray-300">
@@ -32,7 +32,7 @@ export default function DatasetRankings({
             onClick={() => toggleBean(name)}
           >
             <td title={name.toUpperCase()} className="w-3/4 px-2 truncate">
-              {beanData[name]?.specifications?.['country'] || name.toUpperCase()}
+              {name.toUpperCase()}
             </td>
             <td className="px-2 text-right">{wins}</td>
           </tr>

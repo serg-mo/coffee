@@ -1,10 +1,8 @@
 import fs from 'fs';
 import { globSync } from 'glob';
-import { searchBySku, fetchProductUrl, getSkuPath } from './include.ts';
-import { exit } from 'process';
-import { resolve } from 'dns';
+import { searchBySku, fetchProductUrl, getSkuPath } from './include';
 
-// NOTE: ${year}/${region}.json
+// TODO: datasets only ${year}/${region}.json
 const files = globSync('./public/data/*/*.json');
 
 const names = new Set(
@@ -14,12 +12,12 @@ const names = new Set(
   }),
 );
 
-const skus = [...names].filter(Boolean).map(String).sort(); // no epties, no dupes
+const skus = [...names].filter(Boolean).map(String).sort(); // no empties, no dupes
 const missing = skus.filter((sku: any) => !fs.existsSync(getSkuPath(sku)));
 
 if (!missing.length) {
   console.error('No missing beans');
-  exit(1);
+  process.exit(1);
 }
 
 console.log(`${skus.length} total, ${missing.length} missing\n`);

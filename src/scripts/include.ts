@@ -17,6 +17,11 @@ export async function fetchProductUrl(url: string) {
     console.log(`${data.sku}: ${data.name}`);
     // TODO: preserve my own density prop, if available
     fs.writeFileSync(getSkuPath(data.sku), JSON.stringify(data, null, 2));
+
+    // keep track of sku: url mapping, so that I can re-fetch later
+    const beans = fs.existsSync(BEANS_PATH) ? JSON.parse(fs.readFileSync(BEANS_PATH, 'utf8')) : {};
+    const newBeans = { ...beans, [data.sku]: url };
+    fs.writeFileSync(BEANS_PATH, JSON.stringify(newBeans, null, 2));
   } else {
     console.error(`fetchProductUrl ${url}`);
   }
@@ -67,7 +72,11 @@ async function fetchProductUrlInner(url: string) {
 
   // TODO: replace literal '\n' with newlines, then collapse them
   // TODO: cut out "Cupping notes: " and render them separately
-  const description = product.description.replace(/’/g, "'");
+  const [description, notes = ''] = product.description
+    .replace(/’/g, "'")
+    .replace(/–/g, '-')
+    .split(/cupping notes:/i)
+    .map((s: string) => s.trim());
 
   return {
     sku: product.sku,
@@ -78,6 +87,7 @@ async function fetchProductUrlInner(url: string) {
     flavors,
     specifications: normalizeSpecifications(specifications),
     description,
+    notes,
   };
 }
 

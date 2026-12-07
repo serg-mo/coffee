@@ -56,16 +56,17 @@ export function getRoast(name: string) {
     .then((res) => (res.ok ? res.text() : null))
     .then((data) => {
       const unpacked = data ? literalEval(data) : null;
+      // console.log({ data, unpacked })
       if (unpacked) roastCache.set(url, unpacked);
       return unpacked;
-    })
-    .catch(() => null); // NOTE: silent fail
+    });
+  // .catch(() => null); // NOTE: silent fail
 }
 
-export function getProfile(folder: string, fileName: string) {
+export function getProfile(name: string) {
   // NOTE: must be relative, because production is on domain/folder/, see webpack.config.js::publicPath
   // NOTE: should work for github pages and locally, e.g., /label
-  const url = `${__webpack_public_path__}data/profiles/${folder}/${fileName}.json`;
+  const url = `${__webpack_public_path__}data/profiles/${name}.json`;
 
   if (profileCache.has(url)) {
     return profileCache.get(url);
@@ -76,7 +77,7 @@ export function getProfile(folder: string, fileName: string) {
     .then((data) => {
       if (data) {
         // NOTE: file name over original name to keep the profile intact
-        data.name = fileName;
+        data.name = name;
 
         profileCache.set(url, data);
         return data;
