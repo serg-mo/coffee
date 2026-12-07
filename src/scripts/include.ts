@@ -106,7 +106,7 @@ function normalizeSpecifications(
 }
 
 export async function fetchSkuUrls(sku: string) {
-  const url = `${BASE_URL}/search?q=${sku}`
+  const url = `${BASE_URL}/search?q=${sku}`;
   const { data } = await axios.get(url);
   const $ = cheerio.load(data);
   const urls = {};

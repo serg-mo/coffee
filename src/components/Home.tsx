@@ -9,6 +9,7 @@ import { BeanProvider } from '../contexts/BeanContext';
 // TODO: wins are only visible from the dataset, i.e., charts can't look it up
 // TODO: rename/refactor beanNames to beanRanks, [name => wins]
 
+// NOTE: must be separate from BeanProvider below
 function Page() {
   const { beans } = useBeans();
 
