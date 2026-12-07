@@ -39,7 +39,7 @@ export default function LineChart({ data, maxX }: { data: any; maxX?: number }) 
         // max: maxX,
         ticks: {
           callback: (value: number) => formatSeconds(value),
-          stepSize: 30,
+          stepSize: 10,
           autoSkip: false,
         },
       },
