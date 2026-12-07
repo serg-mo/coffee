@@ -1,19 +1,22 @@
 {
   "sku": "GUATHHTSB",
+  "name": "Guatemala: HHT SHB, Huehuetenango",
+  "url": "https://coffeebeancorral.com/products/guatemala-huehuetenango-shb",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_0087_87f8c0c1-02bf-4892-b30e-47c7d65512e2.jpg?v=1782686426&width=1920",
   "attributes": {
-    "brightness": 4,
-    "body": 4,
+    "brightness": 5,
+    "body": 6,
     "aroma": 5,
     "complexity": 4,
     "balance": 5,
-    "sweetness": 4
+    "sweetness": 6
   },
   "flavors": {
     "spicy": 1,
-    "chocolaty": 4,
-    "nutty": 4,
-    "buttery": 1,
-    "fruity": 1,
+    "chocolaty": 3,
+    "nutty": 2,
+    "buttery": 2,
+    "fruity": 3,
     "flowery": 4,
     "winey": 1,
     "earthy": 1
@@ -22,13 +25,16 @@
     "category": "Conventional",
     "country": "Guatemala",
     "local region": "Huehuetenango",
+    "global region": "Central America",
     "process": "Washed",
-    "variety": "Typica, Bourbon, Caturra and Catuai",
-    "altitude": "1,350+ masl",
+    "variety": "Bourbon, Caturra and Pache",
+    "altitude": "1,500 - 1,700 masl",
+    "harvest": "January - April",
     "organic": "No",
     "fair trade": "No",
     "rainforest alliance": "No",
     "decaf": "No"
   },
-  "description": "Huehuetenango sits in the western highlands of Guatemala, bordering Mexico. It was one of the most ethnically diverse regions in Guatemala, and coffee growing has a rich, deep history and ties to the land. This variety is a proven, popular coffee you shouldn't miss! Cupping Notes: Maple, orange, milk chocolate and fruit notes; syrupy body, juicy acidity; sweet and complex."
+  "description": "Huehuetenango sits in the western highlands of Guatemala, bordering Mexico. It was one of the most ethnically diverse regions in Guatemala, and coffee growing has a rich, deep history and ties to the land. This variety is a proven, popular coffee you shouldn't miss!",
+  "notes": "Well balanced intense flavor, sweet brown sugar honey aroma, smooth medium body and clean sweet lingering aftertaste with bright crisp vibrant acidity, citrus, orange, lime, peach, apple and chocolate notes."
 }

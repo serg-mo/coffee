@@ -9,7 +9,7 @@ import {
 } from 'chart.js';
 import annotationPlugin from 'chartjs-plugin-annotation';
 import { Line } from 'react-chartjs-2';
-import { useRoaster } from '../contexts/RoasterContext';
+import { useRoasterProfiles } from '../contexts/RoasterProfilesContext';
 import { formatSeconds, normalizeProfile } from '../utils/roaster';
 
 ChartJS.register(Legend, LinearScale, LineElement, PointElement, Tooltip, annotationPlugin);
@@ -18,7 +18,7 @@ ChartJS.defaults.font.family = 'Trebuchet MS';
 ChartJS.defaults.font.size = 14; // 6 for labels
 
 export default function RoasterProfilesChart() {
-  const { profiles, chosenProfileId } = useRoaster();
+  const { profiles, chosenProfileId } = useRoasterProfiles();
   if (!profiles.length) return;
 
   const datasets = profiles.map((profile) => {
@@ -91,7 +91,7 @@ export default function RoasterProfilesChart() {
         // },
         ticks: {
           callback: (value: number) => formatSeconds(value),
-          stepSize: 20,
+          stepSize: 20, // aim for square grid
           autoSkip: false,
           font: {
             size: 10,
@@ -107,7 +107,7 @@ export default function RoasterProfilesChart() {
         // },
         ticks: {
           callback: (value: number) => `${value}C`,
-          stepSize: 10,
+          stepSize: 10, // aim for square grid
           autoSkip: false,
           font: {
             size: 10,

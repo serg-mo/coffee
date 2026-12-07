@@ -1,35 +1,41 @@
 {
   "sku": "JAVAORGTA",
+  "name": "Java: Organic Taman Dadar, Kayumas",
+  "url": "https://coffeebeancorral.com/products/java-organic-kayumas-taman-dadar",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_9877_d02ca3cf-a45a-4d55-b7e4-ba141daeeab8.jpg?v=1782686431&width=1920",
   "attributes": {
-    "brightness": 2,
-    "body": 4,
+    "brightness": 3,
+    "body": 6,
     "aroma": 4,
     "complexity": 4,
     "balance": 5,
-    "sweetness": 4
+    "sweetness": 5
   },
   "flavors": {
     "spicy": 2,
     "chocolaty": 3,
     "nutty": 1,
-    "buttery": 1,
-    "fruity": 3,
+    "buttery": 2,
+    "fruity": 1,
     "flowery": 3,
     "winey": 1,
-    "earthy": 4
+    "earthy": 3
   },
   "specifications": {
     "category": "Organic",
     "country": "Indonesia",
     "local region": "Kayumas",
+    "global region": "Indonesia",
     "process": "Wet Hulled",
     "variety": "Typica",
     "altitude": "800 - 1,600 masl",
     "harvest": "May - September",
+    "certifications": "OrganicRain Forest Alliance",
     "organic": "Yes",
     "fair trade": "No",
     "rainforest alliance": "Yes",
     "decaf": "No"
   },
-  "description": "Sourced from small, family-owned farms in the Surya Abadi Kayumas cooperative, this coffee is given its hallmark Indonesian profile through a unique process known as wet-hulling––the coffee parchment is removed before drying is completed. On the island of Java, Indonesia, coffee production is regularly dominated by government-run estates, a hierarchy first established in the 18th century. Be that as it may, this particular bean was refined by only 66 producers with an average farm size of 5 acres. Cupping notes: Cupping notes include black pepper, cedar, dark chocolate."
+  "description": "Sourced from small, family-owned farms in the Surya Abadi Kayumas cooperative, this coffee is given its hallmark Indonesian profile through a unique process known as wet-hulling - the coffee parchment is removed before drying is completed.\nOn the island of Java, Indonesia, coffee production is regularly dominated by government-run estates, a hierarchy first established in the 18th century. Be that as it may, this particular bean was refined by only 66 producers with an average farm size of 5 acres.",
+  "notes": "Above average sweetness and body with low acidity and notes of vanilla, dark chocolate, and cedar."
 }

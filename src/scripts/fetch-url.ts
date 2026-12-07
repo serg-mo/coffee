@@ -1,4 +1,4 @@
-import { fetchProductUrl } from './include';
+import { fetchProductUrl } from './include.ts';
 
 const url = process.argv[2];
 if (!url) {

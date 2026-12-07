@@ -3,7 +3,7 @@ import * as cheerio from 'cheerio';
 import fs from 'fs';
 
 const BASE_URL = 'https://www.coffeebeancorral.com';
-const BEANS_PATH = './public/data/beans.json';
+export const BEANS_PATH = './public/data/beans.json';
 
 export function getSkuPath(sku: string) {
   return `./public/data/beans/${sku.toLowerCase()}.json`;
@@ -15,13 +15,16 @@ export async function fetchProductUrl(url: string) {
 
   if (data.sku) {
     console.log(`${data.sku}: ${data.name}`);
-    // TODO: preserve my own density prop, if available
-    fs.writeFileSync(getSkuPath(data.sku), JSON.stringify(data, null, 2));
+    // NOTE: preserve my own props, if available, e.g., density
+    const path = getSkuPath(data.sku);
+    const existing = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, 'utf8')) : {};
 
-    // keep track of sku: url mapping, so that I can re-fetch later
+    // NOTE: coffeebeancoral is now currentcropcoffee and the page design is all different
+    // fs.writeFileSync(path, JSON.stringify({ ...existing, ...data }, null, 2));
+
+    // append to sku => url map
     const beans = fs.existsSync(BEANS_PATH) ? JSON.parse(fs.readFileSync(BEANS_PATH, 'utf8')) : {};
-    const newBeans = { ...beans, [data.sku]: url };
-    fs.writeFileSync(BEANS_PATH, JSON.stringify(newBeans, null, 2));
+    fs.writeFileSync(BEANS_PATH, JSON.stringify({ ...beans, [data.sku]: url }, null, 2));
   } else {
     console.error(`fetchProductUrl ${url}`);
   }
@@ -39,6 +42,7 @@ async function fetchProductUrlInner(url: string) {
     .find((json) => json['@type'] === 'Product');
   // console.log(product);
 
+  // TODO: these no longer work with the new page template
   let attributes: Record<string, number> = {};
   let flavors: Record<string, number> = {};
 
@@ -72,7 +76,7 @@ async function fetchProductUrlInner(url: string) {
 
   // TODO: replace literal '\n' with newlines, then collapse them
   // TODO: cut out "Cupping notes: " and render them separately
-  const [description, notes = ''] = product.description
+  const [description, notes = ''] = (product?.description ?? '')
     .replace(/’/g, "'")
     .replace(/–/g, '-')
     .split(/cupping notes:/i)
@@ -106,7 +110,8 @@ function normalizeSpecifications(
   );
 }
 
-async function fetchSkuUrls(url: string) {
+export async function fetchSkuUrls(sku: string) {
+  const url = `${BASE_URL}/search?q=${sku}`;
   const { data } = await axios.get(url);
   const $ = cheerio.load(data);
   const urls = {};
@@ -127,19 +132,4 @@ async function fetchSkuUrls(url: string) {
   });
 
   return urls; // sku => product url
-}
-
-export async function searchBySku(sku: string) {
-  const beans = fs.existsSync(BEANS_PATH) ? JSON.parse(fs.readFileSync(BEANS_PATH, 'utf8')) : {};
-
-  if (beans[sku]) {
-    return beans[sku];
-  }
-
-  const delta = await fetchSkuUrls(`${BASE_URL}/search?q=${sku}`);
-  const newBeans = { ...beans, ...delta };
-
-  fs.writeFileSync(BEANS_PATH, JSON.stringify(newBeans, null, 2));
-
-  return newBeans[sku] ?? null;
 }

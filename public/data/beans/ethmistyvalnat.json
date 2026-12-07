@@ -1,0 +1,40 @@
+{
+  "sku": "ETHMISTYVALNAT",
+  "name": "Ethiopia: Misty Valley, Yirgacheffe",
+  "url": "https://coffeebeancorral.com/products/ethiopian-organic-yirgacheffe-misty-valley-natural",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_8369.jpg?v=1782686417&width=1920",
+  "attributes": {
+    "brightness": 5,
+    "body": 5,
+    "aroma": 7,
+    "complexity": 7,
+    "balance": 6,
+    "sweetness": 5
+  },
+  "flavors": {
+    "spicy": 1,
+    "chocolaty": 4,
+    "nutty": 1,
+    "buttery": 2,
+    "fruity": 4,
+    "flowery": 3,
+    "winey": 3,
+    "earthy": 1
+  },
+  "specifications": {
+    "category": "Conventional",
+    "country": "Ethiopia",
+    "local region": "Yirgacheffe",
+    "global region": "Africa",
+    "process": "Natural",
+    "variety": "Heirloom varieties",
+    "altitude": "1,750 - 1,950 masl",
+    "harvest": "August - November",
+    "organic": "No",
+    "fair trade": "No",
+    "rainforest alliance": "No",
+    "decaf": "No"
+  },
+  "description": "Ethiopia prepares some of the world's finest coffee, known for complexity and delicious flavor profiles you can't find anywhere else. From roasting connoisseurs to casual coffee lovers, our customers adore the versatility of this bean. Find out why this coffee always sells out!\nProducer, exporter, and cultivator Abdullah Bagersh ensures that Misty Valley's ripe cherries are subject to superior care from start to finish. Through the first 48 hours, the coffee beans are constantly turned to provide even evaporation. This process provides consistency and cleanliness, which is often difficult to accomplish in the Gedio region of Ethiopia. The resulting speak for themselves!",
+  "notes": "Blueberry, chocolate, strawberry, floral, clean, balanced body. Bright lemon drop sweetness."
+}

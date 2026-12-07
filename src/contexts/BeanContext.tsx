@@ -62,6 +62,6 @@ export function BeanProvider({ children }: { children: React.ReactNode }) {
 
 export function useBeans() {
   const context = useContext(BeanContext);
-  if (!context) throw new Error('useRoaster must be used within BeanProvider');
+  if (!context) throw new Error('useBeans must be used within BeanProvider');
   return context;
 }

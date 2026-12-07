@@ -47,7 +47,7 @@
     "build": "webpack --mode production",
     "lint": "prettier --write ./src/; prettier --write ./public/data/",
     "fetch-url": "node --experimental-strip-types ./src/scripts/fetch-url.ts",
-    "fetch-sku": "node --experimental-strip-types ./src/scripts/fetch-sku.ts",
+    "fetch-skus": "node --experimental-strip-types ./src/scripts/fetch-skus.ts",
     "fetch-all": "node --experimental-strip-types ./src/scripts/fetch-all.ts",
     "label": "tsx src/scripts/label.tsx",
     "typecheck": "tsc"

@@ -1,5 +1,8 @@
 {
   "sku": "HON18RAB",
+  "name": "Honduras: Organic 18 Rabbit Washed, Marcala",
+  "url": "https://coffeebeancorral.com/products/honduras-18-rabbit-organic-microlot",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_8288_25b2e028-5cfe-428b-9b5a-02120e5ba526.jpg?v=1782686461&width=1920",
   "attributes": {
     "brightness": 7,
     "body": 5,
@@ -22,6 +25,7 @@
     "category": "Organic",
     "country": "Honduras",
     "local region": "Marcala",
+    "global region": "Central America",
     "process": "Washed",
     "variety": "Red and Yellow Catuai",
     "altitude": "1,400 masl",
@@ -30,5 +34,6 @@
     "rainforest alliance": "No",
     "decaf": "No"
   },
-  "description": "18 Rabbit––part of Honduras’ Cup of Excellence––is a collection of farms owned by Señora Flhor, her mother, and eleven members of their family. As pioneers of organic and biodynamic coffee-farming techniques, the soil they use is always naturally regenerated. 18 Rabbit Washed coffees are grown in the Marcala region and wash-processed, which gives the roast a sweet flavor.  Cupping Notes: Chocolate and caramel aromas with chocolate flavors and a mild green apple-like acidity with a heavy body and very sweet."
+  "description": "18 Rabbit--part of Honduras' Cup of Excellence--is a collection of farms owned by Señora Flhor, her mother, and eleven members of their family. As pioneers of organic and biodynamic coffee-farming techniques, the soil they use is always naturally regenerated. 18 Rabbit Washed coffees are grown in the Marcala region and wash-processed, which gives the roast a sweet flavor.",
+  "notes": "Chocolate and caramel aromas with chocolate flavors and a mild green apple-like acidity with a heavy body and very sweet."
 }

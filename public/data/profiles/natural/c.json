@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "koqR5CTRQGGk9DHh3SsC5w==",
+  "name": "Natural C",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1000
+    },
+    {
+      "time": 1600,
+      "temp": 1900
+    },
+    {
+      "time": 5400,
+      "temp": 2500
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 210
+    },
+    {
+      "time": 5400,
+      "power": 170
+    }
+  ],
+  "tempSensor": 1,
+  "cooldownFan": {
+    "time": 6000,
+    "power": 210
+  }
+}

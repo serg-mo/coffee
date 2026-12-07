@@ -1,5 +1,8 @@
 {
   "sku": "CRLAGLAD",
+  "name": "Costa Rica: La Gladiola, Tarrazu",
+  "url": "https://coffeebeancorral.com/products/costa-rica-la-gladiola",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_0400_b64e0c71-50aa-4eeb-a688-dbbe5ea347de.jpg?v=1782686467&width=1920",
   "attributes": {
     "brightness": 4,
     "body": 6,
@@ -22,6 +25,7 @@
     "category": "Conventional",
     "country": "Costa Rica",
     "local region": "Tarrazu",
+    "global region": "Central America",
     "process": "Washed",
     "variety": "Caturra, Catuai",
     "altitude": "1,300 - 1,800 masl",
@@ -31,5 +35,6 @@
     "rainforest alliance": "No",
     "decaf": "No"
   },
-  "description": "If you like La Magnolia, you will fall in love with La Gladiola! The fruit that comprises La Gladiola comes from the Western portion of the Tarrazu valley. The fruit is purchased from specific farmers, process it at La Minita's mill, Beneficio del Rio Tarrazu and kept separate from their other trademark coffee beans. Cupping Notes: Wonderful acidity, good body with some citrus and cocoa notes."
+  "description": "If you like La Magnolia, you will fall in love with La Gladiola!\nThe fruit that comprises La Gladiola comes from the Western portion of the Tarrazu valley. The fruit is purchased from specific farmers, process it at La Minita's mill, Beneficio del Rio Tarrazu and kept separate from their other trademark coffee beans.",
+  "notes": "Wonderful acidity, good body with some citrus and cocoa notes."
 }

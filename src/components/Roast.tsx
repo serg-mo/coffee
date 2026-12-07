@@ -1,55 +1,60 @@
-import React, { useEffect, useState } from 'react';
-import { getRoast, getProfile } from '../utils/cache';
+import React, { useState } from 'react';
 import LineChart from './LineChart';
 import { normalizeProfile } from '../utils/roaster';
+import { RoasterProfilesProvider, useRoasterProfiles } from '../contexts/RoasterProfilesContext';
+import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
+import { literalEval } from 'py-ast';
+import AlogShape from '../types/AlogShape';
 
-export default function Roast() {
-  const [profile, setProfile] = useState<any | null>(null);
-  const [roast, setRoast] = useState<any | null>(null); // TODO: make alog shape
-  // const { name } = useParams<{ name: string }>();
-  const name = '2_26-12-05_1300';
+// TODO: make this a lookup table, https://vacbrewcoffee.com/cdn/shop/articles/when-describing-your-roast-levels-what-convention-do-you-use-v0-uvdj4yir2sce1_jpeg_47f63c37-2703-4ff4-aebf-6de994fc7139.webp?v=1777953277
+// NOTE: roaster just for picking a roast profile, roast is for viewing the log
 
-  useEffect(() => {
-    if (!name) return;
+function scoreProfile(profile: DeviceRoastProfileHome, temps: number[]) {
+  const normalized = normalizeProfile(profile);
 
-    getRoast(name).then(setRoast).catch(console.error);
+  let error = 0;
+  let count = 0;
 
-    // TODO: roast should know its own profile + bean name, see metadata field
-    getProfile('washed/Espresso Medium +++').then(setProfile).catch(console.error);
-  }, [name]);
+  // NOTE: only check known points of the profile against actual
+  normalized.tempPoints!.forEach(({ time, temp }) => {
+    // NOTE: temps index is assumed to be time in seconds
+    const actual = temps[Math.round(time)];
+    if (actual == null) return;
+    error += (actual - temp) ** 2;
+    count++;
+  });
 
-  console.log({ roast, profile });
-  if (!roast || !profile) return;
+  return {
+    ...normalized,
+    score: count ? Math.sqrt(error / count) : Infinity,
+  };
+}
 
-  // NOTE: roast [beans, density, computed, devices, etypes]
-  // temp1 is Env/Exhaust Temp (ET)
-  // temp2 is NOT Rate of Rise (Delta ET), it must be computed
-  // SET point matches ET perfectly until cooldown, which is automatic
-  // rpm is monitored, drum is not
-  // Artisan datasets: ET, delta ET, SET, RPM, Fan, Drum
-  // I only care about the temp and Ror, which I compute myself
+function RoastInner({ roast }: { roast: AlogShape }) {
+  const { profiles } = useRoasterProfiles();
+  // console.log(roast)
 
-  // NOTE: convert temps that were captured in the wrong degrees
-  const temps = roast.temp1.map((t: number) =>
-    Math.round(roast.mode === 'F' ? ((t - 32) * 5) / 9 : t),
-  );
+  // NOTE: convert temps that were captured in the wrong (F) degrees, C always
+  const normalizeTemp = (t: number) => Math.round(roast.mode === 'F' ? ((t - 32) * 5) / 9 : t);
+
+  const temps = roast.temp1.map(normalizeTemp);
   const labels = roast.timex.map(Math.round);
 
-  console.log(profile);
-  const { name: profileName, tempPoints } = normalizeProfile(profile);
+  const matches = profiles.map((p) => scoreProfile(p, temps)).sort((a, b) => a.score - b.score);
+  const closestProfile = matches[0];
+  // console.log(`Closest profile: ${closestProfile?.name} Error: ${closestProfile?.score}`);
 
   const ror = temps.map((temp: number, i: number) => {
-    const deltaSpan = 30; // seconds
+    const deltaSpan = 60; // seconds
     if (i < deltaSpan) return null;
     const j = i - deltaSpan;
-    return ((temp - temps[j]) / deltaSpan) * 60;
+    return ((temp - temps[j]) / deltaSpan) * 60; // change in temp per minute
   });
-  console.log({ labels, temps, ror });
+  // console.log({ labels, temps, ror });
 
   // NOTE: keep global defaults elsewhere
   const borderColor = '#374151';
 
-  // NOTE: yAxisID is required for all datasets
   const data = {
     labels,
     datasets: [
@@ -57,7 +62,7 @@ export default function Roast() {
         yAxisID: 'temperature',
         label: 'ET',
         // NOTE: required shape for line charts
-        data: temps.map((value, index) => ({
+        data: temps.map((value: number, index: number) => ({
           x: index,
           y: value,
         })),
@@ -82,10 +87,22 @@ export default function Roast() {
         cubicInterpolationMode: 'monotone',
         spanGaps: false,
       },
+      // {
+      //   // SET temp is almost the same as ET temp, both are behind profile by ~30 sec
+      //   yAxisID: 'temperature',
+      //   label: 'SET',
+      //   data: roast.extratemp1[0].map((value: number, index: number) => ({
+      //     x: index,
+      //     y: normalizeTemp(value),
+      //   })),
+      //   borderColor,
+      //   pointRadius: 0, // too many points
+      //   borderWidth: 1,
+      // },
       {
         yAxisID: 'temperature',
-        label: profileName,
-        data: tempPoints,
+        label: closestProfile.name,
+        data: closestProfile.tempPoints,
         parsing: {
           xAxisKey: 'time',
           yAxisKey: 'temp',
@@ -94,21 +111,57 @@ export default function Roast() {
         pointRadius: 2,
         borderWidth: 1,
       },
-      // {
-      //   label: 'SET',
-      //   yAxisID: 'temperature',
-      //   data: extratemp1[0].map((value, i) => ({
-      //     x: extratimex[0][i],
-      //     y: value,
-      //   })),
-      //   borderColor: '#dc2626',
-      //   pointRadius: 0,
-      //   borderWidth: 1,
-      // }
     ],
   };
+  // console.log(data)
 
-  // TODO: the plan is to reconstruct the reference profile values from the log
-  // console.log("reference profile", profile);
   return <LineChart data={data} />;
+}
+
+export default function Roast() {
+  const [roast, setRoast] = useState<any | null>(null);
+
+  const handleFile = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const roast = literalEval(reader.result as string);
+      setRoast(roast);
+    };
+    reader.readAsText(file);
+  };
+
+  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+
+    const file = event.dataTransfer.files[0];
+    if (file) handleFile(file);
+  };
+
+  if (!roast)
+    return (
+      <div
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={handleDrop}
+        className="flex items-center justify-center min-h-48 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 cursor-pointer"
+      >
+        <label className="flex flex-col items-center justify-center w-full h-full min-h-48 cursor-pointer">
+          <span className="font-medium text-gray-700">Drag & Drop .alog file</span>
+          <input
+            type="file"
+            accept=".alog"
+            className="hidden"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) handleFile(file);
+            }}
+          />
+        </label>
+      </div>
+    );
+
+  return (
+    <RoasterProfilesProvider>
+      <RoastInner roast={roast} />
+    </RoasterProfilesProvider>
+  );
 }

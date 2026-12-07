@@ -1,27 +1,31 @@
 {
   "sku": "COLBUC",
+  "name": "Colombia: El Gato Supremo, Bucaramanga",
+  "url": "https://coffeebeancorral.com/products/colombia-bucaramanga-el-gato-supremo",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_9967.jpg?v=1782686406&width=1920",
   "attributes": {
-    "brightness": 4,
+    "brightness": 6,
     "body": 5,
     "aroma": 5,
     "complexity": 4,
     "balance": 6,
-    "sweetness": 4
+    "sweetness": 6
   },
   "flavors": {
-    "spicy": 2,
-    "chocolaty": 2,
+    "spicy": 1,
+    "chocolaty": 3,
     "nutty": 1,
     "buttery": 2,
     "fruity": 4,
     "flowery": 2,
-    "winey": 1,
+    "winey": 3,
     "earthy": 1
   },
   "specifications": {
     "category": "Conventional",
     "country": "Colombia",
     "local region": "Bucaramanga",
+    "global region": "South America",
     "process": "Washed",
     "variety": "Castillo, Colombia, Caturra, Typica",
     "altitude": "1,000 - 2,000 masl",
@@ -31,5 +35,6 @@
     "rainforest alliance": "No",
     "decaf": "No"
   },
-  "description": "El Gato Supremo is grown through the Santander Department, which is widely known for its natural, shade-grown coffees. These beans are cultivated in rich forests where volcanic soils, idyllic microclimates, and average temperatures between 68 and 71 degrees Fahrenheit are ideal for growing specialty-grade arabica. A proper 17/18 screen Colombia Supremo green coffee, this bean is handpicked, washed, and milled by the Northeastern Colombian Coffee Cooperative (Cooperativa Cafetera Del Nororiente Colombiano). Cupping Notes: Good medium body, a silky, smooth mouthfeel, mild acidity, and notes of citrus, brown sugar, pecan, fig, red grape, and honey."
+  "description": "An Everyday Luxury\nsilky smooth | easy drinkin' | crowd pleaser\nThis coffee is something special precisely because of what it's not.It's not harsh. It's not in-your-face. It's not some fancy-pants bean you only trot out to show off your well-developed palate.Instead, think of the El Gato Supremo like a warm blanket, a favorite book, or a chat with an old friend.\nIt's gentle, satisfying, comfortable, and familiar; a coffee everybody can enjoy.\nA unique bean from a unique region, the El Gato Supremo grows across the slopes of the Santander Department, a Colombian province known for its drier-than-average, temperate climate, nutrient-rich volcanic soil, and cultivated slopes canopied by shade trees.\nIn other words, the El Gato Supremo is the fruit of a nearly perfect growing environment. These coffee cherries ripen more slowly, building the trademark sweetness and velvety body that El Gato is known for (check the customer reviews, you'll see what I mean).This coffee roasts and brews like a true luxury bean, but with a price tag and flavor profile approachable enough to be your daily driver.",
+  "notes": "Well-balanced with sweet aromas of brown sugar and maple syrup. Smooth, silky medium body carries bright, crisp winey acidity, complemented by citrus, lemon, orange, red fruit, nectarine, and dark chocolate notes. A clean, lingering finish with sweet, rich complexity."
 }

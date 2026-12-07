@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "13Z0wMnXRsKDeLSZ6OoSFw==",
+  "name": "Natural A",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1000
+    },
+    {
+      "time": 800,
+      "temp": 2100
+    },
+    {
+      "time": 2200,
+      "temp": 2600
+    },
+    {
+      "time": 5400,
+      "temp": 2500
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 210
+    },
+    {
+      "time": 5400,
+      "power": 170
+    }
+  ],
+  "tempSensor": 1,
+  "cooldownFan": {
+    "time": 6000,
+    "power": 210
+  }
+}

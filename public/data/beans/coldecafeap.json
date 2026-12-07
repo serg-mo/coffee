@@ -1,0 +1,40 @@
+{
+  "sku": "COLDECAFEAP",
+  "name": "Colombia: Decaf EA, Cauca",
+  "url": "https://coffeebeancorral.com/products/colombia-decaf-ea-process",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_1140.jpg?v=1782686490&width=1920",
+  "attributes": {
+    "brightness": 4,
+    "body": 5,
+    "aroma": 6,
+    "complexity": 3,
+    "balance": 4,
+    "sweetness": 7
+  },
+  "flavors": {
+    "spicy": 1,
+    "chocolaty": 2,
+    "nutty": 4,
+    "buttery": 3,
+    "fruity": 4,
+    "flowery": 1,
+    "winey": 1,
+    "earthy": 1
+  },
+  "specifications": {
+    "category": "Decaffeinated",
+    "country": "Colombia",
+    "local region": "Cauca",
+    "global region": "South America",
+    "process": "Washed",
+    "variety": "Colombia, Caturra, Castillo",
+    "altitude": "1,500 – 2,100 masl",
+    "harvest": "April - July",
+    "organic": "No",
+    "fair trade": "No",
+    "rainforest alliance": "No",
+    "decaf": "Yes"
+  },
+  "description": "Processed with ethyl acetate, (a sweet-smelling organic compound derived from sugar cane created during fermentation) this bean originates from the Andean region's only decaffeination plant, Descafecol. The plant relies on pure water from the Navado el Ris (a snow-capped volcano resting on the border of Caldas and Tolima) and natural ethyl acetate from sugar cane plants in Palmira, Colombia. From the Trilladora Andes Mill, the coffee's complete process involves machine-pulping, 6-8 hour fermentation, rinsing and patio-drying for 12 hours, and a final 6-hour drying. \n \nThe Decaffeination process starts with steaming the green coffee beans at low pressure in order to remove their silver skins. Then, the beans are swelled and softened with hot water, which starts the caffeine's hydrolysis process--water causes the caffeine to break down and separate from the other compounds. In the next step, the ethyl acetate circulates through the beans until at least 97% of the caffeine is removed.\n \nSaturated steam is applied at low pressure to remove the ethyl acetate in the final processing stages. Coffee beans are then cooled to ambient temperature, surrounded by fans, and polished with carnauba wax, protecting the beans from humidity. The coffee beans are vacuum-dried in drums to ensure water removal and bring moisture levels to less than 12%.",
+  "notes": "Candy-like, with notes of tropical fruit and citrus; creamy body."
+}

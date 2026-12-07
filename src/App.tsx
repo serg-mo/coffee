@@ -10,7 +10,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/roaster/:sku" element={<Roaster />} />
-        <Route path="/roast/:name" element={<Roast />} />
+        <Route path="/roast" element={<Roast />} />
       </Routes>
     </div>
   );

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Chart as ChartJS, LinearScale, PointElement, LineElement, Tooltip } from 'chart.js';
 import { Line } from 'react-chartjs-2';
-import { formatSeconds, normalizeProfile } from '../utils/roaster';
+import { formatSeconds } from '../utils/roaster';
 import annotationPlugin from 'chartjs-plugin-annotation';
 
 ChartJS.register(LineElement, PointElement, LinearScale, Tooltip, annotationPlugin);
@@ -9,8 +9,6 @@ ChartJS.register(LineElement, PointElement, LinearScale, Tooltip, annotationPlug
 ChartJS.defaults.font.family = 'Trebuchet MS';
 ChartJS.defaults.font.size = 7;
 
-// Artisan logs work with IKAWA and Aillio
-// TODO: drag and drop would be nice here
 export default function LineChart({ data }: { data: any }) {
   const options = {
     responsive: true,
@@ -22,10 +20,9 @@ export default function LineChart({ data }: { data: any }) {
       tooltip: {
         callbacks: {
           title: (items) => (items.length ? (items[0].dataset.label ?? '') : ''),
-          // label: (context) => {
-          //     console.log(context)
-          //     return `${Math.round(context.parsed.y)}C at ${formatSeconds(Number(context.parsed.x))}`
-          // },
+          label: (context) => {
+            return `${Math.round(context.parsed.y)}C at ${formatSeconds(Number(context.parsed.x))}`;
+          },
         },
       },
       annotation: {
@@ -36,13 +33,9 @@ export default function LineChart({ data }: { data: any }) {
       x: {
         type: 'linear',
         min: 0,
-        // max: maxX,
-        // afterBuildTicks(axis) {
-        //   axis.ticks = allTimes.map(value => ({ value }));
-        // },
         ticks: {
           callback: (value: number) => formatSeconds(value),
-          stepSize: 30,
+          stepSize: 10,
           autoSkip: false,
         },
       },
@@ -50,6 +43,7 @@ export default function LineChart({ data }: { data: any }) {
       temperature: {
         type: 'linear' as const,
         position: 'left' as const,
+        min: 100,
         title: {
           display: true,
           text: `Temp (C)`,
@@ -68,7 +62,7 @@ export default function LineChart({ data }: { data: any }) {
           text: `RoR (C/m)`,
         },
         ticks: {
-          stepSize: 2,
+          stepSize: 1,
         },
         grid: {
           drawOnChartArea: false, // one grid for both scales

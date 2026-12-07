@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "cX9/NQ27SZyqM83qkCPW7w==",
+  "name": "Washed B",
+  "tempPoints": [
+    {
+      "time": 0,
+      "temp": 1000
+    },
+    {
+      "time": 1200,
+      "temp": 2200
+    },
+    {
+      "time": 3000,
+      "temp": 2500
+    },
+    {
+      "time": 5400,
+      "temp": 2500
+    }
+  ],
+  "fanPoints": [
+    {
+      "time": 0,
+      "power": 210
+    },
+    {
+      "time": 5400,
+      "power": 170
+    }
+  ],
+  "tempSensor": 1,
+  "cooldownFan": {
+    "time": 6000,
+    "power": 210
+  }
+}

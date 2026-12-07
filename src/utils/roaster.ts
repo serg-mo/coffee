@@ -9,16 +9,23 @@ console.assert(formatSeconds(60) === '1:00');
 console.assert(formatSeconds(90) === '1:30');
 
 export function normalizeProfile(profile: DeviceRoastProfileHome): DeviceRoastProfileHome {
+  // NOTE: this is only used in charts and cards
+  const fromTenth = (v: number) => Math.round(v / 10);
+
   return {
     ...profile,
     id: profile?.id?.toString(),
     tempPoints: profile.tempPoints.map((point) => ({
-      time: Math.round(point.time / 10), // 1/10th of a second
-      temp: Math.round(point.temp / 10), // 1/10th of C
+      time: fromTenth(point.time), // 1/10th of a second
+      temp: fromTenth(point.temp), // 1/10th of C
     })),
     fanPoints: profile.fanPoints.map((point) => ({
-      time: Math.round(point.time / 10), // 1/10th of a second
+      time: fromTenth(point.time), // 1/10th of a second
       power: point.power, // TODO: not sure what the units are
     })),
+    cooldownFan: {
+      time: fromTenth(profile.cooldownFan.time), // 1/10th of a second
+      power: profile.cooldownFan.power, // TODO: not sure what the units are
+    },
   };
 }

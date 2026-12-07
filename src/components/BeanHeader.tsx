@@ -1,24 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { getBeanData } from '../utils/cache';
+import React from 'react';
 import BeanShape from '../types/BeanShape';
 
-export default function BeanHeader({ sku }: { sku: string }) {
-  const [beanData, setBeanData] = useState<BeanShape | null>(null);
-
-  useEffect(() => {
-    if (!sku) return;
-    getBeanData(sku).then(setBeanData);
-  }, [sku]);
-
-  if (!beanData) return;
-
+export default function BeanHeader({ beanData }: { beanData: BeanShape }) {
   const specs = [
     'density', // TODO: start measuring this
     'altitude',
     'category',
     'process',
   ]
-    .map((sku) => beanData.specifications[sku])
+    .map((spec) => beanData.specifications[spec])
     .filter(Boolean);
 
   return (
