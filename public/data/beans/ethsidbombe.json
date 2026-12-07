@@ -1,0 +1,40 @@
+{
+  "sku": "ETHSIDBOMBE",
+  "name": "Ethiopia: Durato Bombe, Sidamo",
+  "url": "https://coffeebeancorral.com/products/ethiopia-natural-sidamo-durato-bombe-grade-1",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_8325_2fa93a0d-e40e-42bd-8aae-53d756fae072.jpg?v=1782686498&width=1920",
+  "attributes": {
+    "brightness": 7,
+    "body": 5,
+    "aroma": 4,
+    "complexity": 6,
+    "balance": 6,
+    "sweetness": 7
+  },
+  "flavors": {
+    "spicy": 1,
+    "chocolaty": 1,
+    "nutty": 1,
+    "buttery": 1,
+    "fruity": 4,
+    "flowery": 2,
+    "winey": 2,
+    "earthy": 1
+  },
+  "specifications": {
+    "category": "Conventional",
+    "country": "Ethiopia",
+    "local region": "Sidamo",
+    "global region": "Africa",
+    "process": "Natural",
+    "variety": "Heirloom",
+    "altitude": "2,050 - 2,150 masl",
+    "harvest": "November - January",
+    "organic": "No",
+    "fair trade": "No",
+    "rainforest alliance": "No",
+    "decaf": "No"
+  },
+  "description": "In 2006, Asefa Dukamo and his brother Mulugeta founded Daye Bensa Coffee within the Sidama region. With 16 washing stations and 4 dry mills, their coffee is processed in a timely, efficient manner. Hard work and meticulous processing at the Qunqa mill occur, and the whole cherries are sun-dried for 15 days at most--this creates a sweet, complex profile. The Durato Bombe coffee is collected from 626 farmers in its namesake village and the Bensa Woreda Sidama zone. In fact, the Durato Bombe also shares its name with the mountain it originates and grows on!",
+  "notes": ""
+}

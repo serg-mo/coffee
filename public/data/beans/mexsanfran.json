@@ -1,0 +1,40 @@
+{
+  "sku": "MEXSANFRAN",
+  "name": "Mexico: Rancho San Francisco, Chiapas",
+  "url": "https://coffeebeancorral.com/products/mexico-rancho-san-francisco-chiapas",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_0315.jpg?v=1782686492&width=1920",
+  "attributes": {
+    "brightness": 4,
+    "body": 5,
+    "aroma": 4,
+    "complexity": 5,
+    "balance": 6,
+    "sweetness": 3
+  },
+  "flavors": {
+    "spicy": 1,
+    "chocolaty": 4,
+    "nutty": 4,
+    "buttery": 4,
+    "fruity": 1,
+    "flowery": 4,
+    "winey": 1,
+    "earthy": 1
+  },
+  "specifications": {
+    "category": "Conventional",
+    "country": "Mexico",
+    "local region": "Chiapas",
+    "global region": "Central America",
+    "process": "Washed",
+    "variety": "Typica, Bourbon",
+    "altitude": "1,005 - 1,524 masl",
+    "harvest": "November — January",
+    "organic": "No",
+    "fair trade": "No",
+    "rainforest alliance": "No",
+    "decaf": "No"
+  },
+  "description": "Rancho San Francisco is an exclusive to our trading partner, Vournas, and perhaps one of the most underrated and undervalued coffees in all Central America. The “Rancho” as we call it is Strictly High Grown (SHG) by third generation farmers, Delmar and Fernando Moreno Guillen on their family estate in the mountains of Chiapas. The farm utilizes a significant amount of natural shade trees, and while not certified organic, it is naturally grown and processed without chemical fertilizers. Our Mexico Rancho San Francisco is comprised of mostly Typica and Bourbon varieties, but there are a few Caturra trees still producing in some areas of the farm. Overall this is one of the most versatile coffees around—it can be roasted across the spectrum, blended, or enjoyed as solo cup or single origin espresso. The beans are relatively softer than other high grown centrals and develop a bit faster in the roast, coming out looking nice and BIG!",
+  "notes": "Medium body, medium acidity, with notes of vanilla, almond nuttiness and slight hints of peach. Try before you stock up with a 1/2 pound sample!"
+}

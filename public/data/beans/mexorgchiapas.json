@@ -1,0 +1,40 @@
+{
+  "sku": "MEXORGCHIAPAS",
+  "name": "Mexico: Organic Mocabe HG, Chiapas",
+  "url": "https://coffeebeancorral.com/products/mexican-organic-chiapas",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_1111.jpg?v=1782686438&width=1920",
+  "attributes": {
+    "brightness": 4,
+    "body": 5,
+    "aroma": 4,
+    "complexity": 5,
+    "balance": 6,
+    "sweetness": 3
+  },
+  "flavors": {
+    "spicy": 1,
+    "chocolaty": 4,
+    "nutty": 4,
+    "buttery": 4,
+    "fruity": 3,
+    "flowery": 1,
+    "winey": 1,
+    "earthy": 1
+  },
+  "specifications": {
+    "category": "Organic",
+    "country": "Mexico",
+    "local region": "Chiapas",
+    "global region": "Central America",
+    "process": "Washed",
+    "variety": "Bourbon, Caturra, Catuai",
+    "altitude": "1,350 masl",
+    "harvest": "December - March",
+    "organic": "Yes",
+    "fair trade": "No",
+    "rainforest alliance": "No",
+    "decaf": "No"
+  },
+  "description": "Our certified organic Mexican Chiapas coffee comes from small growers in mainly the mountainous Soconusco region. The growers partner with a certified mill in Tapachula, who not only mills the coffee but cups and evaluates the end result, taking great pride in eliminating any defects that can affect the final cup.\nRoasters who purchase organic coffee want to know their coffee preserves and protects the environment, but they also desire a high quality cup that will stand out above all else. Our Soconusco, Chiapas organic Mexican coffee is washed and sun dried.",
+  "notes": "Notes of dark chocolate, a slight citrus sweetness, some nuttiness and a well-rounded body."
+}

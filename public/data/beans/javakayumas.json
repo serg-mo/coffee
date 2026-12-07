@@ -1,0 +1,40 @@
+{
+  "sku": "JAVAKAYUMAS",
+  "name": "Java: Blawan Estate, East Java",
+  "url": "https://coffeebeancorral.com/products/java-estate-kayumas",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_0281_a2e91f5f-dfee-4a5a-a699-ae5f46a57883.jpg?v=1782686483&width=1920",
+  "attributes": {
+    "brightness": 4,
+    "body": 7,
+    "aroma": 5,
+    "complexity": 5,
+    "balance": 5,
+    "sweetness": 6
+  },
+  "flavors": {
+    "spicy": 2,
+    "chocolaty": 2,
+    "nutty": 1,
+    "buttery": 3,
+    "fruity": 2,
+    "flowery": 2,
+    "winey": 1,
+    "earthy": 2
+  },
+  "specifications": {
+    "category": "Conventional",
+    "country": "Indonesia",
+    "local region": "East Java",
+    "global region": "Indonesia",
+    "process": "Washed",
+    "variety": "Typica",
+    "altitude": "1,600 masl",
+    "harvest": "May - July",
+    "organic": "No",
+    "fair trade": "No",
+    "rainforest alliance": "No",
+    "decaf": "No"
+  },
+  "description": "The Kayumas Estate, or \"Golden Wood\", is located on the island of Java in Indonesia and was first established by the Dutch in the 18th century. This Estate is situated in the northeast area of the Bondowoso province of Java. Initially, coffee was cultivated in low-lying areas, but in the 19th Century, coffee leaf rust disease destroyed most of their production, forcing new coffee cultivation into the highland plateaus where higher altitudes and volcanic soil provided perfect growing conditions.\nThe Kayumas coffee is grown in East Java, on a government-run estate where the coffee is handpicked and then processed using the fully washed method - this gives the coffee a cleaner profile than other Indonesian coffees.",
+  "notes": "A rich, medium-acidity coffee with a robust body and sweetness, with notes of vanilla, caramel, and black cherry."
+}

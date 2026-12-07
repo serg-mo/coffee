@@ -1,5 +1,8 @@
 {
   "sku": "BALIBEANS",
+  "name": "Bali: Organic Blue Moon, Kintamani Highlands",
+  "url": "https://coffeebeancorral.com/products/bali-organic-blue-moon",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/IMG_9858_0bc5d6de-195a-4406-a774-ba4f66b83790.jpg?v=1782686403&width=1920",
   "attributes": {
     "brightness": 4,
     "body": 5,
@@ -22,15 +25,17 @@
     "category": "Organic",
     "country": "Bali",
     "local region": "Bali North",
+    "global region": "Indonesia",
     "process": "Wet Hulled",
-    "certifications": "Organic",
     "variety": "Blue Bourbon, Typica",
     "altitude": "1,100 - 1,500 masl",
     "harvest": "April - June",
+    "certifications": "Organic",
     "organic": "Yes",
     "fair trade": "No",
     "rainforest alliance": "No",
     "decaf": "No"
   },
-  "description": "A home roaster’s secret and a hidden jewel, our Bali Blue Moon’s birthplace has been heavily regulated by the Indonesian island’s government since the 1970s, which is a bittersweet situation––on the one hand, farmers may have less individual control over their crop. However, it also means the quality, handling, and processing are consistently excellent. Moreover, Bali experiences significant social, economic, agricultural, and technological enhancement because of this regulation. No matter what viewpoint you have, it can’t be denied that this complex bean is of high quality. \n\nCupping Notes: Smooth and syrupy body with  Smooth and syrupy body with notes of baker's chocolate, cedar, molasses, and vanilla."
+  "description": "A home roaster's secret and a hidden jewel, our Bali Blue Moon's birthplace has been heavily regulated by the Indonesian island's government since the 1970s, which is a bittersweet situation--on the one hand, farmers may have less individual control over their crop. However, it also means the quality, handling, and processing are consistently excellent. Moreover, Bali experiences significant social, economic, agricultural, and technological enhancement because of this regulation. No matter what viewpoint you have, it can't be denied that this complex bean is of high quality.",
+  "notes": "Smooth and syrupy body with Smooth and syrupy body with notes of baker's chocolate, cedar, molasses, and vanilla."
 }

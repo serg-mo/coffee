@@ -1,0 +1,39 @@
+{
+  "sku": "ETHQUEENHAR",
+  "name": "Ethiopia: Queen City, Harrar",
+  "url": "https://coffeebeancorral.com/products/ethiopia-queen-city-harrar",
+  "image": "https://coffeebeancorral.com/cdn/shop/files/longberry_201_b3847ddf-f727-4ffc-8ea9-1e824e2a3741.png?v=1782686419&width=1920",
+  "attributes": {
+    "brightness": 4,
+    "body": 5,
+    "aroma": 6,
+    "complexity": 5,
+    "balance": 6,
+    "sweetness": 5
+  },
+  "flavors": {
+    "spicy": 4,
+    "chocolaty": 4,
+    "nutty": 1,
+    "buttery": 1,
+    "fruity": 4,
+    "flowery": 1,
+    "winey": 1,
+    "earthy": 4
+  },
+  "specifications": {
+    "category": "Conventional",
+    "country": "Ethiopia",
+    "local region": "Harari People's Regional State",
+    "global region": "Africa",
+    "process": "Natural",
+    "variety": "Ethiopian heirloom",
+    "altitude": "1800 masl",
+    "organic": "No",
+    "fair trade": "No",
+    "rainforest alliance": "No",
+    "decaf": "No"
+  },
+  "description": "Harrar is known as \"the coffee of kings,\" grown in the original coffee country and dried naturally on the trees. This adds a wildness to the cup which is also spicy, fruity and flowery, quite complex. This coffee is versatile, with something good to offer across the entire roast spectrum. Some compare it to Mocca; I call it a work of art...with an attitude.\nThe aroma will get your attention first: hints of cherry, dark chocolate, and dried fruit (pairs VERY well with a nice granola!). The taste is what your nose has prepared you for, but overtly wild and earthy with excellent balance. The outstanding fruitiness is still there in great measure, but the lower-tones of chocolate and earth really compliment it more than any Harar in recent memory. Its brightness really shines while it's still hot but does ebb as the temperature cools, especially in darker roasts.",
+  "notes": "Cocoa, dried fruit, and toffee"
+}
