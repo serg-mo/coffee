@@ -13,9 +13,9 @@ export default function Roaster() {
 
   // TODO: find related roasts for the same bean beanData.specifications[sku, density, altitude, country, local region, global region] in that order
   return (
-    <RoasterProfilesProvider>
+    <RoasterProfilesProvider sku={sku}>
       <div className="flex flex-col gap-2">
-        <BeanHeader sku={sku} />
+        <BeanHeader />
         <RoasterLink />
         <RoasterProfilesChart />
         <RoasterProfilesTable />

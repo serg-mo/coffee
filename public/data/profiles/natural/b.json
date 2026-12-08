@@ -1,31 +1,23 @@
 {
   "schema": 1,
   "id": "ptDok67MR3K5qmylHomBJg==",
-  "name": "Espresso Medium ++",
+  "name": "Natural B",
   "tempPoints": [
     {
       "time": 0,
-      "temp": 500
+      "temp": 1000
     },
     {
-      "time": 305,
-      "temp": 1490
+      "time": 1200,
+      "temp": 2000
     },
     {
-      "time": 804,
-      "temp": 1961
+      "time": 3000,
+      "temp": 2500
     },
     {
-      "time": 1629,
-      "temp": 2346
-    },
-    {
-      "time": 2411,
-      "temp": 2601
-    },
-    {
-      "time": 3906,
-      "temp": 2518
+      "time": 4200,
+      "temp": 2500
     }
   ],
   "fanPoints": [
@@ -34,13 +26,13 @@
       "power": 202
     },
     {
-      "time": 3906,
+      "time": 4200,
       "power": 173
     }
   ],
   "tempSensor": 1,
   "cooldownFan": {
-    "time": 4618,
+    "time": 4620,
     "power": 197
   }
 }

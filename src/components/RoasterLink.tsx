@@ -93,6 +93,8 @@ export default function RoasterLink() {
 
   const buttonStyle = 'rounded-md px-1 py-0.5 text-sm font-medium bg-blue-500 text-white';
 
+  if (!navigator.bluetooth) return;
+
   return (
     <div className="m-auto flex justify-center items-center gap-2 print:hidden">
       <button onClick={isConnected ? disconnect : connect} className={buttonStyle}>

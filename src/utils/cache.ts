@@ -77,7 +77,7 @@ export function getProfile(name: string) {
     .then((data) => {
       if (data) {
         // NOTE: file name over original name to keep the profile intact
-        data.name = name;
+        // data.name = name;
 
         profileCache.set(url, data);
         return data;

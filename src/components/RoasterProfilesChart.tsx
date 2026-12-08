@@ -91,7 +91,7 @@ export default function RoasterProfilesChart() {
         // },
         ticks: {
           callback: (value: number) => formatSeconds(value),
-          stepSize: 20,
+          stepSize: 20, // aim for square grid
           autoSkip: false,
           font: {
             size: 10,
@@ -107,7 +107,7 @@ export default function RoasterProfilesChart() {
         // },
         ticks: {
           callback: (value: number) => `${value}C`,
-          stepSize: 10,
+          stepSize: 10, // aim for square grid
           autoSkip: false,
           font: {
             size: 10,

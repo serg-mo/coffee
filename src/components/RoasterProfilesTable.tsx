@@ -6,7 +6,7 @@ export default function RoasterProfilesTable() {
   const { profiles } = useRoasterProfiles();
 
   return (
-    <div className="columns-5 gap-2">
+    <div className="flex flex-wrap gap-2">
       {profiles.map((profile) => (
         <RoasterProfileCard key={profile.id.toString()} profile={profile} />
       ))}

@@ -1,23 +1,23 @@
 {
   "schema": 1,
   "id": "cX9/NQ27SZyqM83qkCPW7w==",
-  "name": "Espresso Medium ++",
+  "name": "Washed B",
   "tempPoints": [
     {
       "time": 0,
-      "temp": 500
+      "temp": 1000
     },
     {
-      "time": 551,
-      "temp": 2076
+      "time": 1200,
+      "temp": 2200
     },
     {
-      "time": 2907,
-      "temp": 2492
+      "time": 3000,
+      "temp": 2500
     },
     {
-      "time": 4009,
-      "temp": 2478
+      "time": 5200,
+      "temp": 2500
     }
   ],
   "fanPoints": [
@@ -26,17 +26,17 @@
       "power": 211
     },
     {
-      "time": 1056,
+      "time": 1050,
       "power": 188
     },
     {
-      "time": 4009,
+      "time": 4010,
       "power": 173
     }
   ],
   "tempSensor": 1,
   "cooldownFan": {
-    "time": 5207,
+    "time": 5210,
     "power": 206
   }
 }

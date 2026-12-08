@@ -1,15 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { getBeanData } from '../utils/cache';
-import BeanShape from '../types/BeanShape';
+import React from 'react';
+import { useRoasterProfiles } from '../contexts/RoasterProfilesContext';
 
-export default function BeanHeader({ sku }: { sku: string }) {
-  const [beanData, setBeanData] = useState<BeanShape | null>(null);
-
-  useEffect(() => {
-    if (!sku) return;
-    getBeanData(sku).then(setBeanData);
-  }, [sku]);
-
+export default function BeanHeader() {
+  const { beanData } = useRoasterProfiles();
   if (!beanData) return;
 
   const specs = [
@@ -18,7 +11,7 @@ export default function BeanHeader({ sku }: { sku: string }) {
     'category',
     'process',
   ]
-    .map((sku) => beanData.specifications[sku])
+    .map((spec) => beanData.specifications[spec])
     .filter(Boolean);
 
   return (
