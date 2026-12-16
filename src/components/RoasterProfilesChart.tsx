@@ -8,22 +8,23 @@ import {
   Tooltip,
 } from 'chart.js';
 import annotationPlugin from 'chartjs-plugin-annotation';
-import { Line } from 'react-chartjs-2';
 import { useRoasterProfiles } from '../contexts/RoasterProfilesContext';
-import { formatSeconds, normalizeProfile } from '../utils/roaster';
+import { normalizeProfile } from '../utils/roaster';
+import LineChart from './LineChart';
 
 ChartJS.register(Legend, LinearScale, LineElement, PointElement, Tooltip, annotationPlugin);
 
 ChartJS.defaults.font.family = 'Trebuchet MS';
 ChartJS.defaults.font.size = 14; // 6 for labels
 
-export default function RoasterProfilesChart() {
+export default function RoasterProfilesChart({ extraDatasets = [] }: { extraDatasets?: any[] }) {
   const { profiles, chosenProfileId } = useRoasterProfiles();
-  if (!profiles.length) return;
+  if (!profiles.length && !extraDatasets.length) return;
 
   const datasets = profiles.map((profile) => {
     const { id, name, tempPoints } = normalizeProfile(profile);
     return {
+      yAxisID: 'temperature',
       label: name,
       data: tempPoints,
       parsing: {
@@ -62,60 +63,5 @@ export default function RoasterProfilesChart() {
   //   ]),
   // );
 
-  const options = {
-    responsive: true,
-    maintainAspectRatio: true,
-    animation: false,
-    plugins: {
-      legend: {
-        display: false,
-      },
-      tooltip: {
-        callbacks: {
-          title: (items) => (items.length ? (items[0].dataset.label ?? '') : ''),
-          label: (context) => `${context.parsed.y}C at ${formatSeconds(Number(context.parsed.x))}`,
-        },
-      },
-      annotation: {
-        // annotations,
-      },
-    },
-    scales: {
-      // NOTE: fixed scales for easy comparison, match stepSize to square the grid
-      x: {
-        type: 'linear',
-        min: 0,
-        max: 680,
-        // afterBuildTicks(axis) {
-        //   axis.ticks = allTimes.map(value => ({ value }));
-        // },
-        ticks: {
-          callback: (value: number) => formatSeconds(value),
-          stepSize: 20, // aim for square grid
-          autoSkip: false,
-          font: {
-            size: 10,
-          },
-        },
-      },
-      y: {
-        type: 'linear',
-        min: 100, // NOTE: Maillard starts at 140-150C
-        max: 270, // NOTE: medium roast is around 215C
-        // afterBuildTicks(axis) {
-        //   axis.ticks = allTemps.map(value => ({ value }));
-        // },
-        ticks: {
-          callback: (value: number) => `${value}C`,
-          stepSize: 10, // aim for square grid
-          autoSkip: false,
-          font: {
-            size: 10,
-          },
-        },
-      },
-    },
-  };
-
-  return <Line data={{ datasets }} options={options} />;
+  return <LineChart data={{ datasets: [...datasets, ...extraDatasets] }} />;
 }

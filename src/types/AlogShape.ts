@@ -17,4 +17,17 @@ export default interface AlogShape {
     extraname2: string[]; // RPM of the fan, 3 arrays
     extratemp1: number[][]; // 3 arrays
     extratemp2: number[][]; // 3 arrays
+
+    ambientTemp: number;
+    ambient_humidity: number;
+    ambient_pressure: number;
+
+    whole_color: number; // Agtron
+    ground_color: number; // Agtron
+
+    roastisodate: string;
+    roasttime: string;
+    roastepoch: number;
+
+    roastUUID: string;
 }

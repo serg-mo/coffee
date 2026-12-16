@@ -4,16 +4,16 @@
   "name": "Natural C",
   "tempPoints": [
     {
-      "time": 0,
-      "temp": 1000
+      "time": 900,
+      "temp": 1400
     },
     {
       "time": 1600,
       "temp": 1900
     },
     {
-      "time": 5400,
-      "temp": 2500
+      "time": 5700,
+      "temp": 2600
     }
   ],
   "fanPoints": [

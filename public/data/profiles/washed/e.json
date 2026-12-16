@@ -1,23 +1,23 @@
 {
   "schema": 1,
-  "id": "cX9/NQ27SZyqM83qkCPW7w==",
-  "name": "Washed B",
+  "id": "V2FzaGVkIEU=",
+  "name": "Washed E",
   "tempPoints": [
     {
-      "time": 0,
-      "temp": 1000
+      "time": 900,
+      "temp": 1500
     },
     {
-      "time": 1200,
+      "time": 2400,
       "temp": 2200
     },
     {
-      "time": 3000,
-      "temp": 2500
+      "time": 3600,
+      "temp": 2450
     },
     {
-      "time": 5400,
-      "temp": 2500
+      "time": 5700,
+      "temp": 2600
     }
   ],
   "fanPoints": [

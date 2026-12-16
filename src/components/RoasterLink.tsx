@@ -1,13 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { DeviceRoastProfile, IkawaClient } from '@freekawa/ikawa-home-protocol';
-import { IkawaBleTransport } from '@freekawa/ikawa-home-web-bluetooth';
-import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
+import React, { useEffect } from 'react';
 import { useRoasterProfiles } from '../contexts/RoasterProfilesContext';
-import useIkawa from "../contexts/IkawaContext"
+import useIkawa from '../contexts/IkawaContext';
+import { FaPlug, FaUnlink } from 'react-icons/fa';
 
 export default function RoasterLink() {
-  const { isConnected, profile, setDeviceProfile, connect, disconnect } = useIkawa();
-  const { profiles, setProfiles, chosenProfileId } = useRoasterProfiles();
+  const { isConnected, profile, connect, disconnect } = useIkawa();
+  const { setProfiles } = useRoasterProfiles();
 
   useEffect(() => {
     if (!profile) return;
@@ -20,15 +18,14 @@ export default function RoasterLink() {
     );
   }, [profile]);
 
-  const buttonStyle = 'rounded-md px-1 py-0.5 text-sm font-medium bg-blue-500 text-white';
-
   if (!navigator.bluetooth) return;
 
   return (
-    <div className="m-auto flex justify-center items-center gap-2 print:hidden">
-      <button onClick={isConnected ? disconnect : connect} className={buttonStyle}>
-        {isConnected ? 'Disconnect' : 'Connect'}
-      </button>
-    </div>
+    <button
+      onClick={isConnected ? disconnect : connect}
+      className="rounded-lg border border-gray-300 bg-gray-50 p-2 flex justify-center text-gray-500 text-xl cursor-pointer"
+    >
+      {isConnected ? <FaUnlink /> : <FaPlug />}
+    </button>
   );
 }

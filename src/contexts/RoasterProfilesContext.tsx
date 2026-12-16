@@ -3,33 +3,51 @@ import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
 import ikawaUrlToDeviceProfile from '../utils/ikawaUrl';
 import { getProfile } from '../utils/cache';
 
-// TODO: color code these by group
 // https://www.ikawacoffee.com/pro-sample-roaster-profiles/
 
-export type ProcessType = 'natural' | 'washed';
+// bean temp is ~40C lower than the setpoint
+// 30+ seconds minimum between setpoints, 2 minutes for the beans to fully 'soak'
 
-const REFERENCE_PROFILES: Record<ProcessType, string[]> = {
-  washed: ['washed/a', 'washed/b', 'washed/c'],
+export type ProcessType = 'natural' | 'washed' | 'espresso' | 'sample';
+
+export const REFERENCE_PROFILES: Record<ProcessType, string[]> = {
+  // TODO: washed/e ended up with medium, which is what I wanted, but no development because of warmup
+  // TODO: washed/e should spend the first 60 seconds warming up from ambient to 100 + 40, i.e. beans at water boiling point
+  // TODO: do not chop off the warmup section, just accept that ET will lag SET at first
+  // TODO: washed/e is my best one so far, I just need a dedicated warmup and development section
+  // TODO: the first two temp points and their RoR is what distinguishes natural vs washed, e.g., [100C @ 0, 150C @ 60] is 50C/m too fast
+  // TODO: what happens if the first timePoint does not have a time of 0, will it preheat differently?
+  // TODO: what happens if the first timePoint at time of 0 is temp 0, will it preheat differently?
+
+  // TODO: first 90 sec is warmup, ignore RoR at this section
+  // TODO: the very first overved temp is going to be the ambient temp
+
+  // IKAWA Home can do 50C in 10 seconds (5C/sec or 300C/min), but that's way too fast (0-150 in 30 sec at max speed).
+  // Preheat to the first setpoint is automatic and it is timed, (room temp to 135-165C in under 60 sec).
+  // Keep Rate of Rise (RoR) below 120C/m (2C/sec), gradually taper down after the drying phase
+
+  // NOTE: all washed profiles have the same fan speeds, 10 min total
+  washed: ['washed/e'],
   natural: ['natural/a', 'natural/b', 'natural/c'],
 
-  // espresso: [
-  //   'espresso/IKAWA SCA Ben Put',
-  //   'espresso/IKAWA SCA Geoff Woodley',
-  //   'espresso/WBC 2017 Eiermann El Puente',
-  //   'espresso/WBC 2017 Ben Put',
-  // ],
+  espresso: [
+    'espresso/IKAWA SCA Ben Put',
+    'espresso/IKAWA SCA Geoff Woodley',
+    'espresso/WBC 2017 Eiermann El Puente',
+    'espresso/WBC 2017 Ben Put',
+  ],
 
-  // sample: [
-  //   'sample/Alexandru Niculae-Eval',
-  //   'sample/Anthony 19 grams',
-  //   'sample/Atlas Universal Sample Roast',
-  //   'sample/Caravela for IKAWA',
-  //   'sample/CoffeeMind REF',
-  //   'sample/HighAlt1800m Christopher Feran',
-  //   'sample/Patrik Rolf WBrC 2019',
-  //   'sample/Square Mile',
-  //   'sample/Sustainable Harvest Standard',
-  // ]
+  sample: [
+    'sample/Alexandru Niculae-Eval',
+    'sample/Anthony 19 grams',
+    'sample/Atlas Universal Sample Roast',
+    'sample/Caravela for IKAWA',
+    'sample/CoffeeMind REF',
+    'sample/HighAlt1800m Christopher Feran',
+    'sample/Patrik Rolf WBrC 2019',
+    'sample/Square Mile',
+    'sample/Sustainable Harvest Standard',
+  ],
 
   // africa: ['africa/Raw Materials Rwandan Tasting Set V2'],
   // // indonesia
@@ -48,31 +66,11 @@ interface RoasterProfilesContextType {
   setProfiles: React.Dispatch<React.SetStateAction<DeviceRoastProfileHome[]>>;
   chosenProfileId: string | null;
   setChosenProfileId: React.Dispatch<React.SetStateAction<string | null>>;
+  folder: string;
+  setFolder: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const RoasterProfilesContext = createContext<RoasterProfilesContextType | null>(null);
-
-function FolderPicker({
-  folder,
-  setFolder,
-}: {
-  folder: string;
-  setFolder: (f: ProcessType) => void;
-}) {
-  return (
-    <div className="flex justify-center flex-wrap gap-3">
-      {Object.keys(REFERENCE_PROFILES).map((f) => (
-        <button
-          key={f}
-          onClick={() => setFolder(f)}
-          className={`px-2 rounded-lg border font-medium ${f === folder ? 'border-gray-400' : 'border-gray-200'}`}
-        >
-          {f}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 export function RoasterProfilesProvider({
   children,
@@ -103,6 +101,8 @@ export function RoasterProfilesProvider({
     setProfiles,
     chosenProfileId,
     setChosenProfileId,
+    folder,
+    setFolder,
   };
 
   if (!profiles.length) {
@@ -111,7 +111,6 @@ export function RoasterProfilesProvider({
 
   return (
     <div onDragOver={(event) => event.preventDefault()} onDrop={handleDrop}>
-      {/* <FolderPicker folder={folder} setFolder={setFolder} /> */}
       <RoasterProfilesContext.Provider value={value}>{children}</RoasterProfilesContext.Provider>
     </div>
   );

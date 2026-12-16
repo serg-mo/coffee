@@ -23,9 +23,11 @@ export function normalizeProfile(profile: DeviceRoastProfileHome): DeviceRoastPr
       time: fromTenth(point.time), // 1/10th of a second
       power: point.power, // TODO: not sure what the units are
     })),
-    cooldownFan: {
-      time: fromTenth(profile.cooldownFan.time), // 1/10th of a second
-      power: profile.cooldownFan.power, // TODO: not sure what the units are
-    },
+    cooldownFan: profile.cooldownFan
+      ? {
+          time: fromTenth(profile.cooldownFan.time), // 1/10th of a second
+          power: profile.cooldownFan.power, // TODO: not sure what the units are
+        }
+      : undefined,
   };
 }

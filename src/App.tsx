@@ -2,7 +2,6 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Home from './components/Home';
 import Roaster from './components/Roaster';
-import Roast from './components/Roast';
 
 export default function App() {
   return (
@@ -10,7 +9,6 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/roaster/:sku" element={<Roaster />} />
-        <Route path="/roast" element={<Roast />} />
       </Routes>
     </div>
   );
