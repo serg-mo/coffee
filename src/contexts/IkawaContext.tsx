@@ -9,7 +9,7 @@ type IkawaContextType = {
   profile: DeviceRoastProfileHome | null;
   connect: () => Promise<void>;
   disconnect: () => Promise<void>;
-  setDeviceProfile: (profile: DeviceRoastProfile) => Promise<void>;
+  setDeviceProfile: (profile: DeviceRoastProfile) => Promise<any>;
 };
 
 const IkawaContext = createContext<IkawaContextType | null>(null);
@@ -46,7 +46,7 @@ export function IkawaProvider({ children }: { children: React.ReactNode }) {
       const result = await client.current.connect(device);
       const response = await client.current.getProfile();
 
-      const deviceProfile = response?.respProfileGet?.profile;
+      const deviceProfile = (response as any)?.respProfileGet?.profile;
 
       if (!deviceProfile) throw new Error('Roaster returned no profile');
 
@@ -60,6 +60,8 @@ export function IkawaProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const disconnect = useCallback(async () => {
+    if (!client.current) return;
+
     try {
       await client.current?.disconnect();
     } finally {
@@ -68,13 +70,10 @@ export function IkawaProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const setDeviceProfile = useCallback(async (deviceProfile: DeviceRoastProfile) => {
+  const setDeviceProfile = async (deviceProfile: DeviceRoastProfile) => {
     if (!client.current) return;
-    await client.current
-      .setProfile(deviceProfile)
-      .then(() => alert('success'))
-      .catch(console.error);
-  }, []);
+    return client.current.setProfile(deviceProfile);
+  };
 
   return (
     <IkawaContext.Provider

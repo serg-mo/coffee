@@ -7,4 +7,5 @@ export default interface BeanShape {
   flavors: Record<string, number>;
   specifications: Record<string, string>;
   description: string;
+  notes?: string;
 }

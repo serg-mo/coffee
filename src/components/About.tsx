@@ -4,8 +4,8 @@ import React from 'react';
 
 export default function About() {
   return (
-    <div className="flex flex-col gap-2 p-3 rounded-2xl border border-amber-200 bg-amber-50/80 text-amber-900 leading-relaxed">
-      <h2 className="text-center text-lg font-semibold tracking-tight">
+    <div className="flex flex-col gap-2 p-3 rounded-2xl border border-amber-200 bg-amber-50/80 text-amber-900 leading-relaxed print:hidden">
+      <h2 className="text-center text-[1.5em] font-semibold tracking-tight">
         Single Origin Coffee Rankings
       </h2>
 

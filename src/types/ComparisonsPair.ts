@@ -1,3 +1,5 @@
+export type ComparisonsKey = 'a' | 'b' | 'c' | 'd' | 'e';
+
 export default interface ComparisonsPair {
   a: {
     b: "a" | "b";

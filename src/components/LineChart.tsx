@@ -13,15 +13,15 @@ export default function LineChart({ data }: { data: any }) {
   const options = {
     responsive: true,
     maintainAspectRatio: true,
-    animation: false,
+    animation: false as const,
     plugins: {
       legend: {
         display: false,
       },
       tooltip: {
         callbacks: {
-          title: (items) => (items.length ? (items[0].dataset.label ?? '') : ''),
-          label: (context) => `${context.parsed.y} at ${formatSeconds(context.parsed.x)}`,
+          title: (items: any[]) => (items.length ? (items[0].dataset.label ?? '') : ''),
+          label: (context: any) => `${context.parsed.y} at ${formatSeconds(context.parsed.x)}`,
         },
       },
       annotation: {
@@ -31,7 +31,7 @@ export default function LineChart({ data }: { data: any }) {
     scales: {
       // NOTE: fixed scales for easy comparison, match stepSize to square the grid
       x: {
-        type: 'linear',
+        type: 'linear' as const,
         // min: 0,
         ticks: {
           callback: (value: number) => formatSeconds(value),
@@ -48,10 +48,6 @@ export default function LineChart({ data }: { data: any }) {
         position: 'left' as const,
         // min: 100, // NOTE: Maillard starts at 140-150C BT
         max: 270, // NOTE: medium roast is around 215C BT
-        title: {
-          display: true,
-          text: `Temp (C)`,
-        },
         ticks: {
           callback: (value: number) => `${value}C`,
           stepSize: 10, // aim for square grid
@@ -62,16 +58,13 @@ export default function LineChart({ data }: { data: any }) {
         },
       },
       ror: {
-        display: data.datasets.some((dataset) => dataset.yAxisID === 'ror'),
+        display: data.datasets.some((d: any) => d.yAxisID === 'ror'),
         type: 'linear' as const,
         position: 'right' as const,
         min: 0, // ignore negatives
         max: 20, // most aggressive RoR that we care about
-        title: {
-          display: true,
-          text: `RoR (C/m)`,
-        },
         ticks: {
+          callback: (value: number) => `${value}C/m`,
           stepSize: 1,
           font: {
             size: 10,

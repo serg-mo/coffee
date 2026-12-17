@@ -1,14 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useRoasterProfiles } from '../contexts/RoasterProfilesContext';
 import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
 import { formatSeconds, normalizeProfile } from '../utils/roaster';
 import useIkawa from '../contexts/IkawaContext';
-import { FaFileUpload } from 'react-icons/fa';
+import { FaCheck, FaFileUpload } from 'react-icons/fa';
 
 export default function RoasterProfileCard({ profile }: { profile: DeviceRoastProfileHome }) {
-  const { id, name, tempPoints, fanPoints, cooldownFan } = normalizeProfile(profile);
+  const { id, name, tempPoints = [], fanPoints = [], cooldownFan } = normalizeProfile(profile);
   const { chosenProfileId, setChosenProfileId } = useRoasterProfiles();
   const { isConnected, profile: deviceProfile, setDeviceProfile } = useIkawa();
+  const [isUploadSuccess, setIsUploadSuccess] = useState(false);
 
   const className = `w-40 mb-2 break-inside-avoid cursor-pointer border rounded ${id === chosenProfileId ? 'border-gray-500' : 'border-gray-200'} ${deviceProfile?.id === id ? 'bg-gray-100' : ''}`;
 
@@ -19,19 +20,11 @@ export default function RoasterProfileCard({ profile }: { profile: DeviceRoastPr
           {name}
         </div>
 
-        {isConnected && (
-          <button
-            onClick={() => setDeviceProfile(profile)}
-            disabled={deviceProfile?.id === profile?.id}
-            className="shrink-0 p-1.5 rounded-md text-gray-600 disabled:text-gray-300 disabled:cursor-not-allowed"
-            title="Upload to roaster"
-          >
-            <FaFileUpload size={18} />
-          </button>
-        )}
+        {/* TODO: on success, re-fetch device profile  */}
+        {isConnected && <RoasterProfileButton profile={profile} />}
       </header>
 
-      <div className="flex items-start justify-between gap-2 text-[8px] p-2">
+      <div className="flex items-start justify-between gap-2 text-[0.8em] p-2">
         <table className="border-collapse font-mono tabular-nums">
           <thead>
             <tr className="font-medium uppercase">

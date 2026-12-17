@@ -1,12 +1,14 @@
 import React from 'react';
 import { FiCheckCircle, FiXCircle } from 'react-icons/fi';
 import ComparisonsPair from '../types/ComparisonsPair';
+import type { ComparisonsKey } from '../types/ComparisonsPair';
 import DataShapePair from '../types/DataShapePair';
 import DataShapeQuad from '../types/DataShapeQuad';
+import ComparisonsQuad from '../types/ComparisonsQuad';
 import { convertQuadToPair, isQuad } from '../utils/comparisons';
 
-function getTransitiveErrors(keys: string[], comparisons: ComparisonsPair) {
-  const errors = [];
+function getTransitiveErrors(keys: ComparisonsKey[], comparisons: ComparisonsPair) {
+  const errors: string[] = [];
 
   for (let a of keys) {
     for (let b of keys) {
@@ -31,13 +33,12 @@ function getTransitiveErrors(keys: string[], comparisons: ComparisonsPair) {
   return errors;
 }
 
-export default function DatasetCheck({ dataset }: DataShapePair | DataShapeQuad) {
-  const keys = Object.keys(dataset.names); // a, b, c, d, e
+export default function DatasetCheck({ dataset }: { dataset: DataShapePair | DataShapeQuad }) {
+  const keys = Object.keys(dataset.names) as ComparisonsKey[]; // a, b, c, d, e
 
   const comparisons = isQuad(dataset)
-    ? convertQuadToPair(dataset.comparisons)
-    : dataset.comparisons;
-
+    ? convertQuadToPair(dataset.comparisons as ComparisonsQuad)
+    : (dataset.comparisons as ComparisonsPair);
   const errors = getTransitiveErrors(keys, comparisons);
 
   return (

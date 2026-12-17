@@ -13,32 +13,34 @@ export default function Datasets() {
 
   // TODO: rankings and comparions have 5 and 6 rows respectively, so 1px difference in total height
   return (
-    <div className={`${beanNames.length > 0 ? 'print:hidden' : ''}`}>
-      <header className="flex flex-row items-center justify-center text-xl font-bold text-center cursor-pointer select-none">
-        {YEARS.includes(year - 1) ? (
-          <a onClick={() => setYear(year - 1)}>
-            <FaChevronLeft className="size-4" />
-          </a>
-        ) : (
-          <span className="size-4"></span>
-        )}
+    <div className={beanNames.length > 0 ? 'print:hidden' : ''}>
+      <header className="flex flex-row items-center justify-center text-[1.5em] font-bold text-center cursor-pointer select-none">
+        <span className="size-4 print:hidden">
+          {YEARS.includes(year - 1) && (
+            <a onClick={() => setYear(year - 1)}>
+              <FaChevronLeft className="size-4" />
+            </a>
+          )}
+        </span>
+
         <a onClick={() => setBeanNames([])}>{year}</a>
-        {YEARS.includes(year + 1) ? (
-          <a onClick={() => setYear(year + 1)}>
-            <FaChevronRight className="size-4" />
-          </a>
-        ) : (
-          <span className="size-4"></span>
-        )}
+
+        <span className="size-4 print:hidden">
+          {YEARS.includes(year + 1) && (
+            <a onClick={() => setYear(year + 1)}>
+              <FaChevronRight className="size-4" />
+            </a>
+          )}
+        </span>
       </header>
 
-      <div className="flex flex-wrap items-start justify-between gap-1 text-l">
+      <div className="flex flex-wrap items-center justify-between print:justify-center gap-1 text-[1.2em]">
         {REGIONS.map((region) => (
           <Dataset key={`${year} ${region}`} year={year} region={region} tab={tab} />
         ))}
       </div>
 
-      <nav className="flex flex-row justify-center gap-1 m-2">
+      <nav className="flex flex-row justify-center gap-1 m-2 print:hidden">
         {TABS.map((name, index) => (
           <button
             key={name}

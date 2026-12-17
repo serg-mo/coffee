@@ -10,7 +10,7 @@ import { getProfile } from '../utils/cache';
 
 export type ProcessType = 'natural' | 'washed' | 'espresso' | 'sample';
 
-export const REFERENCE_PROFILES: Record<ProcessType, string[]> = {
+export const REFERENCE_PROFILES: Partial<Record<ProcessType, string[]>> = {
   // TODO: washed/e ended up with medium, which is what I wanted, but no development because of warmup
   // TODO: washed/e should spend the first 60 seconds warming up from ambient to 100 + 40, i.e. beans at water boiling point
   // TODO: do not chop off the warmup section, just accept that ET will lag SET at first
@@ -80,11 +80,13 @@ export function RoasterProfilesProvider({
   initFolder?: ProcessType;
 }) {
   const [profiles, setProfiles] = useState<DeviceRoastProfileHome[]>([]);
-  const [folder, setFolder] = useState(initFolder);
+  const [folder, setFolder] = useState(initFolder ?? '');
   const [chosenProfileId, setChosenProfileId] = useState<string | null>(null);
 
   useEffect(() => {
-    const names = folder ? REFERENCE_PROFILES[folder] : Object.values(REFERENCE_PROFILES).flat();
+    const names = folder
+      ? (REFERENCE_PROFILES[folder] ?? [])
+      : Object.values(REFERENCE_PROFILES).flat();
     Promise.all(names.map(getProfile)).then(setProfiles);
   }, [folder]);
 

@@ -14,7 +14,7 @@ export default function DatasetRankings({
   const { beanNames, toggleBean } = useBeans();
   if (!dataset) {
     return (
-      <div className="size-48 flex items-center justify-center border border-dashed border-gray-300">
+      <div className="size-32 sm:size-48 flex items-center justify-center border border-dashed border-gray-300">
         rankings
       </div>
     );
@@ -23,7 +23,7 @@ export default function DatasetRankings({
   const totals = getTotals(dataset);
 
   return (
-    <table className="size-48 m-auto border-collapse select-none">
+    <table className="size-32 sm:size-48 border-collapse select-none">
       <tbody>
         {totals.map(([name, wins]) => (
           <tr

@@ -4,7 +4,7 @@
   "name": "Natural A",
   "tempPoints": [
     {
-      "time": 900,
+      "time": 0,
       "temp": 1400
     },
     {
@@ -27,8 +27,5 @@
     }
   ],
   "tempSensor": 1,
-  "cooldownFan": {
-    "time": 6000,
-    "power": 210
-  }
+  "cooldownFan": 0
 }

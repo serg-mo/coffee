@@ -23,7 +23,7 @@ export default function RoasterLink() {
   return (
     <button
       onClick={isConnected ? disconnect : connect}
-      className="rounded-lg border border-gray-300 bg-gray-50 p-2 flex justify-center text-gray-500 text-xl cursor-pointer"
+      className="rounded-lg border border-gray-300 bg-gray-50 p-2 cursor-pointer"
     >
       {isConnected ? <FaUnlink /> : <FaPlug />}
     </button>

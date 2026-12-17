@@ -4,8 +4,12 @@
   "name": "ETHORGLIMU",
   "tempPoints": [
     {
-      "time": 900,
-      "temp": 1500
+      "time": 0,
+      "temp": 1400
+    },
+    {
+      "time": 600,
+      "temp": 1400
     },
     {
       "time": 2400,
@@ -13,10 +17,10 @@
     },
     {
       "time": 3600,
-      "temp": 2450
+      "temp": 2500
     },
     {
-      "time": 5700,
+      "time": 4500,
       "temp": 2600
     }
   ],
@@ -26,13 +30,10 @@
       "power": 210
     },
     {
-      "time": 5400,
-      "power": 170
+      "time": 4500,
+      "power": 210
     }
   ],
   "tempSensor": 1,
-  "cooldownFan": {
-    "time": 6000,
-    "power": 210
-  }
+  "cooldownFan": 0
 }

@@ -15,11 +15,11 @@ export function normalizeProfile(profile: DeviceRoastProfileHome): DeviceRoastPr
   return {
     ...profile,
     id: profile?.id?.toString(),
-    tempPoints: profile.tempPoints.map((point) => ({
+    tempPoints: profile.tempPoints!.map((point) => ({
       time: fromTenth(point.time), // 1/10th of a second
       temp: fromTenth(point.temp), // 1/10th of C
     })),
-    fanPoints: profile.fanPoints.map((point) => ({
+    fanPoints: profile.fanPoints!.map((point) => ({
       time: fromTenth(point.time), // 1/10th of a second
       power: point.power, // TODO: not sure what the units are
     })),

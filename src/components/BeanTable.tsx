@@ -52,7 +52,7 @@ function formatHarvest(value: string) {
 
   // NOTE: peak freshness at 3-6 months after harvest
   return (
-    <div className="text-xs flex tracking-wider font-bold flex items-center justify-center w-fit max-w-content">
+    <div className="flex tracking-wider font-bold flex items-center justify-center w-fit max-w-content">
       {months.map((month, index) => {
         const isCurrent = index === current;
         const isHighlighted =
@@ -60,6 +60,7 @@ function formatHarvest(value: string) {
             ? index >= from && index <= to // regular, 3-7
             : index >= from || index <= to; // wrap around, 7-3
 
+        // TODO: this gray does not show up on the labels
         return (
           <span
             key={month}
@@ -82,7 +83,10 @@ export default function BeanTable() {
 
   // redraw every time the beans change, hence the key
   return (
-    <table className="w-full table-fixed" key={`bean-table-${beanNames.join('-')}`}>
+    <table
+      className={`w-full ${beans.length > 1 ? 'table-fixed print:hidden' : ''}`}
+      key={`bean-table-${beanNames.join('-')}`}
+    >
       <thead>
         <tr className="bg-gray-200">
           <th className={`${colStyle} max-w-min p-2 text-left font-bold`}>SKU</th>
@@ -132,7 +136,7 @@ export default function BeanTable() {
               <td
                 key={bean.sku}
                 title={bean.specifications?.[spec] || '-'}
-                className="truncate p-2"
+                className={`${beans.length == 1 ? 'max-w-24' : ''} truncate p-2`}
               >
                 {formatBeanSpec(bean, spec)}
               </td>

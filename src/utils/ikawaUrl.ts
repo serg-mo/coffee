@@ -1,4 +1,5 @@
 import protobuf from 'protobufjs';
+// @ts-expect-error The bundler loads this .proto file as a module.
 import schema from './ikawaProfile.proto';
 import DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
 
@@ -16,9 +17,7 @@ const messageType = protobuf.parse(schema).root.lookupType('ikawa.IkawaProfile')
 
 function decodeBase64(value: string): Uint8Array {
   const normalized = value.replace(/-/g, '+').replace(/_/g, '/').replace(/\s/g, '');
-
   const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=');
-
   return Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
 }
 
@@ -40,7 +39,7 @@ export default function ikawaUrlToDeviceProfile(url: string): DeviceRoastProfile
     tempPoints: profile.curvePoints.map(({ x, y }) => ({ time: x ?? 0, temp: y })), // primary
     fanPoints: profile.annotations.map(({ x, y }) => ({ time: x ?? 0, power: y })), // secondary
     tempSensor: 0,
-    cooldownFan: 0,
+    cooldownFan: undefined,
   };
   // console.log(converted);
 

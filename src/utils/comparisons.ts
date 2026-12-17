@@ -1,7 +1,10 @@
-import DataShapePair from 'types/DataShapePair';
-import DataShapeQuad from 'types/DataShapeQuad';
+import ComparisonsPair from '../types/ComparisonsPair';
+import type { ComparisonsKey } from '../types/ComparisonsPair';
+import ComparisonsQuad from '../types/ComparisonsQuad';
+import DataShapePair from '../types/DataShapePair';
+import DataShapeQuad from '../types/DataShapeQuad';
 
-function mostCommonValue(array: string[]) {
+function mostCommonValue(array: string[]): string {
   const counts: Record<string, number> = {};
   for (const value of array) {
     counts[value] = (counts[value] || 0) + 1;
@@ -67,7 +70,7 @@ console.assert(
     }),
 );
 
-export function convertQuadToPair(comparisons: Record<string, string>) {
+export function convertQuadToPair(comparisons: ComparisonsQuad): ComparisonsPair {
   const names = ['a', 'b', 'c', 'd', 'e'];
   const wins = getWins(Object.values(comparisons));
   // console.log({ comparisons , wins});
@@ -75,11 +78,9 @@ export function convertQuadToPair(comparisons: Record<string, string>) {
   return Object.fromEntries(
     names.map((a) => [
       a,
-      Object.fromEntries(
-        names.filter((b) => a !== b).map((b) => [b, mostCommonValue(wins[a][b]) as string]),
-      ),
+      Object.fromEntries(names.filter((b) => a !== b).map((b) => [b, mostCommonValue(wins[a][b])])),
     ]),
-  );
+  ) as unknown as ComparisonsPair;
 }
 
 export function isQuad(dataset: DataShapeQuad | DataShapePair) {
@@ -88,14 +89,14 @@ export function isQuad(dataset: DataShapeQuad | DataShapePair) {
 }
 
 export function getTotals(dataset: DataShapeQuad | DataShapePair): [string, number | null][] {
-  const names = Object.keys(dataset.names);
+  const names = Object.keys(dataset.names) as ComparisonsKey[];
 
   if (!dataset.comparisons) {
     return names.map((name): [string, null] => [dataset.names[name], null]);
   }
 
   const comparisons = isQuad(dataset)
-    ? convertQuadToPair(dataset.comparisons)
+    ? convertQuadToPair(dataset.comparisons as ComparisonsQuad)
     : dataset.comparisons;
 
   const comparisonsFlat = Object.values(comparisons).flatMap(Object.values);

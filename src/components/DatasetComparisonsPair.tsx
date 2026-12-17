@@ -28,14 +28,14 @@ export default function DatasetComparisonsPair({
   const getTotalWins = (name: string) =>
     comparisonsFlat.filter((winner: string) => winner === name).length;
 
-  const getBg = (row, col) => {
+  const getBg = (row: string, col: string) => {
     if (comparisons[row][col] != comparisons[col][row]) {
       return 'text-red-600 bg-white';
     }
     return `${row === col ? 'bg-gray-200' : 'bg-white'}`;
   };
 
-  const getTitle = (row, col) => {
+  const getTitle = (row: string, col: string) => {
     return row === col
       ? [row.toUpperCase(), 'won', getTotalWins(row)].join(' ')
       : [row.toUpperCase(), row == comparisons[row][col] ? '>' : '<', col.toUpperCase()].join(' ');

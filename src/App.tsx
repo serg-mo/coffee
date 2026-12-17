@@ -1,13 +1,21 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import Home from './components/Home';
+import Beans from './components/Beans';
 import Roaster from './components/Roaster';
+import { BeanProvider } from './contexts/BeanContext';
 
 export default function App() {
   return (
-    <div className="flex flex-col p-2 gap-2 mx-auto w-full lg:w-4xl max-w-4xl text-gray-600">
+    <div className="mx-auto p-2 print:h-[6in] print:w-[4in] print:overflow-hidden lg:w-4xl max-w-4xl text-gray-600 [font-size:clamp(9px,2vw,14px)]">
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route
+          path="/"
+          element={
+            <BeanProvider>
+              <Beans />
+            </BeanProvider>
+          }
+        />
         <Route path="/roaster/:sku" element={<Roaster />} />
       </Routes>
     </div>

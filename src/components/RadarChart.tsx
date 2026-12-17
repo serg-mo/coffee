@@ -42,7 +42,7 @@ export default function RadarChart({
         },
       },
     },
-    animation: false,
+    animation: false as const,
     elements: {
       line: {
         tension: 0.2,

@@ -4,13 +4,13 @@ import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const PROD_URL = "https://serg-mo.github.io/coffee/"
 
 export default (env, argv) => ({
   entry: "./src/index.tsx",
   output: {
     path: path.resolve(__dirname, "docs"),
-    publicPath:
-      argv.mode === "production" ? "https://serg-mo.github.io/coffee/" : "/",
+    publicPath: argv.mode === "production" ? PROD_URL : "/",
     filename: "bundle.js",
     clean: true,
   },

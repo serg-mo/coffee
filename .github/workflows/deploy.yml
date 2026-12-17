@@ -29,9 +29,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22" # must match package.json
+          cache: "npm"
+
+      - name: Check
+        run: npm run check
 
       - name: Build
-        run: npm install && npm run build
+        run: npm ci && npm run build
 
       - run: echo "$(git rev-parse --short=5 HEAD)" > ./docs/version.txt
       - run: cp -r ./public/data ./docs/
@@ -41,5 +45,6 @@ jobs:
         with:
           path: "./docs"
 
-      - id: deployment
+      - name: Deploy
+        id: deployment
         uses: actions/deploy-pages@v5

@@ -6,7 +6,6 @@ import { IkawaProvider } from '../contexts/IkawaContext';
 import RoasterHeader from './RoasterHeader';
 import RoasterProfilesTable from './RoasterProfilesTable';
 import RoasterProfilesChart from './RoasterProfilesChart';
-import RoasterLog from './RoasterLog';
 import BeanShape from '../types/BeanShape';
 import { getBeanData } from '../utils/cache';
 import AlogShape from '../types/AlogShape';
@@ -31,7 +30,7 @@ import AlogShape from '../types/AlogShape';
 //   };
 // }
 
-function getRor(temps, timeDelta = 60, rawDelta = 30) {
+function getRor(temps: number[], timeDelta = 60, rawDelta = 30) {
   const rawRor = temps.map((temp, i) => {
     const prev = i - timeDelta;
     if (prev < 0) return null; // TODO: i < warmupOffset + timeDelta
@@ -53,14 +52,15 @@ function getRoastDatasets(roast: AlogShape, isCropped = false, borderColor = '#3
   // TODO: it takes ~60sec for the roaster to warmup to the initial 150C, so profiles should start with that, because it gets chopped at the end
   // TODO: do my own discretization and rounding
   const { mode, temp1, extratemp1, extratemp2 } = roast;
+  // console.log(roast)
 
   // NOTE: convert temps that were captured in the wrong (F) degrees, C always
   const normalizeTemp = (t: number) => Math.round(mode === 'F' ? ((t - 32) * 5) / 9 : t);
   // NOTE: required shape for line charts
   const points = (values: (number | null)[]) => values.map((y, x) => ({ x, y }));
 
-  const firstIncrease = (t, i, arr) => i > 10 && t > arr[i - 1];
-  const firstSame = (t, i, arr) => i > 3 * 60 && t == arr[i - 1];
+  const firstIncrease = (t: number, i: number, arr: number[]) => i > 10 && t > arr[i - 1];
+  const firstSame = (t: number, i: number, arr: number[]) => i > 3 * 60 && t == arr[i - 1];
   const warmupOffset = !isCropped ? 0 : extratemp1[0].findIndex(firstIncrease);
   const cooldownOffset = !isCropped ? extratemp1[0].length : extratemp1[0].findIndex(firstSame);
   // console.log({ SET: extratemp1[0], warmupOffset, cooldownOffset });
@@ -129,13 +129,11 @@ export default function Roaster() {
   return (
     <RoasterProfilesProvider initFolder={initFolder}>
       <IkawaProvider>
-        <div className="flex flex-col gap-2" onClick={() => setIsCropped(!isCropped)}>
-          {beanData && <RoasterHeader beanData={beanData} />}
-          <div className="m-auto flex justify-center items-center gap-2 print:hidden">
-            <RoasterLink />
-            <RoasterLog roast={roast} setRoast={setRoast} />
-          </div>
-
+        <div
+          className="flex flex-col gap-2 print:gap-0 mx-auto"
+          onClick={() => setIsCropped(!isCropped)}
+        >
+          {beanData && <RoasterHeader beanData={beanData} roast={roast} setRoast={setRoast} />}
           <RoasterProfilesChart extraDatasets={datasets} />
           <RoasterProfilesTable />
         </div>

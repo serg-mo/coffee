@@ -7,7 +7,7 @@ export default function RoasterProfilesTable() {
   const folders = ['all', ...Object.keys(REFERENCE_PROFILES)];
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 print:hidden">
       <div className="flex items-center justify-center divide-x divide-gray-300 text-sm">
         {folders.map((f) => (
           <button
@@ -21,7 +21,7 @@ export default function RoasterProfilesTable() {
       </div>
       <div className="flex flex-wrap justify-center items-start gap-2">
         {profiles.map((profile) => (
-          <RoasterProfileCard key={profile.id.toString()} profile={profile} />
+          <RoasterProfileCard key={profile.id?.toString() ?? 'unknown'} profile={profile} />
         ))}
       </div>
     </div>

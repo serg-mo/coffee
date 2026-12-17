@@ -1,6 +1,6 @@
 import fs from 'fs';
 import { globSync } from 'glob';
-import { fetchSkuUrls, BEANS_PATH } from './include.ts';
+import { fetchSkuUrls, BEANS_PATH } from './include';
 
 // only datasets have a json with a names prop
 const files = globSync('./public/data/*/*.json');
