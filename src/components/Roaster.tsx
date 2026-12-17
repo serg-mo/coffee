@@ -31,6 +31,24 @@ import AlogShape from '../types/AlogShape';
 //   };
 // }
 
+function getRor(temps, timeDelta = 60, rawDelta = 30) {
+  const rawRor = temps.map((temp, i) => {
+    const prev = i - timeDelta;
+    if (prev < 0) return null; // TODO: i < warmupOffset + timeDelta
+    return ((temp - temps[prev]) / timeDelta) * 60; // delta temp over delta time, in C/m
+  });
+
+  const ror = rawRor.map((value, i) => {
+    if (value === null) return null;
+    const startIndex = Math.max(0, i - rawDelta);
+    const window = rawRor.slice(startIndex, i + 1).filter((v) => v !== null);
+    return Math.round(window.reduce((sum, v) => sum + v, 0) / window.length);
+  });
+  // console.log({ temps, rawRor, ror });
+
+  return ror;
+}
+
 function getRoastDatasets(roast: AlogShape, isCropped = false, borderColor = '#3B82F6') {
   // TODO: it takes ~60sec for the roaster to warmup to the initial 150C, so profiles should start with that, because it gets chopped at the end
   // TODO: do my own discretization and rounding
@@ -45,18 +63,11 @@ function getRoastDatasets(roast: AlogShape, isCropped = false, borderColor = '#3
   const firstSame = (t, i, arr) => i > 3 * 60 && t == arr[i - 1];
   const warmupOffset = !isCropped ? 0 : extratemp1[0].findIndex(firstIncrease);
   const cooldownOffset = !isCropped ? extratemp1[0].length : extratemp1[0].findIndex(firstSame);
-  console.log({ SET: extratemp1[0], warmupOffset, cooldownOffset });
+  // console.log({ SET: extratemp1[0], warmupOffset, cooldownOffset });
 
   const temps = temp1.map(normalizeTemp).slice(warmupOffset, cooldownOffset);
   const setTemps = extratemp1[0].map(normalizeTemp).slice(warmupOffset, cooldownOffset);
-
-  const ror = temps.map((temp: number, i: number) => {
-    const deltaSpan = 60; // seconds
-    if (i < deltaSpan) return null;
-    const j = i - deltaSpan;
-    return ((temp - temps[j]) / deltaSpan) * 60; // change in temp per minute
-  });
-  // console.log({ temps, ror });
+  const ror = getRor(temps, 60, 25); // double smooth
 
   return [
     {
@@ -74,9 +85,8 @@ function getRoastDatasets(roast: AlogShape, isCropped = false, borderColor = '#3
       borderColor,
       pointRadius: 0,
       borderWidth: 2,
-      borderDash: [2, 10],
-      tension: 0.2,
-      cubicInterpolationMode: 'monotone',
+      borderDash: [2, 8],
+      tension: 0.4, // 0 - straight, 0.5 max
       spanGaps: false,
     },
     {
@@ -111,13 +121,13 @@ export default function Roaster() {
 
   if (sku && !beanData) return;
 
-  // const initFolder = beanData
-  //   ? (beanData.specifications['process'].toLowerCase() as ProcessType)
-  //   : undefined;
+  // TODO: find roast profiles for the same beanData.specifications[sku, density, altitude, country, local region, global region] in that order
+  const initFolder = beanData
+    ? (beanData.specifications['process'].toLowerCase() as ProcessType)
+    : undefined;
 
-  // TODO: find related roasts for the same bean beanData.specifications[sku, density, altitude, country, local region, global region] in that order
   return (
-    <RoasterProfilesProvider initFolder={undefined}>
+    <RoasterProfilesProvider initFolder={initFolder}>
       <IkawaProvider>
         <div className="flex flex-col gap-2" onClick={() => setIsCropped(!isCropped)}>
           {beanData && <RoasterHeader beanData={beanData} />}

@@ -35,7 +35,7 @@ export default function LineChart({ data }: { data: any }) {
         // min: 0,
         ticks: {
           callback: (value: number) => formatSeconds(value),
-          stepSize: 10, // seconds
+          stepSize: 15, // 10-15 seconds, aim for square grid
           autoSkip: false,
           font: {
             size: 10,
@@ -46,7 +46,7 @@ export default function LineChart({ data }: { data: any }) {
       temperature: {
         type: 'linear' as const,
         position: 'left' as const,
-        min: 100, // NOTE: Maillard starts at 140-150C BT
+        // min: 100, // NOTE: Maillard starts at 140-150C BT
         max: 270, // NOTE: medium roast is around 215C BT
         title: {
           display: true,

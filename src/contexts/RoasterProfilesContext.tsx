@@ -27,27 +27,27 @@ export const REFERENCE_PROFILES: Record<ProcessType, string[]> = {
   // Keep Rate of Rise (RoR) below 120C/m (2C/sec), gradually taper down after the drying phase
 
   // NOTE: all washed profiles have the same fan speeds, 10 min total
-  washed: ['washed/e'],
+  washed: ['washed/ethorglimu'],
   natural: ['natural/a', 'natural/b', 'natural/c'],
 
-  espresso: [
-    'espresso/IKAWA SCA Ben Put',
-    'espresso/IKAWA SCA Geoff Woodley',
-    'espresso/WBC 2017 Eiermann El Puente',
-    'espresso/WBC 2017 Ben Put',
-  ],
+  // espresso: [
+  //   'espresso/IKAWA SCA Ben Put',
+  //   'espresso/IKAWA SCA Geoff Woodley',
+  //   'espresso/WBC 2017 Eiermann El Puente',
+  //   'espresso/WBC 2017 Ben Put',
+  // ],
 
-  sample: [
-    'sample/Alexandru Niculae-Eval',
-    'sample/Anthony 19 grams',
-    'sample/Atlas Universal Sample Roast',
-    'sample/Caravela for IKAWA',
-    'sample/CoffeeMind REF',
-    'sample/HighAlt1800m Christopher Feran',
-    'sample/Patrik Rolf WBrC 2019',
-    'sample/Square Mile',
-    'sample/Sustainable Harvest Standard',
-  ],
+  // sample: [
+  //   'sample/Alexandru Niculae-Eval',
+  //   'sample/Anthony 19 grams',
+  //   'sample/Atlas Universal Sample Roast',
+  //   'sample/Caravela for IKAWA',
+  //   'sample/CoffeeMind REF',
+  //   'sample/HighAlt1800m Christopher Feran',
+  //   'sample/Patrik Rolf WBrC 2019',
+  //   'sample/Square Mile',
+  //   'sample/Sustainable Harvest Standard',
+  // ],
 
   // africa: ['africa/Raw Materials Rwandan Tasting Set V2'],
   // // indonesia
