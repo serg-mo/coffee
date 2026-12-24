@@ -5,7 +5,8 @@
 
 export default interface AlogShape {
     mode: "C" | "F";
-    beans: any;
+    title: string; // NOTE: "beans" prop requires an account
+
     density: any;
     computed: any;
     devices: any;

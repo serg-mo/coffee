@@ -5,35 +5,34 @@
   "tempPoints": [
     {
       "time": 0,
-      "temp": 1400
+      "temp": 1500
     },
     {
-      "time": 600,
-      "temp": 1400
-    },
-    {
-      "time": 2400,
-      "temp": 2200
-    },
-    {
-      "time": 3600,
-      "temp": 2500
+      "time": 3000,
+      "temp": 2300
     },
     {
       "time": 4500,
-      "temp": 2600
+      "temp": 2350
+    },
+    {
+      "time": 5100,
+      "temp": 2300
     }
   ],
   "fanPoints": [
     {
       "time": 0,
-      "power": 210
+      "power": 200
     },
     {
-      "time": 4500,
-      "power": 210
+      "time": 5100,
+      "power": 200
     }
   ],
   "tempSensor": 1,
-  "cooldownFan": 0
+  "cooldownFan": {
+    "time": 5500,
+    "power": 200
+  }
 }

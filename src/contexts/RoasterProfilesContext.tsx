@@ -7,35 +7,29 @@ import { getProfile } from '../utils/cache';
 
 // bean temp is ~40C lower than the setpoint
 // 30+ seconds minimum between setpoints, 2 minutes for the beans to fully 'soak'
+// NOTE: the very first ET is ambient temp
+// NOTE: cooldownFan is required, tempPoints must start at time=0, fanPoints must have 2 points, both should end at the same time
+// NOTE: ET will lag SET at first, ~1min
+// IKAWA Home can do 50C in 10 seconds (5C/sec or 300C/min), but that's way too fast (0-150 in 30 sec at max speed).
+// Preheat to the first setpoint is automatic and it is timed, (room temp to 135-165C in under 60 sec).
+// Keep Rate of Rise (RoR) below 120C/m (2C/sec), gradually taper down after the drying phase
+
+// NOTE: IKAWA is 1.7kW which is close to 1.8kW max on a standard 15A circuit
+// NOTE: this explains why it can only go up to ~230C, max heater is the same with and without beans
 
 export type ProcessType = 'natural' | 'washed' | 'espresso' | 'sample';
 
 export const REFERENCE_PROFILES: Partial<Record<ProcessType, string[]>> = {
-  // TODO: washed/e ended up with medium, which is what I wanted, but no development because of warmup
-  // TODO: washed/e should spend the first 60 seconds warming up from ambient to 100 + 40, i.e. beans at water boiling point
-  // TODO: do not chop off the warmup section, just accept that ET will lag SET at first
-  // TODO: washed/e is my best one so far, I just need a dedicated warmup and development section
-  // TODO: the first two temp points and their RoR is what distinguishes natural vs washed, e.g., [100C @ 0, 150C @ 60] is 50C/m too fast
-  // TODO: what happens if the first timePoint does not have a time of 0, will it preheat differently?
-  // TODO: what happens if the first timePoint at time of 0 is temp 0, will it preheat differently?
-
-  // TODO: first 90 sec is warmup, ignore RoR at this section
-  // TODO: the very first overved temp is going to be the ambient temp
-
-  // IKAWA Home can do 50C in 10 seconds (5C/sec or 300C/min), but that's way too fast (0-150 in 30 sec at max speed).
-  // Preheat to the first setpoint is automatic and it is timed, (room temp to 135-165C in under 60 sec).
-  // Keep Rate of Rise (RoR) below 120C/m (2C/sec), gradually taper down after the drying phase
-
   // NOTE: all washed profiles have the same fan speeds, 10 min total
   washed: ['washed/ethorglimu'],
   natural: ['natural/a', 'natural/b', 'natural/c'],
 
-  // espresso: [
-  //   'espresso/IKAWA SCA Ben Put',
-  //   'espresso/IKAWA SCA Geoff Woodley',
-  //   'espresso/WBC 2017 Eiermann El Puente',
-  //   'espresso/WBC 2017 Ben Put',
-  // ],
+  espresso: [
+    'espresso/IKAWA SCA Ben Put',
+    'espresso/IKAWA SCA Geoff Woodley',
+    'espresso/WBC 2017 Eiermann El Puente',
+    'espresso/WBC 2017 Ben Put',
+  ],
 
   // sample: [
   //   'sample/Alexandru Niculae-Eval',
@@ -72,22 +66,18 @@ interface RoasterProfilesContextType {
 
 const RoasterProfilesContext = createContext<RoasterProfilesContextType | null>(null);
 
-export function RoasterProfilesProvider({
-  children,
-  initFolder,
-}: {
-  children: React.ReactNode;
-  initFolder?: ProcessType;
-}) {
+export function RoasterProfilesProvider({ children }: { children: React.ReactNode }) {
   const [profiles, setProfiles] = useState<DeviceRoastProfileHome[]>([]);
-  const [folder, setFolder] = useState(initFolder ?? '');
+  const [folder, setFolder] = useState<ProcessType>();
   const [chosenProfileId, setChosenProfileId] = useState<string | null>(null);
 
+  // TODO: fetch them all at the beginning, filter by folder on demand
   useEffect(() => {
     const names = folder
       ? (REFERENCE_PROFILES[folder] ?? [])
       : Object.values(REFERENCE_PROFILES).flat();
     Promise.all(names.map(getProfile)).then(setProfiles);
+    // NOTE: changing the folder must also reset chosenProfileId, because the new profiles may not contain it
   }, [folder]);
 
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
@@ -118,6 +108,7 @@ export function RoasterProfilesProvider({
   );
 }
 
+// NOTE: used in chart and table
 export function useRoasterProfiles() {
   const context = useContext(RoasterProfilesContext);
   if (!context) throw new Error('useRoasterProfiles must be used within RoasterProfilesProvider');

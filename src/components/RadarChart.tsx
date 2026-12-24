@@ -13,7 +13,6 @@ import { Radar } from 'react-chartjs-2';
 ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip, Legend);
 
 ChartJS.defaults.font.family = 'Trebuchet MS';
-// ChartJS.defaults.font.size = 10; // see fontSize
 
 export default function RadarChart({
   data,
@@ -24,6 +23,8 @@ export default function RadarChart({
   max: number;
   fontSize: number;
 }) {
+  ChartJS.defaults.font.size = fontSize; // NOTE: must be set this way
+
   const options = {
     responsive: true,
     maintainAspectRatio: true,

@@ -3,7 +3,7 @@ import { literalEval } from 'py-ast';
 import AlogShape from '../types/AlogShape';
 import { GrDocumentPerformance } from 'react-icons/gr';
 
-export default function RoastButton({ setRoast }: { setRoast: (roast: AlogShape) => void }) {
+export default function RoastLogButton({ setRoast }: { setRoast: (roast: AlogShape) => void }) {
   const handleFile = (file: File) => {
     const reader = new FileReader();
     reader.onload = () => {
