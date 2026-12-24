@@ -23,10 +23,11 @@ function RoasterProfileButton({ profile }: { profile: DeviceRoastProfileHome }) 
 export default function RoasterProfileCard({ profile }: { profile: DeviceRoastProfileHome }) {
   const { id, name, tempPoints = [], fanPoints = [], cooldownFan } = normalizeProfile(profile);
   const { chosenProfileId, setChosenProfileId } = useRoasterProfiles();
-  const { isConnected, profile: deviceProfile, setDeviceProfile } = useIkawa();
+  const { isConnected, profile: deviceProfile } = useIkawa();
 
   const className = `w-40 mb-2 break-inside-avoid cursor-pointer border rounded ${id === chosenProfileId ? 'border-gray-500' : 'border-gray-200'} ${deviceProfile?.id === id ? 'bg-gray-100' : ''}`;
 
+  // TODO: ids matching SHOULD mean temp/fan points are exactly the same
   return (
     <div onMouseOver={() => setChosenProfileId(String(id))} className={className}>
       <header className="flex items-center justify-between gap-3 w-full p-1 bg-gray-200 rounded-t">

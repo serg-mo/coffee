@@ -1,15 +1,31 @@
 import React, { useEffect, useState } from 'react';
-import { Chart as ChartJS, LinearScale, PointElement, LineElement, Tooltip } from 'chart.js';
+import {
+  Chart as ChartJS,
+  Legend,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Tooltip,
+} from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import { formatSeconds } from '../utils/roaster';
 import annotationPlugin from 'chartjs-plugin-annotation';
 
-ChartJS.register(LineElement, PointElement, LinearScale, Tooltip, annotationPlugin);
+ChartJS.register(Legend, LinearScale, LineElement, PointElement, Tooltip, annotationPlugin);
 
 ChartJS.defaults.font.family = 'Trebuchet MS';
-ChartJS.defaults.font.size = 14; // 6 for labels
 
-export default function LineChart({ data }: { data: any }) {
+export default function LineChart({
+  data,
+  annotations,
+  fontSize,
+}: {
+  data: any;
+  annotations: any;
+  fontSize: number;
+}) {
+  ChartJS.defaults.font.size = fontSize; // NOTE: must be set this way
+
   const options = {
     responsive: true,
     maintainAspectRatio: true,
@@ -21,11 +37,11 @@ export default function LineChart({ data }: { data: any }) {
       tooltip: {
         callbacks: {
           title: (items: any[]) => (items.length ? (items[0].dataset.label ?? '') : ''),
-          label: (context: any) => `${context.parsed.y} at ${formatSeconds(context.parsed.x)}`,
+          label: (context: any) => `${context.parsed.y} at ${formatSeconds(context.parsed.x)}`, // sometimes its degrees and sometimes not
         },
       },
       annotation: {
-        // annotations,
+        annotations,
       },
     },
     scales: {
@@ -37,24 +53,17 @@ export default function LineChart({ data }: { data: any }) {
           callback: (value: number) => formatSeconds(value),
           stepSize: 15, // 10-15 seconds, aim for square grid
           autoSkip: false,
-          font: {
-            size: 10,
-          },
         },
       },
       // two y axes
       temperature: {
         type: 'linear' as const,
         position: 'left' as const,
-        // min: 100, // NOTE: Maillard starts at 140-150C BT
-        max: 270, // NOTE: medium roast is around 215C BT
+        // min: 100, // NOTE: Maillard starts at 140-150C BT, ~200C ET
         ticks: {
           callback: (value: number) => `${value}C`,
           stepSize: 10, // aim for square grid
           autoSkip: false,
-          font: {
-            size: 10,
-          },
         },
       },
       ror: {
@@ -66,9 +75,6 @@ export default function LineChart({ data }: { data: any }) {
         ticks: {
           callback: (value: number) => `${value}C/m`,
           stepSize: 1,
-          font: {
-            size: 10,
-          },
         },
         grid: {
           drawOnChartArea: false, // one grid for both scales

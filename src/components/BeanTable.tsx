@@ -74,30 +74,25 @@ function formatHarvest(value: string) {
   );
 }
 
-export default function BeanTable() {
+export default function BeanTable({ isPrint }: { isPrint: boolean }) {
   const { beanNames, beanData, toggleBean, setBeanNames } = useBeans();
   const beans = beanNames.map((name) => beanData[name]).filter(Boolean);
 
   const specs = beans.length === 1 ? Object.keys(beans[0].specifications) : COMPARISON_SPECS;
-  const colStyle = beans.length === 1 ? 'w-min' : 'w-24';
+  const firstColStyle = `${beans.length === 1 ? 'w-min' : 'w-24'} p-2 print:p-0.5 text-left font-bold text-nowrap capitalize`;
+  const tableStyle = isPrint ? 'w-fit mx-auto' : `${beans.length > 1 ? 'w-full table-fixed' : ''}`;
 
   // redraw every time the beans change, hence the key
   return (
-    <table
-      className={`w-full ${beans.length > 1 ? 'table-fixed print:hidden' : ''}`}
-      key={`bean-table-${beanNames.join('-')}`}
-    >
+    <table className={tableStyle} key={`bean-table-${beanNames.join('-')}`}>
       <thead>
         <tr className="bg-gray-200">
-          <th className={`${colStyle} max-w-min p-2 text-left font-bold`}>SKU</th>
+          <th className={firstColStyle}>SKU</th>
           {beans.map((bean) => {
             // TODO: instead of search use fetched url from public/data/beans.json
-            const cartUrl = `https://www.coffeebeancorral.com/search?q=${bean.sku}`;
-            const roastUrl = `/roaster/${bean.sku}`;
-
             return (
-              <td key={bean.sku} className="p-2 truncate">
-                <div className="flex flex-row items-center gap-2">
+              <td key={bean.sku} className="p-2 print:p-0.5 truncate">
+                <div className="flex flex-row items-center gap-x-2">
                   <div
                     title={bean.sku?.toUpperCase()}
                     className="truncate cursor-pointer hover:underline"
@@ -105,21 +100,26 @@ export default function BeanTable() {
                   >
                     {bean.sku?.toUpperCase()}
                   </div>
-                  <Link to={cartUrl} target="_blank" className="print:hidden">
-                    <FaShoppingCart className="shrink-0 cursor-pointer" />
-                  </Link>
 
-                  {beans.length == 1 ? (
+                  {!isPrint && (
                     <>
-                      <Link to={roastUrl} target="_blank" className="print:hidden">
-                        <FaFire className="shrink-0 cursor-pointer" />
+                      <Link
+                        to={`https://www.coffeebeancorral.com/search?q=${bean.sku}`}
+                        target="_blank"
+                      >
+                        <FaShoppingCart className="shrink-0 cursor-pointer" />
                       </Link>
+                      {beans.length == 1 ? (
+                        <Link to={`/roaster/${bean.sku}`} target="_blank">
+                          <FaFire className="shrink-0 cursor-pointer" />
+                        </Link>
+                      ) : (
+                        <IoMdCloseCircle
+                          onClick={() => toggleBean(bean.sku)}
+                          className="shrink-0 cursor-pointer"
+                        />
+                      )}
                     </>
-                  ) : (
-                    <IoMdCloseCircle
-                      onClick={() => toggleBean(bean.sku)}
-                      className="shrink-0 cursor-pointer print:hidden"
-                    />
                   )}
                 </div>
               </td>
@@ -129,20 +129,22 @@ export default function BeanTable() {
       </thead>
 
       <tbody>
-        {specs.map((spec) => (
-          <tr key={spec} className="border-b border-gray-300">
-            <td className="p-2 text-left font-bold text-nowrap capitalize">{spec}</td>
-            {beans.map((bean) => (
-              <td
-                key={bean.sku}
-                title={bean.specifications?.[spec] || '-'}
-                className={`${beans.length == 1 ? 'max-w-24' : ''} truncate p-2`}
-              >
-                {formatBeanSpec(bean, spec)}
-              </td>
-            ))}
-          </tr>
-        ))}
+        {specs.map((spec) => {
+          return (
+            <tr key={spec} className="border-b border-gray-300">
+              <td className={firstColStyle}>{spec}</td>
+              {beans.map((bean) => {
+                const style = `${beans.length == 1 ? (isPrint ? 'max-w-40' : 'max-w-24') : ''} truncate p-2 print:p-0.5`;
+                const value = bean.specifications?.[spec] || '-';
+                return (
+                  <td key={bean.sku} title={value} className={style}>
+                    {spec === 'harvest' && !isPrint ? formatHarvest(value) : value}
+                  </td>
+                );
+              })}
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );
