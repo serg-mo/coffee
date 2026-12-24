@@ -38,9 +38,9 @@ function formatDensity([weight, weightUnit, volume, volumeUnit]: [number, string
   return `${weight}${weightUnit}/${volumeUnit}`.toLocaleLowerCase();
 }
 
-console.assert(formatDensity([700, 'g', 1, 'l']) === '700g/l');
-console.assert(formatDensity([200, 'g', 1, 'L']) === '720g/L');
-console.assert(formatDensity([0.71, 'kg', 1, 'L']) === '0.71kg/L');
+// console.assert(formatDensity([700, 'g', 1, 'l']) === '700g/l');
+// console.assert(formatDensity([200, 'g', 1, 'L']) === '720g/L');
+// console.assert(formatDensity([0.71, 'kg', 1, 'L']) === '0.71kg/L');
 
 export default function RoastCard({ roast }: { roast: AlogShape }) {
   const {

@@ -5,16 +5,30 @@ import { formatSeconds, normalizeProfile } from '../utils/roaster';
 import useIkawa from '../contexts/IkawaContext';
 import { FaCheck, FaFileUpload } from 'react-icons/fa';
 
+function RoasterProfileButton({ profile }: { profile: DeviceRoastProfileHome }) {
+  const { setDeviceProfile } = useIkawa();
+  const [isUploadSuccess, setIsUploadSuccess] = useState(false);
+
+  return (
+    <button
+      onClick={() => setDeviceProfile(profile).then(() => setIsUploadSuccess(true))}
+      className={`shrink-0 p-1.5 rounded-md ${isUploadSuccess ? 'scale-120' : 'text-gray-600'}`}
+      title="Upload to roaster"
+    >
+      {isUploadSuccess ? <FaCheck size={18} /> : <FaFileUpload size={18} />}
+    </button>
+  );
+}
+
 export default function RoasterProfileCard({ profile }: { profile: DeviceRoastProfileHome }) {
   const { id, name, tempPoints = [], fanPoints = [], cooldownFan } = normalizeProfile(profile);
   const { chosenProfileId, setChosenProfileId } = useRoasterProfiles();
   const { isConnected, profile: deviceProfile, setDeviceProfile } = useIkawa();
-  const [isUploadSuccess, setIsUploadSuccess] = useState(false);
 
   const className = `w-40 mb-2 break-inside-avoid cursor-pointer border rounded ${id === chosenProfileId ? 'border-gray-500' : 'border-gray-200'} ${deviceProfile?.id === id ? 'bg-gray-100' : ''}`;
 
   return (
-    <div onMouseOver={() => setChosenProfileId(id)} className={className}>
+    <div onMouseOver={() => setChosenProfileId(String(id))} className={className}>
       <header className="flex items-center justify-between gap-3 w-full p-1 bg-gray-200 rounded-t">
         <div className="text-s font-medium text-gray-700 truncate" title={name}>
           {name}
