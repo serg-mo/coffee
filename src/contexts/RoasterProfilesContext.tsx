@@ -24,12 +24,12 @@ export const REFERENCE_PROFILES: Partial<Record<ProcessType, string[]>> = {
   washed: ['washed/ethorglimu'],
   natural: ['natural/a', 'natural/b', 'natural/c'],
 
-  espresso: [
-    'espresso/IKAWA SCA Ben Put',
-    'espresso/IKAWA SCA Geoff Woodley',
-    'espresso/WBC 2017 Eiermann El Puente',
-    'espresso/WBC 2017 Ben Put',
-  ],
+  // espresso: [
+  //   'espresso/IKAWA SCA Ben Put',
+  //   'espresso/IKAWA SCA Geoff Woodley',
+  //   'espresso/WBC 2017 Eiermann El Puente',
+  //   'espresso/WBC 2017 Ben Put',
+  // ],
 
   // sample: [
   //   'sample/Alexandru Niculae-Eval',

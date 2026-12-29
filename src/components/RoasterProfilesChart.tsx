@@ -117,22 +117,25 @@ export default function RoasterProfilesChart({
     // TODO: the payload of this annotation is right, but it still renders at the wrong spot
     const maxHeatIndex = heat.findIndex(firstHundred);
     // console.log([heat, maxHeatIndex])
-    annotations = {
-      maxTemp: {
-        type: 'line' as const,
-        xMin: maxHeatIndex,
-        xMax: maxHeatIndex,
-        borderWidth: 1,
-        label: {
-          display: true,
-          content: `Max Heat at ${formatSeconds(maxHeatIndex)}`,
-          color: '#666666',
-          backgroundColor: '#FFFFFF',
-          position: 'start' as const,
-          padding: 4,
-        },
-      },
-    };
+    annotations =
+      maxHeatIndex != -1
+        ? {
+            maxTemp: {
+              type: 'line' as const,
+              xMin: maxHeatIndex,
+              xMax: maxHeatIndex,
+              borderWidth: 1,
+              label: {
+                display: true,
+                content: `Max Heat at ${formatSeconds(maxHeatIndex)}`,
+                color: '#666666',
+                backgroundColor: '#FFFFFF',
+                position: 'start' as const,
+                padding: 4,
+              },
+            },
+          }
+        : {};
 
     const borderColor = '#3B82F6';
 
