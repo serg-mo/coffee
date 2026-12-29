@@ -8,16 +8,12 @@
       "temp": 1500
     },
     {
-      "time": 3000,
+      "time": 2850,
       "temp": 2300
     },
     {
-      "time": 4500,
-      "temp": 2350
-    },
-    {
-      "time": 5100,
-      "temp": 2300
+      "time": 6000,
+      "temp": 2400
     }
   ],
   "fanPoints": [
@@ -26,13 +22,13 @@
       "power": 200
     },
     {
-      "time": 5100,
+      "time": 6000,
       "power": 200
     }
   ],
   "tempSensor": 1,
   "cooldownFan": {
-    "time": 5500,
+    "time": 6600,
     "power": 200
   }
 }
