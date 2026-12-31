@@ -49,7 +49,8 @@
     "fetch-skus": "node --experimental-strip-types ./src/scripts/fetch-skus.ts",
     "fetch-all": "node --experimental-strip-types ./src/scripts/fetch-all.ts",
     "label": "tsx src/scripts/label.tsx",
-    "check": "prettier --check ./src/ ./public/data/ && tsc --noEmit"
+    "check": "prettier --check ./src/ ./public/data/",
+    "typecheck": "tsc --noEmit"
   },
   "engines": {
     "node": ">=22.6.0"
