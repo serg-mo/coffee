@@ -71,7 +71,6 @@ export default function RoastCard({ roast }: { roast: AlogShape }) {
   return (
     <div className="flex items-center justify-between divide-x divide-gray-300 text-xs font-semibold mx-auto">
       <div className="text-center py-1 px-2">
-        <div className="text-gray-500">Date Time</div>
         <div className="text-gray-800">
           {moment(`${roastisodate} ${roasttime}`).format('ddd, MMM D h:mmA')}
         </div>
@@ -79,7 +78,6 @@ export default function RoastCard({ roast }: { roast: AlogShape }) {
 
       {density > 0 && (
         <div className="text-center py-1 px-2">
-          <div className="text-gray-500">Density</div>
           <div className="text-gray-800">{formatDensity(density)}</div>
         </div>
       )}
@@ -88,7 +86,6 @@ export default function RoastCard({ roast }: { roast: AlogShape }) {
       <div className="flex gap-2 text-center py-1 px-2">
         {ambientProps.map(([title, value, unit]) => (
           <div key={title}>
-            <div className="text-gray-500">{title}</div>
             <div className="text-gray-800">
               {value}
               {unit}
@@ -98,7 +95,6 @@ export default function RoastCard({ roast }: { roast: AlogShape }) {
       </div>
 
       <div className="text-center py-1 px-2">
-        <div className="text-gray-500">Roast Level</div>
         <div className="text-gray-800">
           {formatRoastLevel(whole_color, ground_color, SCA_COLOR_MAP)}
         </div>

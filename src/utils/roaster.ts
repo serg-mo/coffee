@@ -1,4 +1,5 @@
 import DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
+import { sha256 } from 'js-sha256';
 
 export function formatSeconds(seconds: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -8,10 +9,14 @@ console.assert(formatSeconds(0) === '0:00');
 console.assert(formatSeconds(60) === '1:00');
 console.assert(formatSeconds(90) === '1:30');
 
-async function checksum(profile: DeviceRoastProfileHome) {
-  const data = new TextEncoder().encode(JSON.stringify(profile));
-  const hash = await crypto.subtle.digest('SHA-256', data);
-  return btoa(String.fromCharCode(...new Uint8Array(hash))).slice(0, 8);
+export function formatPower(v: number) {
+  // NOTE: two bytes, 209 is for moving beans
+  return `${Math.round(100 * (v / 256))}%`;
+}
+
+function checksum(profile: DeviceRoastProfileHome) {
+  // must be 16 bytes of Base64
+  return btoa(String.fromCharCode(...sha256.array(JSON.stringify(profile)).slice(0, 16)));
 }
 
 export function normalizeProfile(
@@ -23,7 +28,7 @@ export function normalizeProfile(
 
   return {
     ...profile,
-    id: profile?.id?.toString(), // TODO: use checksum instead
+    id: checksum(profile),
     tempPoints: profile.tempPoints!.map((point) => ({
       time: fromTenth(point.time) + timeOffset,
       temp: fromTenth(point.temp),

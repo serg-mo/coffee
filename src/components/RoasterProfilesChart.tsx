@@ -111,7 +111,7 @@ export default function RoasterProfilesChart({
     const heat = [
       ...(isCropped ? extratemp1[1].slice(warmupOffset, cooldownOffset) : extratemp1[1]),
     ].map((v) => (v < 0 ? null : Math.round(v))); // 0..100
-    // const fan = extratemp2[0].map((v) => (v < 0 ? null : Math.round(v))); // NOTE: 209 is for moving beans
+    // const fan = extratemp2[0].map((v) => (v < 0 ? null : Math.round(v)));
     // TODO: map the fan value in the profile vs actually measured
     // TODO: add annotation when first time heat reaches 100,  heat.findIndex(firstSame) : undefined;
 
@@ -121,21 +121,21 @@ export default function RoasterProfilesChart({
     annotations =
       maxHeatIndex != -1
         ? {
-            maxTemp: {
-              type: 'line' as const,
-              xMin: maxHeatIndex,
-              xMax: maxHeatIndex,
-              borderWidth: 1,
-              label: {
-                display: true,
-                content: `Max Heat at ${formatSeconds(maxHeatIndex)}`,
-                color: '#666666',
-                backgroundColor: '#FFFFFF',
-                position: 'start' as const,
-                padding: 4,
-              },
+          maxTemp: {
+            type: 'line' as const,
+            xMin: maxHeatIndex,
+            xMax: maxHeatIndex,
+            borderWidth: 1,
+            label: {
+              display: true,
+              content: `Max Heat at ${formatSeconds(maxHeatIndex)}`,
+              color: '#666666',
+              backgroundColor: '#FFFFFF',
+              position: 'start' as const,
+              padding: 4,
             },
-          }
+          },
+        }
         : {};
 
     const borderColor = '#3B82F6';

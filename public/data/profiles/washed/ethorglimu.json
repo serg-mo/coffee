@@ -5,7 +5,7 @@
   "tempPoints": [
     {
       "time": 0,
-      "temp": 1500
+      "temp": 1400
     },
     {
       "time": 2850,
@@ -19,16 +19,16 @@
   "fanPoints": [
     {
       "time": 0,
-      "power": 200
+      "power": 204
     },
     {
       "time": 6000,
-      "power": 200
+      "power": 204
     }
   ],
   "tempSensor": 1,
   "cooldownFan": {
     "time": 6600,
-    "power": 200
+    "power": 204
   }
 }

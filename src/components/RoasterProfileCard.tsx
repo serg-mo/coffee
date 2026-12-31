@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useRoasterProfiles } from '../contexts/RoasterProfilesContext';
 import type DeviceRoastProfileHome from '../types/DeviceRoastProfileHome';
-import { formatSeconds, normalizeProfile } from '../utils/roaster';
+import { formatSeconds, formatPower, normalizeProfile } from '../utils/roaster';
 import useIkawa from '../contexts/IkawaContext';
 import { FaCheck, FaFileUpload } from 'react-icons/fa';
 
@@ -39,12 +39,12 @@ export default function RoasterProfileCard({ profile }: { profile: DeviceRoastPr
         {isConnected && <RoasterProfileButton profile={profile} />}
       </header>
 
-      <div className="flex items-start justify-between gap-2 text-[0.8em] p-2">
-        <table className="border-collapse font-mono tabular-nums">
+      <div className="flex items-start justify-between gap-2 text-[0.8em] font-mono tabular-nums p-2">
+        <table className="border-collapse ">
           <thead>
             <tr className="font-medium uppercase">
-              <th className="py-0.5 pr-1">Time</th>
-              <th className="py-0.5">Temp</th>
+              <td className="py-0.5 pr-1">Time</td>
+              <td className="py-0.5">Temp</td>
             </tr>
           </thead>
           <tbody>
@@ -60,21 +60,21 @@ export default function RoasterProfileCard({ profile }: { profile: DeviceRoastPr
         <table className="border-collapse">
           <thead>
             <tr className="font-medium uppercase">
-              <th className="py-0.5 px-1">Time</th>
-              <th className="py-0.5 px-1">Fan</th>
+              <td className="py-0.5 px-1">Time</td>
+              <td className="py-0.5 px-1">Fan</td>
             </tr>
           </thead>
           <tbody>
             {fanPoints.map((point) => (
               <tr key={point.time} className="border-t border-gray-200">
                 <td className="py-0.5 px-1">{formatSeconds(point.time)}</td>
-                <td className="py-0.5 px-1">{point.power}</td>
+                <td className="py-0.5 px-1">{formatPower(point.power)}</td>
               </tr>
             ))}
             {typeof cooldownFan === 'object' && (
               <tr className="border-t border-gray-200 bg-gray-200">
                 <td className="py-0.5 px-1">{formatSeconds(cooldownFan.time)}</td>
-                <td className="py-0.5 px-1">{cooldownFan.power}</td>
+                <td className="py-0.5 px-1">{formatPower(cooldownFan.power)}</td>
               </tr>
             )}
           </tbody>
