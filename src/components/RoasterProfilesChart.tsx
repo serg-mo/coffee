@@ -86,7 +86,8 @@ export default function RoasterProfilesChart({
   // console.log({ warmupOffset, cooldownOffset })
 
   if (roast) {
-    // temp1 = ET, extratemp1 = [SET, HEAT], extratemp2 = [fan, fan normalized?]
+    // TODO: the working theory for fanPoint power to be out of 255, scaled to 22,500 RPM max
+    // temp1 = ET, extratemp1 = [SET, HEAT], extratemp2 = [fan rpm/100, fan percent]
     const { mode, temp1, extratemp1, extratemp2 } = roast;
     // console.log(roast)
 
